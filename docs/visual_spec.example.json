@@ -1,0 +1,240 @@
+{
+  "areas": {
+    "arrival_field": {
+      "sky_horizon": "#f5bf99",
+      "sky_top": "#d98c8c",
+      "sky_cloud": "#ffe6c7",
+      "horizon_haze": "#f3bd9e",
+      "ambient_color": "#f6cdc4",
+      "fog_color": "#eaa892",
+      "sun_color": "#ffd9ae",
+      "sun_energy": 0.7,
+      "rim_light_color": "#ff9f7a",
+      "fog_density": 0.026,
+      "sun_angle": [
+        -38,
+        -38,
+        0
+      ]
+    },
+    "emberfall": {
+      "sky_horizon": "#f5bf99",
+      "sky_top": "#d98c8c",
+      "sky_cloud": "#ffe6c7",
+      "horizon_haze": "#f3bd9e",
+      "ambient_color": "#f6cdc4",
+      "fog_color": "#eaa892",
+      "sun_color": "#ffd9ae",
+      "sun_energy": 0.7,
+      "rim_light_color": "#ff9f7a",
+      "fog_density": 0.011,
+      "sun_angle": [
+        -30,
+        34,
+        0
+      ]
+    },
+    "snooze_fields": {
+      "sky_horizon": "#f5bf99",
+      "sky_top": "#d98c8c",
+      "sky_cloud": "#ffe6c7",
+      "horizon_haze": "#f3bd9e",
+      "ambient_color": "#f6cdc4",
+      "fog_color": "#eaa892",
+      "sun_color": "#ffd9ae",
+      "sun_energy": 0.7,
+      "rim_light_color": "#ff9f7a",
+      "fog_density": 0.014,
+      "sun_angle": [
+        -30,
+        -34,
+        0
+      ]
+    },
+    "porcelain": {
+      "sky_horizon": "#f5bf99",
+      "sky_top": "#d98c8c",
+      "sky_cloud": "#ffe6c7",
+      "horizon_haze": "#f3bd9e",
+      "ambient_color": "#f6cdc4",
+      "fog_color": "#eaa892",
+      "sun_color": "#ffd9ae",
+      "sun_energy": 0.7,
+      "rim_light_color": "#ff9f7a",
+      "fog_density": 0.013,
+      "sun_angle": [
+        -32,
+        28,
+        0
+      ],
+      "primary": "#979ebb",
+      "accent": "#37498a"
+    },
+    "college": {
+      "background_color": "#8d98a6",
+      "ambient_color": "#b9c6d8",
+      "ambient_energy": 0.5
+    },
+    "bedroom": {
+      "background_color": "#171a22",
+      "ambient_color": "#a9b3c9",
+      "ambient_energy": 0.36
+    },
+    "midnight": {
+      "background_color": "#05060c",
+      "ambient_color": "#33436e",
+      "ambient_energy": 0.32
+    },
+    "bell": {
+      "sky_horizon": "#f5bf99",
+      "sky_top": "#d98c8c",
+      "sky_cloud": "#ffe6c7",
+      "horizon_haze": "#f3bd9e",
+      "ambient_color": "#f6cdc4",
+      "fog_color": "#eaa892",
+      "sun_color": "#ffd9ae",
+      "sun_energy": 0.7,
+      "rim_light_color": "#ff9f7a",
+      "fog_density": 0.016,
+      "sun_angle": [
+        -26,
+        42,
+        0
+      ]
+    }
+  },
+  "characters": {
+    "amoras": {
+      "primary": "#8a3a24",
+      "accent": "#e8743a",
+      "secondary": "#2a1c18"
+    },
+    "momoras": {
+      "primary": "#48658f",
+      "secondary": "#30425f",
+      "accent": "#8696b0"
+    },
+    "pip": {
+      "primary": "#9a9ca3",
+      "secondary": "#d98a3f"
+    },
+    "auntie_antenna": {
+      "primary": "#7a4a86",
+      "accent": "#c79a45",
+      "secondary": "#7a4a2c"
+    },
+    "tallow": {
+      "primary": "#5b4a3a",
+      "accent": "#f3e6c8",
+      "secondary": "#6b3a22"
+    },
+    "collector": {
+      "primary": "#3b3540"
+    },
+    "pallid": {
+      "primary": "#8b9099",
+      "secondary": "#5d626c",
+      "accent": "#a9adb5"
+    },
+    "greywether": {
+      "secondary": "#7c838f",
+      "primary": "#474c57"
+    },
+    "sir_napsalot": {
+      "accent": "#9aa0a8",
+      "secondary": "#d2b98a",
+      "primary": "#7d5a43"
+    },
+    "marrow": {
+      "primary": "#c4694a",
+      "secondary": "#56708c",
+      "accent": "#dcb863"
+    },
+    "drowseman": {
+      "primary": "#3f3552",
+      "secondary": "#2a2438",
+      "accent": "#b48cff"
+    },
+    "dummy": {
+      "primary": "#c8ac7c",
+      "accent": "#e0bd55",
+      "secondary": "#7a5232"
+    },
+    "juniper": {
+      "primary": "#3f8fd8",
+      "secondary": "#2a5ba8",
+      "accent": "#a8e6ff"
+    },
+    "chipped": {
+      "primary": "#bfc3d6",
+      "accent": "#4a4560",
+      "secondary": "#5f7fc0"
+    },
+    "lantern_witch": {
+      "primary": "#5a3f6e",
+      "secondary": "#c9c4d4"
+    },
+    "porcelain_queen": {
+      "primary": "#b4b8d0",
+      "secondary": "#3f5aa8",
+      "accent": "#b8904a"
+    },
+    "hollow_keeper": {
+      "primary": "#475569",
+      "secondary": "#6b5a4a",
+      "accent": "#a9c4d8"
+    }
+  },
+  "weapons": {
+    "hearthblade": {
+      "blade": "#9a9da3",
+      "glow": "#ff8a2a",
+      "particles": "#ffb04a"
+    },
+    "quiet_spear": {
+      "blade": "#a3abb6",
+      "glow": "#4d9dff",
+      "particles": "#4d9dff"
+    }
+  },
+  "combat": {
+    "telegraph_red": "#ff4d4d",
+    "telegraph_yellow": "#ffd23f",
+    "telegraph_blue": "#4da3ff",
+    "health_amoras": "#ff9f5a",
+    "health_momoras": "#6f8fbf"
+  },
+  "shaders": {
+    "hair_static": "#a8d4ff",
+    "static_collar": "#7fbcff",
+    "porcelain_shield": "#b8d1ff"
+  },
+  "ui": {
+    "panel_bg": "#1c161fe6",
+    "text": "#fff3e2",
+    "accent": "#ffcf8a",
+    "objective": "#ffd166",
+    "optional": "#a8f0c6",
+    "success": "#a8f0c6",
+    "button_bg": "#3a2c38",
+    "speakers": {
+      "amoras": "#ffb37a",
+      "momoras": "#9cc3ff",
+      "collector": "#e8c27a",
+      "pip": "#a8f0c6",
+      "auntie_antenna": "#d6b0ff",
+      "tallow": "#ffdd99",
+      "sir_napsalot": "#d8c48a",
+      "marrow": "#b6d97a",
+      "drowseman": "#b9a6e0",
+      "sun_flower": "#ffd84d",
+      "teacup_flower": "#f4b8c8",
+      "bell_flower": "#9fd8ff",
+      "juniper": "#6fd4ff",
+      "chip": "#fff0c0",
+      "lantern_witch": "#ffc978",
+      "porcelain_queen": "#cfdcff",
+      "hollow_keeper": "#aebbcc"
+    }
+  }
+}

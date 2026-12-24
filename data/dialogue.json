@@ -1,0 +1,3856 @@
+{
+  "CS-S01": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Okay. Be honest. That lecture. Worst two hours of my life or top three?",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S01__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "You fell asleep in the first ten minutes.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S01__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "I did not.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S01__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "You snored.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S01__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "I breathed emotionally.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S01__05__Amoras.mp3"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "You drooled on your notes. On a slide about risk management.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S01__06__Momoras.mp3"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "That's the most embarrassing sentence anyone's ever said to me and you said it like a weather report.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S01__07__Amoras.mp3"
+      },
+      "08": {
+        "speaker": "Momoras",
+        "text": "It was a bad class.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/CS-S01__08__Momoras.mp3"
+      },
+      "09": {
+        "speaker": "Amoras",
+        "text": "You ever think about it?",
+        "next": "10",
+        "voice_clip": "res://audio/voices/CS-S01__09__Amoras.mp3"
+      },
+      "10": {
+        "speaker": "Momoras",
+        "text": "About what.",
+        "next": "11",
+        "voice_clip": "res://audio/voices/CS-S01__10__Momoras.mp3"
+      },
+      "11": {
+        "speaker": "Amoras",
+        "text": "Like — this. All of this. Wake up, class, home, sleep, wake up, class, home. Every day until we're old. You ever think about what it'd be like to just go somewhere that doesn't exist?",
+        "next": "12",
+        "voice_clip": "res://audio/voices/CS-S01__11__Amoras.mp3"
+      },
+      "12": {
+        "speaker": "Momoras",
+        "text": "Every day.",
+        "next": "13",
+        "voice_clip": "res://audio/voices/CS-S01__12__Momoras.mp3"
+      },
+      "13": {
+        "speaker": "Amoras",
+        "text": "Yeah?",
+        "next": "14",
+        "voice_clip": "res://audio/voices/CS-S01__13__Amoras.mp3"
+      },
+      "14": {
+        "speaker": "Momoras",
+        "text": "Yeah. But it doesn't happen.",
+        "next": "15",
+        "voice_clip": "res://audio/voices/CS-S01__14__Momoras.mp3"
+      },
+      "15": {
+        "speaker": "Amoras",
+        "text": "…It could.",
+        "next": "16",
+        "voice_clip": "res://audio/voices/CS-S01__15__Amoras.mp3"
+      },
+      "16": {
+        "speaker": "Momoras",
+        "text": "Amoras.",
+        "next": "17",
+        "voice_clip": "res://audio/voices/CS-S01__16__Momoras.mp3"
+      },
+      "17": {
+        "speaker": "Amoras",
+        "text": "I'm just saying. Somewhere with a sword. Or a monster. Or a goblin who says one good line and then dies.",
+        "next": "18",
+        "voice_clip": "res://audio/voices/CS-S01__17__Amoras.mp3"
+      },
+      "18": {
+        "speaker": "Momoras",
+        "text": "That's a very specific fantasy.",
+        "next": "19",
+        "voice_clip": "res://audio/voices/CS-S01__18__Momoras.mp3"
+      },
+      "19": {
+        "speaker": "Amoras",
+        "text": "I have a specific fantasy. Don't judge my specific fantasy.",
+        "voice_clip": "res://audio/voices/CS-S01__19__Amoras.mp3"
+      }
+    }
+  },
+  "CS-S02": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Trash. Trash. Trash. Weird. Trash. …Momo. Look at this.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S02__01__Amoras.mp3"
+      },
+      "02": {
+        "screen": "BEYOND DREAMS\n\nPrice: 0.00\n\n[ DOWNLOAD ]",
+        "next": "03",
+        "view": "store"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "…That's a terrible name.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S02__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "That's a terrifying name. It's free.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S02__04__Amoras.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "Nothing's free.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S02__05__Momoras.mp3"
+      },
+      "06": {
+        "speaker": "Amoras",
+        "text": "It says zero.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S02__06__Amoras.mp3"
+      },
+      "07": {
+        "speaker": "Momoras",
+        "text": "Then it's definitely a virus.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S02__07__Momoras.mp3",
+        "view": "store_ready"
+      },
+      "08": {
+        "speaker": "Amoras",
+        "text": "It's downloading.",
+        "screen": "BEYOND DREAMS\n\nDownloading...  12%",
+        "next": "09",
+        "voice_clip": "res://audio/voices/CS-S02__08__Amoras.mp3",
+        "view": "download",
+        "progress": 12
+      },
+      "09": {
+        "speaker": "Momoras",
+        "text": "Amoras.",
+        "next": "10",
+        "voice_clip": "res://audio/voices/CS-S02__09__Momoras.mp3"
+      },
+      "10": {
+        "speaker": "Amoras",
+        "text": "It's downloading fast.",
+        "screen": "BEYOND DREAMS\n\nDownloading...  97%",
+        "next": "11",
+        "voice_clip": "res://audio/voices/CS-S02__10__Amoras.mp3",
+        "view": "download",
+        "progress": 97
+      },
+      "11": {
+        "screen": "REVIEWS\n\nAN_OLD_FRIEND   ★☆☆☆☆\n\n\"It's not a game. Don't press yes. If you do, find the bell before it finds you.\"",
+        "next": "12",
+        "view": "review"
+      },
+      "12": {
+        "speaker": "Amoras",
+        "text": "\"Find the bell before it finds you.\" That's a fake review.",
+        "next": "13",
+        "voice_clip": "res://audio/voices/CS-S02__12__Amoras.mp3"
+      },
+      "13": {
+        "speaker": "Momoras",
+        "text": "It's got one star. It's obviously real.",
+        "next": "14",
+        "voice_clip": "res://audio/voices/CS-S02__13__Momoras.mp3"
+      },
+      "14": {
+        "speaker": "Amoras",
+        "text": "It's got one star, Momo. One star means it's real.",
+        "next": "15",
+        "voice_clip": "res://audio/voices/CS-S02__14__Amoras.mp3"
+      },
+      "15": {
+        "speaker": "Momoras",
+        "text": "That was ominous.",
+        "next": "16",
+        "voice_clip": "res://audio/voices/CS-S02__15__Momoras.mp3"
+      },
+      "16": {
+        "speaker": "Amoras",
+        "text": "That was atmospheric. I'll play it tomorrow. I'm dead.",
+        "screen": "",
+        "next": "17",
+        "voice_clip": "res://audio/voices/CS-S02__16__Amoras.mp3"
+      },
+      "17": {
+        "speaker": "Momoras",
+        "text": "You're going to sleep after that?",
+        "next": "18",
+        "voice_clip": "res://audio/voices/CS-S02__17__Momoras.mp3"
+      },
+      "18": {
+        "speaker": "Amoras",
+        "text": "I'm going to sleep because of that. Goodnight. Love you. Don't die in the night.",
+        "next": "19",
+        "voice_clip": "res://audio/voices/CS-S02__18__Amoras.mp3",
+        "cue": "lights_out"
+      },
+      "19": {
+        "speaker": "Momoras",
+        "text": "I'll try. No promises.",
+        "voice_clip": "res://audio/voices/CS-S02__19__Momoras.mp3"
+      }
+    }
+  },
+  "CS-S03": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Momo.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S03__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "I see it.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S03__02__Momoras.mp3"
+      },
+      "03": {
+        "screen": "DO YOU WANT TO JOIN THE FANTASY WORLD?\n\nBEYOND DREAMS\nLIVE IN IT UNTIL YOU FINISH IT.",
+        "next": "04",
+        "view": "ask"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "…It's not letting me pick.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S03__04__Amoras.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "It's asking.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S03__05__Momoras.mp3"
+      },
+      "06": {
+        "speaker": "Amoras",
+        "text": "You said you thought about it every day.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S03__06__Amoras.mp3"
+      },
+      "07": {
+        "speaker": "Momoras",
+        "text": "…Yeah.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S03__07__Momoras.mp3"
+      },
+      "08": {
+        "speaker": "Amoras",
+        "text": "Then let's go.",
+        "next": "ask1",
+        "voice_clip": "res://audio/voices/CS-S03__08__Amoras.mp3"
+      },
+      "ask1": {
+        "screen": "DO YOU WANT TO JOIN THE FANTASY WORLD?\n\nBEYOND DREAMS\nLIVE IN IT UNTIL YOU FINISH IT.",
+        "choices": [
+          {
+            "text": "YES, WE WANT",
+            "set": {
+              "joined_beyond_dreams": true
+            }
+          },
+          {
+            "text": "NO, THANKS — WE WANT TO STAY NORMAL HUMANS",
+            "next": "no1",
+            "set": {
+              "times_said_no": 1
+            }
+          }
+        ],
+        "view": "ask"
+      },
+      "no1": {
+        "screen": "Why are you so boring?",
+        "choices": [
+          {
+            "text": "Try again",
+            "next": "ask2"
+          }
+        ],
+        "view": "boring"
+      },
+      "ask2": {
+        "screen": "DO YOU WANT TO JOIN THE FANTASY WORLD?\n\nBEYOND DREAMS\nLIVE IN IT UNTIL YOU FINISH IT.",
+        "choices": [
+          {
+            "text": "YES, WE WANT",
+            "set": {
+              "joined_beyond_dreams": true
+            }
+          },
+          {
+            "text": "NO, THANKS — WE WANT TO STAY NORMAL HUMANS",
+            "next": "no2",
+            "set": {
+              "times_said_no": 2
+            }
+          }
+        ],
+        "view": "ask"
+      },
+      "no2": {
+        "screen": "Okay. Wow. You really are boring. The game is still here. The game is very patient.",
+        "choices": [
+          {
+            "text": "Try again",
+            "next": "ask3"
+          }
+        ],
+        "view": "boring"
+      },
+      "ask3": {
+        "screen": "DO YOU WANT TO JOIN THE FANTASY WORLD?\n\nBEYOND DREAMS\nLIVE IN IT UNTIL YOU FINISH IT.",
+        "choices": [
+          {
+            "text": "YES, WE WANT",
+            "set": {
+              "joined_beyond_dreams": true
+            }
+          },
+          {
+            "text": "NO, THANKS — WE WANT TO STAY NORMAL HUMANS",
+            "next": "no3",
+            "set": {
+              "times_said_no": 3
+            }
+          }
+        ],
+        "view": "ask"
+      },
+      "no3": {
+        "screen": "You know the world out there is grey, right? You know you said you'd want this? We heard you. We heard you both.",
+        "choices": [
+          {
+            "text": "Try again",
+            "next": "ask4"
+          }
+        ],
+        "view": "boring"
+      },
+      "ask4": {
+        "screen": "DO YOU WANT TO JOIN THE FANTASY WORLD?\n\nBEYOND DREAMS\nLIVE IN IT UNTIL YOU FINISH IT.",
+        "choices": [
+          {
+            "text": "YES, WE WANT",
+            "set": {
+              "joined_beyond_dreams": true
+            }
+          },
+          {
+            "text": "NO, THANKS — WE WANT TO STAY NORMAL HUMANS",
+            "next": "no4",
+            "set": {
+              "times_said_no": 4
+            }
+          }
+        ],
+        "view": "ask"
+      },
+      "no4": {
+        "screen": "You didn't press No. You just wanted to see what would happen. Okay. Now press Yes.",
+        "choices": [
+          {
+            "text": "YES, WE WANT",
+            "set": {
+              "joined_beyond_dreams": true
+            }
+          }
+        ],
+        "view": "boring"
+      }
+    }
+  },
+  "CS-S04": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "title": "BEYOND DREAMS",
+        "wait": 3.5,
+        "next": "02"
+      },
+      "02": {
+        "objective": "Find out where you are.",
+        "wait": 1.5,
+        "next": "03"
+      },
+      "03": {
+        "cue": "sit_up",
+        "wait": 2.0,
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "…Momo. My hands are doing a thing.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S04__04__Amoras.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "Your hands are doing a thing.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S04__05__Momoras.mp3"
+      },
+      "06": {
+        "speaker": "Amoras",
+        "text": "Your hair is doing a thing.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S04__06__Amoras.mp3"
+      },
+      "07": {
+        "speaker": "Momoras",
+        "text": "I have a lot of hair physics.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S04__07__Momoras.mp3"
+      },
+      "08": {
+        "speaker": "Amoras",
+        "text": "Okay. We're in a game.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/CS-S04__08__Amoras.mp3"
+      },
+      "09": {
+        "speaker": "Momoras",
+        "text": "We're in a game.",
+        "next": "10",
+        "voice_clip": "res://audio/voices/CS-S04__09__Momoras.mp3"
+      },
+      "10": {
+        "speaker": "Amoras",
+        "text": "We're in a game and the game has a sky that doesn't have a sun.",
+        "next": "11",
+        "voice_clip": "res://audio/voices/CS-S04__10__Amoras.mp3"
+      },
+      "11": {
+        "speaker": "Momoras",
+        "text": "It has a sun. It's just not awake.",
+        "next": "12",
+        "voice_clip": "res://audio/voices/CS-S04__11__Momoras.mp3"
+      },
+      "12": {
+        "speaker": "Amoras",
+        "text": "That's a weird thing to say.",
+        "next": "13",
+        "voice_clip": "res://audio/voices/CS-S04__12__Amoras.mp3"
+      },
+      "13": {
+        "speaker": "Momoras",
+        "text": "It's a weird sky.",
+        "voice_clip": "res://audio/voices/CS-S04__13__Momoras.mp3"
+      }
+    }
+  },
+  "CS-S05": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "cue": "collector_appears",
+        "wait": 3.0,
+        "next": "02"
+      },
+      "02": {
+        "speaker": "The Collector",
+        "text": "You do. It's a lovely thing, your hair. I'd hate to see it go grey.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S05__02__The_Collector.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "Okay. Hi. We're — we're new.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S05__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "The Collector",
+        "text": "I know. I watched you arrive. I always watch. You're the quiet one. I was the quiet one. It doesn't help. I thought it would help.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S05__04__The_Collector.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "Who are you.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S05__05__Momoras.mp3"
+      },
+      "06": {
+        "speaker": "The Collector",
+        "text": "I'm the person who's been keeping this world warm for four hundred years. And I've been doing it wrong. But not as wrong as I'd be doing it if I stopped.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S05__06__The_Collector.mp3"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "We're not here to —",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S05__07__Amoras.mp3"
+      },
+      "08": {
+        "speaker": "The Collector",
+        "text": "You're here because you downloaded a game. I know. I put it there. You're the first ones in a hundred years. I wanted to see if it would work.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/CS-S05__08__The_Collector.mp3"
+      },
+      "09": {
+        "speaker": "Momoras",
+        "text": "What would work.",
+        "next": "10",
+        "voice_clip": "res://audio/voices/CS-S05__09__Momoras.mp3"
+      },
+      "10": {
+        "speaker": "The Collector",
+        "text": "This world is dying. The only way to save it is to wake the dreamer under it. And the only way to wake the dreamer is for someone to get to the bell at the top of my tower. Which no one has ever done. Which I have made very, very difficult to do.",
+        "next": "11",
+        "voice_clip": "res://audio/voices/CS-S05__10__The_Collector.mp3"
+      },
+      "11": {
+        "speaker": "Amoras",
+        "text": "So you're — you're the bad guy?",
+        "next": "12",
+        "voice_clip": "res://audio/voices/CS-S05__11__Amoras.mp3"
+      },
+      "12": {
+        "speaker": "The Collector",
+        "text": "I'm the only guy. I'm the person who decided, a very long time ago, that if I couldn't save everyone, I'd keep the warmth somewhere safe. And I've been holding it ever since. You can try to take it. I'd like it if you did. But I'm not going to make it easy. Because if I make it easy and you fail, the whole world goes cold. And if I make it easy and you succeed, I don't get to be the one who saved it. And I've been the one who saved it for four hundred years. It's the only thing I have.",
+        "next": "13",
+        "voice_clip": "res://audio/voices/CS-S05__12__The_Collector.mp3"
+      },
+      "13": {
+        "speaker": "The Collector",
+        "text": "The village is that way. Auntie Antenna will explain. She's been waiting for you. She's been waiting for someone for a hundred years. Tell her I said hello. Tell her I'm sorry. Tell her both. She'll know what I mean.",
+        "next": "14",
+        "voice_clip": "res://audio/voices/CS-S05__13__The_Collector.mp3"
+      },
+      "14": {
+        "cue": "collector_leaves",
+        "wait": 2.0,
+        "next": "15"
+      },
+      "15": {
+        "speaker": "Amoras",
+        "text": "Momo.",
+        "next": "16",
+        "voice_clip": "res://audio/voices/CS-S05__15__Amoras.mp3"
+      },
+      "16": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "next": "17",
+        "voice_clip": "res://audio/voices/CS-S05__16__Momoras.mp3"
+      },
+      "17": {
+        "speaker": "Amoras",
+        "text": "I don't think he's the bad guy.",
+        "next": "18",
+        "voice_clip": "res://audio/voices/CS-S05__17__Amoras.mp3"
+      },
+      "18": {
+        "speaker": "Momoras",
+        "text": "No. I think he's worse.",
+        "next": "19",
+        "voice_clip": "res://audio/voices/CS-S05__18__Momoras.mp3"
+      },
+      "19": {
+        "wait": 1.0,
+        "next": "20"
+      },
+      "20": {
+        "objective": "Find the village.",
+        "wait": 2.0
+      }
+    }
+  },
+  "CS-S06": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "It's beautiful.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S06__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "It's dying.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S06__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "Both can be true.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S06__03__Amoras.mp3"
+      },
+      "04": {
+        "cue": "pip_runs_up",
+        "wait": 1.5,
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Pip",
+        "text": "Are you the ones? Are you the ones who came from the real world?",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S06__05__Pip.mp3"
+      },
+      "06": {
+        "speaker": "Amoras",
+        "text": "We're the ones who came from somewhere. That's for sure.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S06__06__Amoras.mp3"
+      },
+      "07": {
+        "speaker": "Pip",
+        "text": "I drew the sun. Because the sky doesn't have one right now. I drew it so it doesn't forget what it looks like.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S06__07__Pip.mp3"
+      },
+      "08": {
+        "speaker": "Amoras",
+        "text": "That's a really good sun.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/CS-S06__08__Amoras.mp3"
+      },
+      "09": {
+        "speaker": "Pip",
+        "text": "It's got a smile. Suns should smile.",
+        "next": "10",
+        "voice_clip": "res://audio/voices/CS-S06__09__Pip.mp3"
+      },
+      "10": {
+        "speaker": "Momoras",
+        "text": "Yeah. They should.",
+        "objective": "Find Auntie at the bell tower.",
+        "voice_clip": "res://audio/voices/CS-S06__10__Momoras.mp3"
+      }
+    }
+  },
+  "CS-S07": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "cue": "face_auntie",
+        "wait": 0.3,
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Auntie Antenna",
+        "text": "You're late.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S07__02__Auntie_Antenna.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "The sun's late too. We're even.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S07__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Auntie Antenna",
+        "text": "Fair. You met him. Of course you met him. He does that. He likes to look at the new ones before he goes back to his jar.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S07__04__Auntie_Antenna.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "He said you'd explain.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S07__05__Momoras.mp3"
+      },
+      "06": {
+        "speaker": "Auntie Antenna",
+        "text": "Beyond Dreams is dying. Has been for a hundred years. The Collector sits in his Spire and takes the colour out of everything and puts it in a jar. He was a person once. Now he's a jar with a person around it.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S07__06__Auntie_Antenna.mp3"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "How do we stop him?",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S07__07__Amoras.mp3"
+      },
+      "08": {
+        "speaker": "Auntie Antenna",
+        "text": "You can't. Not yet. You need to wake Morrow. Morrow's the dream under the world. Wake Morrow and the world refills with colour. But waking Morrow kills everyone who's already grey. And it kills the Collector. And it might kill the world. Or it might save it. Nobody's ever done it.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/CS-S07__08__Auntie_Antenna.mp3"
+      },
+      "09": {
+        "speaker": "Momoras",
+        "text": "What happens if nobody does it?",
+        "next": "10",
+        "voice_clip": "res://audio/voices/CS-S07__09__Momoras.mp3"
+      },
+      "10": {
+        "speaker": "Auntie Antenna",
+        "text": "Everyone goes grey. Including you two. So. Welcome. Make yourselves at home. Don't touch the kettle.",
+        "next": "11",
+        "voice_clip": "res://audio/voices/CS-S07__10__Auntie_Antenna.mp3"
+      },
+      "11": {
+        "speaker": "Auntie Antenna",
+        "text": "These belonged to people who are gone. Use them better than they did.",
+        "cue": "give_weapons",
+        "next": "12",
+        "voice_clip": "res://audio/voices/CS-S07__11__Auntie_Antenna.mp3"
+      },
+      "12": {
+        "speaker": "Amoras",
+        "text": "What were their names?",
+        "next": "13",
+        "voice_clip": "res://audio/voices/CS-S07__12__Amoras.mp3"
+      },
+      "13": {
+        "speaker": "Auntie Antenna",
+        "text": "Wren. And Sable. Wren was my friend. Sable was her brother. They went up the Spire. They didn't come back down. So. Use them better.",
+        "next": "14",
+        "voice_clip": "res://audio/voices/CS-S07__13__Auntie_Antenna.mp3"
+      },
+      "14": {
+        "speaker": "Momoras",
+        "text": "We will.",
+        "next": "15",
+        "voice_clip": "res://audio/voices/CS-S07__14__Momoras.mp3"
+      },
+      "15": {
+        "speaker": "Auntie Antenna",
+        "text": "Don't promise. Just do it. Go find Tallow. She's at the gate. She'll spar with you. She'll win. Let her. You'll learn something.",
+        "objective": "Find Tallow at the gate.",
+        "set": {
+          "auntie_briefed": true
+        },
+        "voice_clip": "res://audio/voices/CS-S07__15__Auntie_Antenna.mp3"
+      }
+    }
+  },
+  "CS-S08": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Auntie Antenna",
+        "text": "The kettle's gone. I know it's a small thing. But it's my kettle. It's from my village. My real one. Before all this. Find it. Please.",
+        "set": {
+          "kettle_asked": true
+        },
+        "voice_clip": "res://audio/voices/CS-S08__01__Auntie_Antenna.mp3"
+      }
+    }
+  },
+  "CS-S08_RETURN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "cue": "give_kettle",
+        "wait": 1.0,
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Auntie Antenna",
+        "text": "…Thank you.",
+        "cue": "static_tears",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S08_RETURN__02__Auntie_Antenna.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "She's crying in static.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S08_RETURN__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "Don't make it weird.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S08_RETURN__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "I'm making it a little weird. But softly.",
+        "set": {
+          "kettle_found": true
+        },
+        "voice_clip": "res://audio/voices/CS-S08_RETURN__05__Amoras.mp3"
+      }
+    }
+  },
+  "CS-S09": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Pip",
+        "text": "Can you hold it? Just for a minute. I want to go get some colour for it. From the field. I'm not supposed to go to the field. But the sun needs colour.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S09__01__Pip.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Pip. I'll hold it. But you stay where I can see you. Okay?",
+        "cue": "hold_drawing",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S09__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Pip",
+        "text": "Okay. I'll be quick.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S09__03__Pip.mp3"
+      },
+      "04": {
+        "cue": "pip_runs_off",
+        "wait": 2.0,
+        "next": "05"
+      },
+      "05": {
+        "cue": "drawing_glows",
+        "wait": 2.0,
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "It's glowing.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S09__06__Momoras.mp3"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "Yeah.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S09__07__Amoras.mp3"
+      },
+      "08": {
+        "speaker": "Momoras",
+        "text": "You're glowing.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/CS-S09__08__Momoras.mp3"
+      },
+      "09": {
+        "speaker": "Amoras",
+        "text": "I'm glowing.",
+        "next": "10",
+        "voice_clip": "res://audio/voices/CS-S09__09__Amoras.mp3"
+      },
+      "10": {
+        "speaker": "Amoras",
+        "text": "Momo. What is this?",
+        "next": "11",
+        "voice_clip": "res://audio/voices/CS-S09__10__Amoras.mp3"
+      },
+      "11": {
+        "speaker": "Momoras",
+        "text": "I don't know. But it's not doing it to me.",
+        "next": "12",
+        "voice_clip": "res://audio/voices/CS-S09__11__Momoras.mp3"
+      },
+      "12": {
+        "cue": "pip_returns",
+        "wait": 2.5,
+        "next": "13"
+      },
+      "13": {
+        "speaker": "Pip",
+        "text": "I got petals! It's glowing. The sun is glowing.",
+        "next": "14",
+        "voice_clip": "res://audio/voices/CS-S09__13__Pip.mp3"
+      },
+      "14": {
+        "speaker": "Amoras",
+        "text": "Yeah. It is.",
+        "next": "15",
+        "voice_clip": "res://audio/voices/CS-S09__14__Amoras.mp3"
+      },
+      "15": {
+        "speaker": "Pip",
+        "text": "It's the warmest thing I've ever had.",
+        "cue": "give_back_drawing",
+        "set": {
+          "sun_drawing": true
+        },
+        "voice_clip": "res://audio/voices/CS-S09__15__Pip.mp3"
+      }
+    }
+  },
+  "CS-S10": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Tallow",
+        "text": "You're the ones Auntie sent? Great. Try not to cry.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S10__01__Tallow.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "I make no promises. I'm very hydrated.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S10__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Tallow",
+        "text": "You think being soft is a strategy? I've watched you talk to a rock. The night doesn't care about your feelings. The night bites.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S10__03__Tallow.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "It does.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S10__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Tallow",
+        "text": "…You. Quiet one. You know it bites.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S10__05__Tallow.mp3"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "I've been bitten.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S10__06__Momoras.mp3"
+      },
+      "07": {
+        "speaker": "Tallow",
+        "text": "I like you. Broom up. Both of you. Let's see what the real world taught you.",
+        "next": "choice",
+        "voice_clip": "res://audio/voices/CS-S10__07__Tallow.mp3"
+      },
+      "choice": {
+        "screen": "",
+        "choices": [
+          {
+            "text": "Fight",
+            "next": "fight"
+          },
+          {
+            "text": "Talk instead",
+            "next": "talk01"
+          }
+        ]
+      },
+      "talk01": {
+        "speaker": "Amoras",
+        "text": "I'm not going to fight you.",
+        "next": "talk02",
+        "voice_clip": "res://audio/voices/CS-S10__talk01__Amoras.mp3"
+      },
+      "talk02": {
+        "speaker": "Tallow",
+        "text": "That's a strategy?",
+        "next": "talk03",
+        "voice_clip": "res://audio/voices/CS-S10__talk02__Tallow.mp3"
+      },
+      "talk03": {
+        "speaker": "Amoras",
+        "text": "It's a choice. You're not the night. You're a kid with a broom. I don't want to hit either of you.",
+        "next": "talk04",
+        "voice_clip": "res://audio/voices/CS-S10__talk03__Amoras.mp3"
+      },
+      "talk04": {
+        "speaker": "Tallow",
+        "text": "…You're weird. I'll allow it. I've been up all night holding this gate. Nobody's ever told me I could stop.",
+        "next": "talk05",
+        "voice_clip": "res://audio/voices/CS-S10__talk04__Tallow.mp3"
+      },
+      "talk05": {
+        "speaker": "Amoras",
+        "text": "You can stop.",
+        "next": "talk06",
+        "voice_clip": "res://audio/voices/CS-S10__talk05__Amoras.mp3"
+      },
+      "talk06": {
+        "speaker": "Tallow",
+        "text": "Nobody's ever told me that either. Weird. Okay. Go do the thing. I'll watch the gate. Shout if the moth comes.",
+        "next": "talk07",
+        "voice_clip": "res://audio/voices/CS-S10__talk06__Tallow.mp3"
+      },
+      "talk07": {
+        "speaker": "Momoras",
+        "text": "What moth?",
+        "next": "talk08",
+        "voice_clip": "res://audio/voices/CS-S10__talk07__Momoras.mp3"
+      },
+      "talk08": {
+        "speaker": "Tallow",
+        "text": "It's what I call the thing I'm scared of. You know. A moth.",
+        "next": "talk09",
+        "voice_clip": "res://audio/voices/CS-S10__talk08__Tallow.mp3"
+      },
+      "talk09": {
+        "speaker": "Momoras",
+        "text": "I have a moth too.",
+        "next": "talk10",
+        "voice_clip": "res://audio/voices/CS-S10__talk09__Momoras.mp3"
+      },
+      "talk10": {
+        "speaker": "Tallow",
+        "text": "Everyone does.",
+        "set": {
+          "tallow_talked": true
+        },
+        "objective": "Find Sir Napsalot in Snooze Fields.",
+        "voice_clip": "res://audio/voices/CS-S10__talk10__Tallow.mp3"
+      },
+      "fight": {
+        "cue": "tallow_fight",
+        "wait": 0.2
+      }
+    }
+  },
+  "CS-S10_WIN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Tallow",
+        "text": "Okay. Okay! You're soft and you hit. That's cheating.",
+        "next": "02",
+        "set": {
+          "tallow_respect": true
+        },
+        "voice_clip": "res://audio/voices/CS-S10_WIN__01__Tallow.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "You said the night bites. I figured I'd learn to bite back.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S10_WIN__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Tallow",
+        "text": "For luck. Don't read into it. I have plenty of luck and it's all the cheap kind.",
+        "objective": "Find Sir Napsalot in Snooze Fields.",
+        "voice_clip": "res://audio/voices/CS-S10_WIN__03__Tallow.mp3"
+      }
+    }
+  },
+  "CS-S10_LOSE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Tallow",
+        "text": "You're soft. Soft isn't weak. But learn to block.",
+        "next": "02",
+        "set": {
+          "tallow_pity": true
+        },
+        "voice_clip": "res://audio/voices/CS-S10_LOSE__01__Tallow.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Noted.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S10_LOSE__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Tallow",
+        "text": "Don't tell anyone I pulled you up. I have a reputation. It's mostly people I've knocked over.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S10_LOSE__03__Tallow.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "Thank you.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S10_LOSE__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Tallow",
+        "text": "You're welcome. He talks, doesn't he. When it counts.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S10_LOSE__05__Tallow.mp3"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "When it counts.",
+        "objective": "Find Sir Napsalot in Snooze Fields.",
+        "voice_clip": "res://audio/voices/CS-S10_LOSE__06__Momoras.mp3"
+      }
+    }
+  },
+  "CS-S11": {
+    "start": "00",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "What are those.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S11__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Pallid. Auntie said they were dream-people.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S11__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "They don't look like people.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S11__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "They don't look like much of anything.",
+        "voice_clip": "res://audio/voices/CS-S11__04__Momoras.mp3"
+      },
+      "00": {
+        "cue": "pallid_emerge",
+        "wait": 2.2,
+        "next": "01"
+      }
+    }
+  },
+  "CS-S11_LATCH": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Get off him!",
+        "voice_clip": "res://audio/voices/CS-S11_LATCH__01__Amoras.mp3"
+      }
+    }
+  },
+  "CS-S11_FREED": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "…Thanks.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S11_FREED__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Don't make it weird.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S11_FREED__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "I'm making it a little weird.",
+        "voice_clip": "res://audio/voices/CS-S11_FREED__03__Momoras.mp3"
+      }
+    }
+  },
+  "CS-S11_AFTER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Momo.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S11_AFTER__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S11_AFTER__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "Those were people.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S11_AFTER__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "They were people who went grey.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S11_AFTER__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "We just killed them.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S11_AFTER__05__Amoras.mp3"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "We just let them rest. There's a difference.",
+        "objective": "Snooze Fields.",
+        "set": {
+          "ambush_done": true
+        },
+        "voice_clip": "res://audio/voices/CS-S11_AFTER__06__Momoras.mp3"
+      }
+    }
+  },
+  "CS-S11_RETRY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "text": "You wake up by the bell tower. The Pallid are still out past the gate."
+      }
+    }
+  },
+  "CS-S12": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Auntie Antenna",
+        "text": "That's the Greywether. He's a Pallid captain. He's been draining Emberfall's fields for years. You can't beat him. Not yet. Survive. Get back to the village. Get back to me.",
+        "next": "02",
+        "set": {
+          "greywether_seen": true
+        },
+        "voice_clip": "res://audio/voices/CS-S12__01__Auntie_Antenna.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Survive. Great. Love that. Love that for us.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S12__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "Two minutes.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S12__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "What?",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S12__04__Amoras.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "Two minutes. Then we run.",
+        "objective": "Survive.",
+        "voice_clip": "res://audio/voices/CS-S12__05__Momoras.mp3"
+      }
+    }
+  },
+  "CS-S12_PIP": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Pip",
+        "text": "I found colour! I found colour for the sun!",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S12_PIP__01__Pip.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Pip — PIP, RUN —",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S12_PIP__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Pip",
+        "text": "It's for the sun! It's so the sun doesn't forget!",
+        "voice_clip": "res://audio/voices/CS-S12_PIP__03__Pip.mp3"
+      }
+    }
+  },
+  "CS-S13": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Pip.",
+        "voice_clip": "res://audio/voices/CS-S13__01__Amoras.mp3"
+      }
+    }
+  },
+  "CS-S13_AFTER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "I have a sword that glows.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "We were too late.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "Momo —",
+        "next": "04",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "We were too late.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "He was eight.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__05__Amoras.mp3"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__06__Momoras.mp3"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "He was eight and he drew a sun and he just wanted to give it colour.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__07__Amoras.mp3"
+      },
+      "08": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__08__Momoras.mp3"
+      },
+      "09": {
+        "speaker": "Amoras",
+        "text": "We need to get stronger.",
+        "next": "10",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__09__Amoras.mp3"
+      },
+      "10": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "next": "11",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__10__Momoras.mp3"
+      },
+      "11": {
+        "speaker": "Amoras",
+        "text": "We need to get strong enough to kill the thing that did this.",
+        "next": "12",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__11__Amoras.mp3"
+      },
+      "12": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "next": "13",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__12__Momoras.mp3"
+      },
+      "13": {
+        "speaker": "Amoras",
+        "text": "Then we go to Snooze Fields.",
+        "next": "14",
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__13__Amoras.mp3"
+      },
+      "14": {
+        "speaker": "Momoras",
+        "text": "Then we go.",
+        "objective": "Snooze Fields.",
+        "set": {
+          "pip_gone": true,
+          "awakened": true
+        },
+        "voice_clip": "res://audio/voices/CS-S13_AFTER__14__Momoras.mp3"
+      }
+    }
+  },
+  "SLICE_END": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "title": "BEYOND DREAMS",
+        "text": "THE WAKEWALKERS — BEYOND DREAMS: THE END"
+      }
+    }
+  },
+  "SNZ_ARRIVE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "title": "SNOOZE FIELDS",
+        "wait": 3.0,
+        "next": "02"
+      },
+      "02": {
+        "objective": "Find Sir Napsalot in Snooze Fields.",
+        "wait": 0.1
+      }
+    }
+  },
+  "SNZ_NAPSALOT": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "Zzz… Halt. Who goes there. Quietly.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__01__Sir_Napsalot.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Amoras. Lamplighter. Also this is Momoras. He's my brother. He's rude.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Sir Napsalot",
+        "text": "I am horizontal. There is a difference.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__03__Sir_Napsalot.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "The Hush is fading.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__04__Amoras.mp3"
+      },
+      "05": {
+        "speaker": "Sir Napsalot",
+        "text": "Everything fades. The trick is what you plant first.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__05__Sir_Napsalot.mp3"
+      },
+      "06": {
+        "screen": "First the thing that warms the seed.\nThen the thing that remembers the tea.\nLast the thing that rings too loud.\nWake me up and I'll be proud.",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "Riddle. I hate riddles. I'm going to solve it by panicking.",
+        "screen": "",
+        "next": "08",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__07__Amoras.mp3"
+      },
+      "08": {
+        "speaker": "Momoras",
+        "text": "Sun. Teacup. Bell.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__08__Momoras.mp3"
+      },
+      "09": {
+        "speaker": "Amoras",
+        "text": "You solved it already?",
+        "next": "10",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__09__Amoras.mp3"
+      },
+      "10": {
+        "speaker": "Momoras",
+        "text": "It's not hard.",
+        "next": "11",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__10__Momoras.mp3"
+      },
+      "11": {
+        "speaker": "Amoras",
+        "text": "It was a little hard!",
+        "next": "12",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__11__Amoras.mp3"
+      },
+      "12": {
+        "speaker": "Momoras",
+        "text": "Yeah. A little.",
+        "objective": "Wake Sir Napsalot.",
+        "voice_clip": "res://audio/voices/SNZ_NAPSALOT__12__Momoras.mp3"
+      }
+    }
+  },
+  "SNZ_FLOWER_SUN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sun Flower",
+        "text": "I'm not asleep. I'm photosynthesizing with my eyes closed.",
+        "voice_clip": "res://audio/voices/SNZ_FLOWER_SUN__01__Sun_Flower.mp3"
+      }
+    }
+  },
+  "SNZ_FLOWER_TEACUP": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Teacup Flower",
+        "text": "I remember being held.",
+        "voice_clip": "res://audio/voices/SNZ_FLOWER_TEACUP__01__Teacup_Flower.mp3"
+      }
+    }
+  },
+  "SNZ_FLOWER_BELL": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Bell Flower",
+        "text": "I'm going to be so loud.",
+        "voice_clip": "res://audio/voices/SNZ_FLOWER_BELL__01__Bell_Flower.mp3"
+      }
+    }
+  },
+  "SNZ_WAKE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "text": "How do you wake him?",
+        "choices": [
+          {
+            "text": "Say the rhyme, softly.",
+            "set": {
+              "napsalot_gentle": true
+            }
+          },
+          {
+            "text": "Dump water on him.",
+            "set": {
+              "napsalot_grumpy": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "SNZ_WAKE_GENTLE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "I had the strangest dream. I was a scarecrow. Oh. Right. I am a scarecrow.",
+        "cue": "napsalot_wakes",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GENTLE__01__Sir_Napsalot.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "You were asleep for a hundred years.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GENTLE__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Sir Napsalot",
+        "text": "I guarded the sleeping sun. Then I took a nap. Best decision of my life.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GENTLE__03__Sir_Napsalot.mp3"
+      },
+      "04": {
+        "speaker": "Sir Napsalot",
+        "text": "This one's warm. Don't put it in your pocket unless you want a toasty pocket.",
+        "cue": "give_ember",
+        "next": "05",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GENTLE__04__Sir_Napsalot.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "Why does it feel like a kitchen?",
+        "next": "06",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GENTLE__05__Momoras.mp3"
+      },
+      "06": {
+        "speaker": "Sir Napsalot",
+        "text": "Because warmth remembers being somewhere.",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GENTLE__06__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "SNZ_WAKE_GRUMPY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "…You wet a scarecrow. I am moist. I am a moist knight. I will be moist for the rest of this adventure.",
+        "cue": "napsalot_wakes",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GRUMPY__01__Sir_Napsalot.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Worth it.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GRUMPY__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "You made a hundred-year-old knight wet.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GRUMPY__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "Worth it.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/SNZ_WAKE_GRUMPY__04__Amoras.mp3"
+      },
+      "05": {
+        "cue": "give_ember",
+        "wait": 2.2
+      }
+    }
+  },
+  "SNZ_MASTERY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "You two woke up loud. Loud is not the same as ready. Hit the straw fellows.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_MASTERY__01__Sir_Napsalot.mp3"
+      },
+      "02": {
+        "speaker": "Sir Napsalot",
+        "text": "Amoras. Hearth Surge starts in the belly, not the arms.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/SNZ_MASTERY__02__Sir_Napsalot.mp3"
+      },
+      "03": {
+        "speaker": "Sir Napsalot",
+        "text": "Momoras. Thunderclap. Look where you want to land, then go.",
+        "objective": "Practise on the straw dummies.",
+        "voice_clip": "res://audio/voices/SNZ_MASTERY__03__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "SNZ_MASTERY_DONE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "Good. Fire breaks a guard. Thunder stops a big thing mid-swing. Remember that.",
+        "voice_clip": "res://audio/voices/SNZ_MASTERY_DONE__01__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "SNZ_MARROW": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Marrow",
+        "text": "Oh! You're the ones from the field! Nobody's crossed Emberfall in years. I'm Marrow. I grow things. Well — I used to. Now I mostly apologize to dirt.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_MARROW__01__Marrow.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "We're heading to Porcelain.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/SNZ_MARROW__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Marrow",
+        "text": "Through here? You'll need to get past the Drowseman. He's the one who drained half our field. And he took my best sunflowers.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/SNZ_MARROW__03__Marrow.mp3"
+      },
+      "04": {
+        "speaker": "Marrow",
+        "text": "If you find that silent sunflower out there — the one that's neither yellow nor grey — tell me what it is. It's been bothering me.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/SNZ_MARROW__04__Marrow.mp3"
+      },
+      "05": {
+        "speaker": "Marrow",
+        "text": "And if you have a minute, help me plant this dream-seed. It's the last one I've got.",
+        "set": {
+          "marrow_met": true
+        },
+        "voice_clip": "res://audio/voices/SNZ_MARROW__05__Marrow.mp3"
+      }
+    }
+  },
+  "SNZ_SILENT": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "It's humming.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_SILENT__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Flowers don't hum.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/SNZ_SILENT__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "This one does. It's holding a charge. Like it's waiting to be used.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/SNZ_SILENT__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "You should take it.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/SNZ_SILENT__04__Amoras.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "Yeah. I think I should.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/SNZ_SILENT__05__Momoras.mp3"
+      },
+      "06": {
+        "title": "THUNDERVEIN",
+        "cue": "thundervein",
+        "wait": 2.4,
+        "set": {
+          "silent_sunflower_done": true
+        }
+      }
+    }
+  },
+  "SNZ_GARDEN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Marrow",
+        "text": "There. If it blooms, we'll know the soil's not dead yet.",
+        "cue": "plant_seed",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_GARDEN__01__Marrow.mp3"
+      },
+      "02": {
+        "speaker": "Marrow",
+        "text": "Take this. A healing dreamflower. One use. Use it when it counts.",
+        "set": {
+          "marrow_garden_done": true,
+          "dreamflower": true
+        },
+        "next": "03",
+        "voice_clip": "res://audio/voices/SNZ_GARDEN__02__Marrow.mp3"
+      },
+      "03": {
+        "screen": "HEALING DREAMFLOWER\n[H] in a fight. One use."
+      }
+    }
+  },
+  "SNZ_BOSS": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Drowseman",
+        "text": "Sleep… all sleep… nothing hurts… nothing leaves…",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_BOSS__01__Drowseman.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "I don't want to sleep. I want my brother to stop worrying for five minutes.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/SNZ_BOSS__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "That's never happening.",
+        "objective": "Defeat the Drowseman.",
+        "voice_clip": "res://audio/voices/SNZ_BOSS__03__Momoras.mp3"
+      }
+    }
+  },
+  "SNZ_MARROW_FALL": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Marrow",
+        "text": "Amo — LOOK OUT —",
+        "cue": "marrow_runs",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_MARROW_FALL__01__Marrow.mp3"
+      },
+      "02": {
+        "cue": "marrow_struck",
+        "wait": 1.6,
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Marrow",
+        "text": "Grow something… where I was… okay?",
+        "next": "04",
+        "voice_clip": "res://audio/voices/SNZ_MARROW_FALL__03__Marrow.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "Marrow —",
+        "next": "05",
+        "voice_clip": "res://audio/voices/SNZ_MARROW_FALL__04__Amoras.mp3"
+      },
+      "05": {
+        "cue": "marrow_still",
+        "wait": 2.2,
+        "set": {
+          "marrow_dead": true
+        }
+      }
+    }
+  },
+  "SNZ_RETRY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "Up. The only one who naps on my watch is me.",
+        "voice_clip": "res://audio/voices/SNZ_RETRY__01__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "SNZ_AFTER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "He didn't even know us.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_AFTER__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "He knew enough.",
+        "voice_clip": "res://audio/voices/SNZ_AFTER__02__Amoras.mp3"
+      }
+    }
+  },
+  "SNZ_AFTER_GENTLE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "A good farmer. A better knight than me. He stood his ground.",
+        "voice_clip": "res://audio/voices/SNZ_AFTER_GENTLE__01__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "SNZ_AFTER_GRUMPY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "A good farmer. I'll be moist in his honor.",
+        "voice_clip": "res://audio/voices/SNZ_AFTER_GRUMPY__01__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "SNZ_PORCELAIN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "We go to Porcelain.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/SNZ_PORCELAIN__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Yeah. We go.",
+        "objective": "Go to Porcelain.",
+        "voice_clip": "res://audio/voices/SNZ_PORCELAIN__02__Amoras.mp3"
+      }
+    }
+  },
+  "CONSOLE_UI": {
+    "clock": "23:48",
+    "clock_midnight": "00:00",
+    "profile": "AMORAS + MOMORAS",
+    "store_tab": "STORE",
+    "nav": [
+      "Featured",
+      "Free",
+      "Library",
+      "Settings"
+    ],
+    "title": "BEYOND DREAMS",
+    "blurb": "Live in it until you finish it.",
+    "chips": [
+      "FREE",
+      "MYSTERY",
+      "1 REVIEW",
+      "HORROR? / ADVENTURE?"
+    ],
+    "price": "FREE — 0.00",
+    "review_name": "AN_OLD_FRIEND",
+    "review_text": "\"It's not a game. Don't press yes. If you do, find the bell before it finds you.\"",
+    "download": "DOWNLOAD",
+    "downloading": "Downloading...",
+    "installing": "Installing...",
+    "ready": "Ready",
+    "continue_hint": "E / Click   Continue",
+    "select_hint": "Arrows / mouse   Choose      Enter / Click   Confirm"
+  },
+  "PRC_ARRIVE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "title": "PORCELAIN",
+        "wait": 3.0,
+        "objective": "Find Juniper in Porcelain."
+      }
+    }
+  },
+  "PRC_JUNIPER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Juniper",
+        "text": "Oh! Visitors. I'm Juniper. I'm made of static. It's a long story. Actually, it's a short story: I woke up one day and here I was.",
+        "cue": "juniper_happy",
+        "voice_clip": "res://audio/voices/PRC_JUNIPER__01__Juniper.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Are you okay?",
+        "voice_clip": "res://audio/voices/PRC_JUNIPER__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Juniper",
+        "text": "I'm warm. I think that's okay.",
+        "voice_clip": "res://audio/voices/PRC_JUNIPER__03__Juniper.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Juniper",
+        "text": "You're quiet.",
+        "voice_clip": "res://audio/voices/PRC_JUNIPER__04__Juniper.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "voice_clip": "res://audio/voices/PRC_JUNIPER__05__Momoras.mp3",
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Juniper",
+        "text": "I like quiet. Quiet means I can hear myself hum.",
+        "voice_clip": "res://audio/voices/PRC_JUNIPER__06__Juniper.mp3",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Momoras",
+        "text": "You hum?",
+        "voice_clip": "res://audio/voices/PRC_JUNIPER__07__Momoras.mp3",
+        "next": "08"
+      },
+      "08": {
+        "speaker": "Juniper",
+        "text": "All the time! It's the only thing I do better than talking.",
+        "cue": "juniper_happy",
+        "objective": "Find a way to the Ember of Memory.",
+        "voice_clip": "res://audio/voices/PRC_JUNIPER__08__Juniper.mp3"
+      }
+    }
+  },
+  "PRC_ROOF": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Juniper",
+        "text": "That's my roof. I've been under it for a while. It's very roof-y.",
+        "voice_clip": "res://audio/voices/PRC_ROOF__01__Juniper.mp3"
+      }
+    }
+  },
+  "PRC_PLATE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "text": "The plate is in the way.",
+        "choices": [
+          {
+            "text": "Momoras. Pop it.",
+            "set": {
+              "juniper_plate_broken": true
+            }
+          },
+          {
+            "text": "Wait. I see something.",
+            "set": {
+              "juniper_bridge": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "PRC_PLATE_POP": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "It's his roof.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_POP__01__Momoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "It's blocking the ember.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_POP__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "It's his roof.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_POP__03__Momoras.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "I know.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_POP__04__Amoras.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "…Okay.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_POP__05__Momoras.mp3",
+        "next": "06"
+      },
+      "06": {
+        "cue": "storm",
+        "wait": 2.6,
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Juniper",
+        "text": "Oh. That was my roof. But okay. I'm flexible. I'm static. Now I can see the sky. The sky is grey and warm. That's the whole sky.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_POP__07__Juniper.mp3",
+        "next": "08"
+      },
+      "08": {
+        "speaker": "Momoras",
+        "text": "I'm sorry.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_POP__08__Momoras.mp3"
+      }
+    }
+  },
+  "PRC_PLATE_SEE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "cue": "lantern",
+        "wait": 2.6,
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Juniper",
+        "text": "You saw a bridge? Nobody ever sees my bridge. I thought I made it up.",
+        "cue": "juniper_happy",
+        "voice_clip": "res://audio/voices/PRC_PLATE_SEE__02__Juniper.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "It's a very good bridge.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_SEE__03__Amoras.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Juniper",
+        "text": "It goes nowhere. That's the point. Bridges are for going nowhere with someone. I've been waiting for someone.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_SEE__04__Juniper.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "How did you see it?",
+        "voice_clip": "res://audio/voices/PRC_PLATE_SEE__05__Momoras.mp3",
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Amoras",
+        "text": "I don't know. It was like — you know when something's there and you just have to look at it right?",
+        "voice_clip": "res://audio/voices/PRC_PLATE_SEE__06__Amoras.mp3",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Momoras",
+        "text": "No.",
+        "voice_clip": "res://audio/voices/PRC_PLATE_SEE__07__Momoras.mp3",
+        "next": "08"
+      },
+      "08": {
+        "speaker": "Amoras",
+        "text": "I'll teach you.",
+        "cue": "lantern_away",
+        "voice_clip": "res://audio/voices/PRC_PLATE_SEE__08__Amoras.mp3"
+      }
+    }
+  },
+  "PRC_CHIP": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Chip",
+        "text": "…not grey. Not grey yet.",
+        "voice_clip": "res://audio/voices/PRC_CHIP__01__Chip.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Hey. Little guy. You want to come with us?",
+        "voice_clip": "res://audio/voices/PRC_CHIP__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Chip",
+        "text": "Chip.",
+        "cue": "chip_salute",
+        "voice_clip": "res://audio/voices/PRC_CHIP__03__Chip.mp3",
+        "next": "04"
+      },
+      "04": {
+        "screen": "CHIP\nscout companion\nJoined the party.",
+        "set": {
+          "chip_joined": true
+        },
+        "next": "05"
+      },
+      "05": {
+        "screen": "",
+        "wait": 0.1
+      }
+    }
+  },
+  "PRC_QUESTION": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Juniper",
+        "text": "Can I ask you something? What's a dream?",
+        "voice_clip": "res://audio/voices/PRC_QUESTION__01__Juniper.mp3"
+      }
+    }
+  },
+  "PRC_ANSWER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "text": "Juniper is waiting.",
+        "choices": [
+          {
+            "text": "You're a dream, Juniper.",
+            "set": {
+              "juniper_told_truth": true
+            }
+          },
+          {
+            "text": "You're a person. That's all.",
+            "set": {
+              "juniper_protected": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "PRC_TRUTH": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "You're a dream, Juniper.",
+        "cue": "juniper_sad",
+        "voice_clip": "res://audio/voices/PRC_TRUTH__01__Amoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Juniper",
+        "text": "That's rude. I'm a person.",
+        "voice_clip": "res://audio/voices/PRC_TRUTH__02__Juniper.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Juniper",
+        "text": "But… thank you for saying it like it’s a fact. Facts are less scary than maybe.",
+        "voice_clip": "res://audio/voices/PRC_TRUTH__03__Juniper.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "You're still here.",
+        "voice_clip": "res://audio/voices/PRC_TRUTH__04__Amoras.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Juniper",
+        "text": "I'm still here. I decided it doesn't matter. That's a very person thing to decide, isn't it?",
+        "cue": "juniper_happy",
+        "voice_clip": "res://audio/voices/PRC_TRUTH__05__Juniper.mp3",
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "It is. It really is.",
+        "voice_clip": "res://audio/voices/PRC_TRUTH__06__Momoras.mp3"
+      }
+    }
+  },
+  "PRC_KIND": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "You're a person. That's all.",
+        "voice_clip": "res://audio/voices/PRC_KIND__01__Amoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Juniper",
+        "text": "Good. I was worried I was a metaphor.",
+        "cue": "juniper_happy",
+        "voice_clip": "res://audio/voices/PRC_KIND__02__Juniper.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "You lied.",
+        "voice_clip": "res://audio/voices/PRC_KIND__03__Momoras.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "I know.",
+        "voice_clip": "res://audio/voices/PRC_KIND__04__Amoras.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "I think it was a kind lie. I think kind lies are heavy.",
+        "voice_clip": "res://audio/voices/PRC_KIND__05__Momoras.mp3"
+      }
+    }
+  },
+  "PRC_EMBER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Juniper",
+        "text": "This is the Ember of Memory. It smells like a kitchen you've never been in. It's yours now.",
+        "cue": "give_memory",
+        "voice_clip": "res://audio/voices/PRC_EMBER__01__Juniper.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Why are you giving it to me?",
+        "voice_clip": "res://audio/voices/PRC_EMBER__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Juniper",
+        "text": "Because you're going to do something big, and I'm just a boy in a cup. Also I think I'm supposed to.",
+        "voice_clip": "res://audio/voices/PRC_EMBER__03__Juniper.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Juniper",
+        "text": "Will you come back? Even if I'm a dream?",
+        "cue": "juniper_sad",
+        "voice_clip": "res://audio/voices/PRC_EMBER__04__Juniper.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "I'll try.",
+        "voice_clip": "res://audio/voices/PRC_EMBER__05__Amoras.mp3",
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Juniper",
+        "text": "\"Try\" is a good word. It has legs.",
+        "cue": "juniper_happy",
+        "set": {
+          "ember_memory_got": true
+        },
+        "objective": "Talk to the Lantern-Witch.",
+        "voice_clip": "res://audio/voices/PRC_EMBER__06__Juniper.mp3"
+      }
+    }
+  },
+  "PRC_WITCH": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Lantern-Witch",
+        "text": "That shield of hers is porcelain and pride. Break the pride, the porcelain follows.",
+        "objective": "Face the Porcelain Queen.",
+        "voice_clip": "res://audio/voices/PRC_WITCH__01__Lantern-Witch.mp3"
+      }
+    }
+  },
+  "PRC_BOSS": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Porcelain Queen",
+        "text": "Pretty things should stay whole. I will keep them whole.",
+        "voice_clip": "res://audio/voices/PRC_BOSS__01__Porcelain_Queen.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "You're draining a whole village.",
+        "voice_clip": "res://audio/voices/PRC_BOSS__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Porcelain Queen",
+        "text": "I am keeping it from cracking.",
+        "objective": "Defeat the Porcelain Queen.",
+        "voice_clip": "res://audio/voices/PRC_BOSS__03__Porcelain_Queen.mp3"
+      }
+    }
+  },
+  "PRC_WITCH_SHIELD": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "cue": "witch_steps",
+        "wait": 1.4,
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Lantern-Witch",
+        "text": "I've held these lanterns for ninety years. Let me hold them for one more minute.",
+        "voice_clip": "res://audio/voices/PRC_WITCH_SHIELD__02__Lantern-Witch.mp3",
+        "next": "03"
+      },
+      "03": {
+        "cue": "shatter_wave",
+        "wait": 2.4,
+        "set": {
+          "lantern_witch_dead": true
+        }
+      }
+    }
+  },
+  "PRC_WITCH_LAST": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Lantern-Witch",
+        "text": "Light the rest of the way… for me…",
+        "voice_clip": "res://audio/voices/PRC_WITCH_LAST__01__Lantern-Witch.mp3",
+        "next": "02"
+      },
+      "02": {
+        "cue": "lanterns_out",
+        "wait": 3.0
+      }
+    }
+  },
+  "PRC_JOIN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "JUNIPER\nJoined the party.",
+        "set": {
+          "juniper_joined": true
+        },
+        "next": "02"
+      },
+      "02": {
+        "screen": "",
+        "objective": "Go to The Bell.",
+        "wait": 1.5
+      }
+    }
+  },
+  "PRC_RETRY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Again.",
+        "voice_clip": "res://audio/voices/PRC_RETRY__01__Amoras.mp3"
+      }
+    }
+  },
+  "BEL_ARRIVE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "title": "THE BELL",
+        "wait": 3.0,
+        "objective": "Talk to Auntie Antenna at the garrison.",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "That's the tower. The review said find the bell.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_ARRIVE__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "Before it finds us.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_ARRIVE__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "Yeah. I was leaving that part out.",
+        "voice_clip": "res://audio/voices/BEL_ARRIVE__04__Amoras.mp3"
+      }
+    }
+  },
+  "BEL_AUNTIE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Auntie Antenna",
+        "text": "You made it. Sit. No, don't sit. There isn't time to sit.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_AUNTIE__01__Auntie_Antenna.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Auntie? How did you get here before us?",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_AUNTIE__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Auntie Antenna",
+        "text": "I never left here. Not properly. I was the first keeper of this bell.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_AUNTIE__03__Auntie_Antenna.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "How long?",
+        "next": "05",
+        "voice_clip": "res://audio/voices/BEL_AUNTIE__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Auntie Antenna",
+        "text": "A hundred years. Hiding. Waiting for somebody brave enough to ring it.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/BEL_AUNTIE__05__Auntie_Antenna.mp3"
+      },
+      "06": {
+        "speaker": "Amoras",
+        "text": "You could've rung it.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/BEL_AUNTIE__06__Amoras.mp3"
+      },
+      "07": {
+        "speaker": "Auntie Antenna",
+        "text": "...Yes. I could have.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/BEL_AUNTIE__07__Auntie_Antenna.mp3"
+      },
+      "08": {
+        "speaker": "Auntie Antenna",
+        "text": "Go and sit with your brother, dear. He's gone very quiet, even for him.",
+        "objective": "Sit with Momoras by the tower.",
+        "voice_clip": "res://audio/voices/BEL_AUNTIE__08__Auntie_Antenna.mp3"
+      }
+    }
+  },
+  "BEL_COURAGE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "You okay?",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_COURAGE__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Fine.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_COURAGE__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "That was a short fine. Even for you.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_COURAGE__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "Pip. Marrow. The Witch. I stood there.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/BEL_COURAGE__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "I can argue with a talking robe. I can't ring one bell.",
+        "voice_clip": "res://audio/voices/BEL_COURAGE__05__Momoras.mp3"
+      }
+    }
+  },
+  "BEL_CHOICE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "text": "Momoras is looking at the rope.",
+        "choices": [
+          {
+            "text": "Let him choose",
+            "set": {
+              "grumble_chose": true
+            }
+          },
+          {
+            "text": "Comfort him loudly",
+            "set": {
+              "grumble_comforted": true
+            }
+          },
+          {
+            "text": "Push him forward",
+            "set": {
+              "grumble_pushed": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "BEL_CHOSE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "I'm not going to tell you what to do.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "That's new.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "I know. It's horrible. I'll just be here.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "...",
+        "next": "05",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "I'm not scared of the thing. I'm scared that I'll stand still.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__05__Momoras.mp3"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "I stood still when Pip went grey. I counted. I could tell you the number.",
+        "next": "07",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__06__Momoras.mp3"
+      },
+      "07": {
+        "speaker": "Momoras",
+        "text": "You move first. You always move first. I let you, and I called that being calm.",
+        "next": "08",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__07__Momoras.mp3"
+      },
+      "08": {
+        "speaker": "Momoras",
+        "text": "It isn't calm. It's quiet. They aren't the same.",
+        "next": "09",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__08__Momoras.mp3"
+      },
+      "09": {
+        "speaker": "Momoras",
+        "text": "So this one I move first. Not because you said. You didn't say.",
+        "next": "10",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__09__Momoras.mp3"
+      },
+      "10": {
+        "speaker": "Momoras",
+        "text": "Because I want to.",
+        "next": "11",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__10__Momoras.mp3"
+      },
+      "11": {
+        "speaker": "Amoras",
+        "text": "...Okay. Wow.",
+        "next": "12",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__11__Amoras.mp3"
+      },
+      "12": {
+        "speaker": "Momoras",
+        "text": "Don't.",
+        "next": "13",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__12__Momoras.mp3"
+      },
+      "13": {
+        "speaker": "Amoras",
+        "text": "I'm not. My face is doing it on its own.",
+        "voice_clip": "res://audio/voices/BEL_CHOSE__13__Amoras.mp3"
+      }
+    }
+  },
+  "BEL_COMFORTED": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Listen. LISTEN. You're the bravest person I know and I will fight a bell about it.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_COMFORTED__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "You're very loud.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_COMFORTED__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "You're very brave.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_COMFORTED__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "...Stop.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/BEL_COMFORTED__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "Never.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/BEL_COMFORTED__05__Amoras.mp3"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "Fine. Stand next to me while I do it.",
+        "voice_clip": "res://audio/voices/BEL_COMFORTED__06__Momoras.mp3"
+      }
+    }
+  },
+  "BEL_PUSHED": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Then stop standing there and ring it.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_PUSHED__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "...",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_PUSHED__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "We don't get to freeze. Not now.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_PUSHED__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "You think I don't know that.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/BEL_PUSHED__04__Momoras.mp3"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "Momo...",
+        "next": "06",
+        "voice_clip": "res://audio/voices/BEL_PUSHED__05__Amoras.mp3"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "I'll ring it. Don't talk to me.",
+        "voice_clip": "res://audio/voices/BEL_PUSHED__06__Momoras.mp3"
+      }
+    }
+  },
+  "BEL_EMBER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "EMBER OF COURAGE\n\nIt was quiet the whole time.",
+        "objective": "Face whatever answers the bell.",
+        "next": "02"
+      },
+      "02": {
+        "screen": "",
+        "text": "",
+        "wait": 0.1
+      }
+    }
+  },
+  "BEL_KEEPER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Hollow Keeper",
+        "text": "The rope was cut for your own quiet.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_KEEPER__01__Hollow_Keeper.mp3"
+      },
+      "02": {
+        "speaker": "Auntie Antenna",
+        "text": "Don't listen. It said that to me too.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_KEEPER__02__Auntie_Antenna.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "Did it work?",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_KEEPER__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Auntie Antenna",
+        "text": "For a hundred years.",
+        "objective": "Stop the Hollow Keeper.",
+        "voice_clip": "res://audio/voices/BEL_KEEPER__04__Auntie_Antenna.mp3"
+      }
+    }
+  },
+  "BEL_DOOR": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Auntie Antenna",
+        "text": "It doesn't die. I've checked. But it can be shut in.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_DOOR__01__Auntie_Antenna.mp3"
+      },
+      "02": {
+        "speaker": "Auntie Antenna",
+        "text": "Go through. All of you. Now.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_DOOR__02__Auntie_Antenna.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "Not without you.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_DOOR__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Auntie Antenna",
+        "text": "Somebody has to close it from this side.",
+        "next": "05",
+        "voice_clip": "res://audio/voices/BEL_DOOR__04__Auntie_Antenna.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "Auntie.",
+        "next": "06",
+        "voice_clip": "res://audio/voices/BEL_DOOR__05__Momoras.mp3"
+      },
+      "06": {
+        "speaker": "Auntie Antenna",
+        "text": "I've been a coward a hundred years. Let me be brave for one.",
+        "voice_clip": "res://audio/voices/BEL_DOOR__06__Auntie_Antenna.mp3"
+      }
+    }
+  },
+  "BEL_AFTER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "...",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_AFTER__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "She didn't even say goodbye.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_AFTER__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "She did. That was it.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/BEL_AFTER__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "Which way?",
+        "next": "05",
+        "voice_clip": "res://audio/voices/BEL_AFTER__04__Amoras.mp3"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "The one with no lights.",
+        "objective": "Go on to Gone.",
+        "voice_clip": "res://audio/voices/BEL_AFTER__05__Momoras.mp3"
+      }
+    }
+  },
+  "BEL_WARNING": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Someone cut this rope on purpose.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_WARNING__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Tie it.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_WARNING__02__Momoras.mp3"
+      },
+      "03": {
+        "text": "The warning bell rings out over the garrison. Somewhere, somebody wakes up."
+      }
+    }
+  },
+  "BEL_TALLOW_RESPECT": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Tallow",
+        "text": "You actually hit things properly now. Annoying.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_TALLOW_RESPECT__01__Tallow.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Thank you.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_TALLOW_RESPECT__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Tallow",
+        "text": "Wasn't a compliment. Mostly.",
+        "voice_clip": "res://audio/voices/BEL_TALLOW_RESPECT__03__Tallow.mp3"
+      }
+    }
+  },
+  "BEL_TALLOW_PITY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Tallow",
+        "text": "Still in one piece? I had a bet.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_TALLOW_PITY__01__Tallow.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Which way did you bet?",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_TALLOW_PITY__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Tallow",
+        "text": "...The way that loses. Don't make me say it.",
+        "voice_clip": "res://audio/voices/BEL_TALLOW_PITY__03__Tallow.mp3"
+      }
+    }
+  },
+  "BEL_TALLOW": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Tallow",
+        "text": "Don't leave me on door duty. I mean it.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_TALLOW__01__Tallow.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "You're on door duty.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_TALLOW__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Tallow",
+        "text": "I hate you.",
+        "voice_clip": "res://audio/voices/BEL_TALLOW__03__Tallow.mp3"
+      }
+    }
+  },
+  "BEL_NAP_GENTLE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "I have rested my eyelids and I am prepared, small knights.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_NAP_GENTLE__01__Sir_Napsalot.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "You're yawning.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_NAP_GENTLE__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Sir Napsalot",
+        "text": "Preparedly.",
+        "voice_clip": "res://audio/voices/BEL_NAP_GENTLE__03__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "BEL_NAP_GRUMPY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "I was shouted awake for this.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/BEL_NAP_GRUMPY__01__Sir_Napsalot.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Still mad?",
+        "next": "03",
+        "voice_clip": "res://audio/voices/BEL_NAP_GRUMPY__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Sir Napsalot",
+        "text": "Chivalrously.",
+        "voice_clip": "res://audio/voices/BEL_NAP_GRUMPY__03__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "BEL_JUNIPER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Juniper",
+        "text": "The bell remembers every time it was rung. It doesn't remember many.",
+        "voice_clip": "res://audio/voices/BEL_JUNIPER__01__Juniper.mp3"
+      }
+    }
+  },
+  "BEL_CHIP": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Chip",
+        "text": "I looked at the door. It's a good door.",
+        "voice_clip": "res://audio/voices/BEL_CHIP__01__Chip.mp3"
+      }
+    }
+  },
+  "BEL_RETRY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "Up. It's still ringing.",
+        "voice_clip": "res://audio/voices/BEL_RETRY__01__Momoras.mp3"
+      }
+    }
+  },
+  "ACT6_TITLE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "title": "THE SPIRE",
+        "wait": 3.0,
+        "objective": "Climb the Spire."
+      }
+    }
+  },
+  "ACT6_BASE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "It’s taller up close.",
+        "voice_clip": "res://audio/voices/ACT6_BASE__01__Amoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Everything is.",
+        "voice_clip": "res://audio/voices/ACT6_BASE__02__Momoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "That’s not comforting.",
+        "voice_clip": "res://audio/voices/ACT6_BASE__03__Amoras.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "Wasn’t trying.",
+        "voice_clip": "res://audio/voices/ACT6_BASE__04__Momoras.mp3"
+      }
+    }
+  },
+  "ACT6_LANDING1": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Old Kettler",
+        "text": "I drained Gone.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING1__01__Old_Kettler.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "We know.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING1__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Old Kettler",
+        "text": "I told them they agreed.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING1__03__Old_Kettler.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "Did they?",
+        "voice_clip": "res://audio/voices/ACT6_LANDING1__04__Momoras.mp3",
+        "next": "05"
+      },
+      "05": {
+        "wait": 2.0,
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Old Kettler",
+        "text": "No. Not really.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING1__06__Old_Kettler.mp3",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Momoras",
+        "text": "Okay.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING1__07__Momoras.mp3",
+        "next": "08"
+      },
+      "08": {
+        "speaker": "Old Kettler",
+        "text": "That’s all? Okay?",
+        "voice_clip": "res://audio/voices/ACT6_LANDING1__08__Old_Kettler.mp3",
+        "next": "09"
+      },
+      "09": {
+        "speaker": "Momoras",
+        "text": "You told us. That’s more than most.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING1__09__Momoras.mp3"
+      }
+    }
+  },
+  "ACT6_LANDING2": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Old Kettler",
+        "text": "I’ve been thinking about what to call you.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING2__01__Old_Kettler.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "“The brothers” is fine.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING2__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Old Kettler",
+        "text": "Not enough.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING2__03__Old_Kettler.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "It’s accurate.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING2__04__Momoras.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Old Kettler",
+        "text": "Accurate isn’t the same as true.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING2__05__Old_Kettler.mp3"
+      }
+    }
+  },
+  "ACT6_LANDING3": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Old Kettler",
+        "text": "You walked into a dying world with nothing but each other. You got powers. You got weapons. You got friends. You got a title now.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING3__01__Old_Kettler.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "What title?",
+        "voice_clip": "res://audio/voices/ACT6_LANDING3__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Old Kettler",
+        "text": "The Wakewalkers.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING3__03__Old_Kettler.mp3",
+        "next": "04"
+      },
+      "04": {
+        "wait": 1.5,
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "Wakewalkers.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING3__05__Amoras.mp3",
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "It’s a good title.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING3__06__Momoras.mp3",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Old Kettler",
+        "text": "It’s a true title. That’s better.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING3__07__Old_Kettler.mp3",
+        "next": "08"
+      },
+      "08": {
+        "wait": 1.5,
+        "next": "09"
+      },
+      "09": {
+        "speaker": "Momoras",
+        "text": "Then we’d better be worth it.",
+        "voice_clip": "res://audio/voices/ACT6_LANDING3__09__Momoras.mp3"
+      }
+    }
+  },
+  "ACT6_FIRE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "I’m not brave.",
+        "voice_clip": "res://audio/voices/ACT6_FIRE__01__Momoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Momo.",
+        "voice_clip": "res://audio/voices/ACT6_FIRE__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "I’ve told my brother that. I’ve told myself that. But I’ve been standing here the whole time. That’s not nothing. I think that’s the whole job. Standing here.",
+        "voice_clip": "res://audio/voices/ACT6_FIRE__03__Momoras.mp3",
+        "next": "04"
+      },
+      "04": {
+        "wait": 2.0,
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Momoras",
+        "text": "So that’s what we’re going to do. We’re going to walk toward the waking. All of us. Together. And some of us won’t come back. But the ones who do, they’re going to remember the ones who didn’t. Every one. By name.",
+        "voice_clip": "res://audio/voices/ACT6_FIRE__05__Momoras.mp3",
+        "next": "06"
+      },
+      "06": {
+        "wait": 2.0,
+        "cue": "momoras_sits",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "Momo.",
+        "voice_clip": "res://audio/voices/ACT6_FIRE__07__Amoras.mp3",
+        "next": "08"
+      },
+      "08": {
+        "speaker": "Momoras",
+        "text": "Don’t make it weird.",
+        "voice_clip": "res://audio/voices/ACT6_FIRE__08__Momoras.mp3",
+        "next": "09"
+      },
+      "09": {
+        "speaker": "Amoras",
+        "text": "I’m making it so weird.",
+        "voice_clip": "res://audio/voices/ACT6_FIRE__09__Amoras.mp3",
+        "next": "10"
+      },
+      "10": {
+        "speaker": "Tallow",
+        "text": "You’re both weird. I’ll allow it.",
+        "voice_clip": "res://audio/voices/ACT6_FIRE__10__Tallow.mp3"
+      }
+    }
+  },
+  "ACT6_WREN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Old Friend",
+        "text": "I’m Wren. Auntie’s old friend. The review was him. He signed my name.",
+        "voice_clip": "res://audio/voices/ACT6_WREN__01__Old_Friend.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "“Find the bell before it finds you.”",
+        "voice_clip": "res://audio/voices/ACT6_WREN__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Wren",
+        "text": "I told him that once. He kept it.",
+        "voice_clip": "res://audio/voices/ACT6_WREN__03__Wren.mp3"
+      }
+    }
+  },
+  "ACT6_TALLOW_FALLS": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Tallow",
+        "text": "You’re soft. Soft isn’t weak.",
+        "voice_clip": "res://audio/voices/ACT6_TALLOW_FALLS__01__Tallow.mp3"
+      }
+    }
+  },
+  "ACT6_CHARGE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "She was soft. I’m soft. Come and see.",
+        "voice_clip": "res://audio/voices/ACT6_CHARGE__01__Momoras.mp3"
+      }
+    }
+  },
+  "ACT6_NAP_GRUMPY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "I’m horizontal. There’s a difference.",
+        "voice_clip": "res://audio/voices/ACT6_NAP_GRUMPY__01__Sir_Napsalot.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "He was moist about it.",
+        "voice_clip": "res://audio/voices/ACT6_NAP_GRUMPY__02__Amoras.mp3"
+      }
+    }
+  },
+  "ACT6_NAP_GENTLE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "I’ll hold the gate. Politely.",
+        "voice_clip": "res://audio/voices/ACT6_NAP_GENTLE__01__Sir_Napsalot.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Don’t die.",
+        "voice_clip": "res://audio/voices/ACT6_NAP_GENTLE__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Sir Napsalot",
+        "text": "I’ll try. No promises.",
+        "voice_clip": "res://audio/voices/ACT6_NAP_GENTLE__03__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "ACT6_WREN_DOOR": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Wren",
+        "text": "Tell the Bell I came back down.",
+        "voice_clip": "res://audio/voices/ACT6_WREN_DOOR__01__Wren.mp3"
+      }
+    }
+  },
+  "ACT6_KETTLER_FALLS": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Old Kettler",
+        "text": "I carried the kettle long enough.",
+        "voice_clip": "res://audio/voices/ACT6_KETTLER_FALLS__01__Old_Kettler.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Thank you.",
+        "voice_clip": "res://audio/voices/ACT6_KETTLER_FALLS__02__Momoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Old Kettler",
+        "text": "Don’t thank me. Finish it.",
+        "voice_clip": "res://audio/voices/ACT6_KETTLER_FALLS__03__Old_Kettler.mp3"
+      }
+    }
+  },
+  "ACT6_JUNIPER_FADE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Juniper",
+        "text": "Tell the real world I said hi. And that I was here.",
+        "voice_clip": "res://audio/voices/ACT6_JUNIPER_FADE__01__Juniper.mp3"
+      }
+    }
+  },
+  "ACT6_JUNIPER_STAYS": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Juniper",
+        "text": "I know what I am. I decided it doesn’t matter. I’m still here.",
+        "voice_clip": "res://audio/voices/ACT6_JUNIPER_STAYS__01__Juniper.mp3"
+      }
+    }
+  },
+  "ACT6_COLLECTOR": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "The Collector",
+        "text": "You pressed yes. Eventually.",
+        "objective": "",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__01__The_Collector.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "You put the game in our store.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "The Collector",
+        "text": "I put it everywhere. I waited a hundred years for someone to press yes.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__03__The_Collector.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "And now?",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__04__Momoras.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "The Collector",
+        "text": "Now you’re going to put the jar down. And I’m going to be free. I didn’t think I’d be free.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__05__The_Collector.mp3",
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Amoras",
+        "text": "You drained a world.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__06__Amoras.mp3",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "The Collector",
+        "text": "I kept a world. One village at a time. I know exactly what I am.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__07__The_Collector.mp3",
+        "next": "08"
+      },
+      "08": {
+        "speaker": "Momoras",
+        "text": "Then put it down.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__08__Momoras.mp3",
+        "next": "09"
+      },
+      "09": {
+        "speaker": "The Collector",
+        "text": "I don’t know how.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__09__The_Collector.mp3",
+        "next": "10"
+      },
+      "10": {
+        "wait": 1.2,
+        "next": "11"
+      },
+      "11": {
+        "speaker": "The Collector",
+        "text": "So. Wake Morrow. Colour returns. The world ends warm. Or keep the jar. The world stays warm. Or pour it out. The world goes cold. Honest.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__11__The_Collector.mp3",
+        "next": "12"
+      },
+      "12": {
+        "wait": 1.2,
+        "next": "13"
+      },
+      "13": {
+        "speaker": "The Collector",
+        "text": "I’ve been holding it for four hundred years. I’d like to put it down. But I won’t. Not unless you tell me what to do with it.",
+        "voice_clip": "res://audio/voices/ACT6_COLLECTOR__13__The_Collector.mp3"
+      }
+    }
+  },
+  "ACT6_TIRED": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "The Collector",
+        "text": "I’m so tired.",
+        "voice_clip": "res://audio/voices/ACT6_TIRED__01__The_Collector.mp3"
+      }
+    }
+  },
+  "ACT6_RETRY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "Again.",
+        "voice_clip": "res://audio/voices/ACT6_RETRY__01__Momoras.mp3"
+      }
+    }
+  },
+  "ACT6_ROADS": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "Whatever you pick, I’m picking it with you.",
+        "voice_clip": "res://audio/voices/ACT6_ROADS__01__Momoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "That’s not how a choice works.",
+        "voice_clip": "res://audio/voices/ACT6_ROADS__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "It’s how ours works.",
+        "voice_clip": "res://audio/voices/ACT6_ROADS__03__Momoras.mp3"
+      }
+    }
+  },
+  "ACT6_CHOICE_OPEN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "text": "Three roads.",
+        "choices": [
+          {
+            "text": "WAKE\nWake Morrow. Colour returns. Go home.",
+            "set": {
+              "ending_wake": true
+            }
+          },
+          {
+            "text": "KEEP\nTake the jar. Keep the world warm. Never go home.",
+            "set": {
+              "ending_keep": true
+            }
+          },
+          {
+            "text": "POUR\nPour it into the ground together. The world goes cold. He goes free.",
+            "set": {
+              "ending_pour": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ACT6_CHOICE_LOCKED": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "text": "Three roads.",
+        "choices": [
+          {
+            "text": "WAKE\nWake Morrow. Colour returns. Go home.",
+            "set": {
+              "ending_wake": true
+            }
+          },
+          {
+            "text": "KEEP\nTake the jar. Keep the world warm. Never go home.",
+            "set": {
+              "ending_keep": true
+            }
+          },
+          {
+            "text": "POUR\nPour it into the ground together. The world goes cold. He goes free.",
+            "set": {
+              "ending_pour": true
+            },
+            "locked": "The ground is not listening yet."
+          }
+        ]
+      }
+    }
+  },
+  "ACT6_WAKE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Morrow",
+        "text": "Oh. Good morning. Did I miss anything?",
+        "voice_clip": "res://audio/voices/ACT6_WAKE__01__Morrow.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "The whole night.",
+        "voice_clip": "res://audio/voices/ACT6_WAKE__02__Amoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Morrow",
+        "text": "Did I miss anything good?",
+        "voice_clip": "res://audio/voices/ACT6_WAKE__03__Morrow.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "Yeah. It was good.",
+        "voice_clip": "res://audio/voices/ACT6_WAKE__04__Amoras.mp3"
+      }
+    }
+  },
+  "ACT6_KEEP": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "We keep it warm.",
+        "voice_clip": "res://audio/voices/ACT6_KEEP__01__Momoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "We keep it warm.",
+        "voice_clip": "res://audio/voices/ACT6_KEEP__02__Amoras.mp3"
+      }
+    }
+  },
+  "ACT6_POUR": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "The Collector",
+        "text": "I didn’t know I was allowed to be tired.",
+        "voice_clip": "res://audio/voices/ACT6_POUR__01__The_Collector.mp3"
+      }
+    }
+  },
+  "EPI_WAKE_ROOM": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Momo.",
+        "voice_clip": "res://audio/voices/EPI_WAKE_ROOM__01__Amoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "voice_clip": "res://audio/voices/EPI_WAKE_ROOM__02__Momoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "The real one’s cold.",
+        "voice_clip": "res://audio/voices/EPI_WAKE_ROOM__03__Amoras.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "voice_clip": "res://audio/voices/EPI_WAKE_ROOM__04__Momoras.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "I think I like boring. Boring means more days.",
+        "voice_clip": "res://audio/voices/EPI_WAKE_ROOM__05__Amoras.mp3",
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "It was warm because it was ending.",
+        "voice_clip": "res://audio/voices/EPI_WAKE_ROOM__06__Momoras.mp3",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "Yeah.",
+        "voice_clip": "res://audio/voices/EPI_WAKE_ROOM__07__Amoras.mp3"
+      }
+    }
+  },
+  "EPI_KEEP_ROOM": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "They’re still in it. It’s still warm. It’s still not morning."
+      }
+    }
+  },
+  "EPI_POUR_ROOM": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Momo.",
+        "voice_clip": "res://audio/voices/EPI_POUR_ROOM__01__Amoras.mp3",
+        "next": "02"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Yeah.",
+        "voice_clip": "res://audio/voices/EPI_POUR_ROOM__02__Momoras.mp3",
+        "next": "03"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "Did we do the right thing?",
+        "voice_clip": "res://audio/voices/EPI_POUR_ROOM__03__Amoras.mp3",
+        "next": "04"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "We did a thing. We did it together. I think that’s the right thing.",
+        "voice_clip": "res://audio/voices/EPI_POUR_ROOM__04__Momoras.mp3",
+        "next": "05"
+      },
+      "05": {
+        "speaker": "Amoras",
+        "text": "That’s the most romantic thing you’ve ever said to me.",
+        "voice_clip": "res://audio/voices/EPI_POUR_ROOM__05__Amoras.mp3",
+        "next": "06"
+      },
+      "06": {
+        "speaker": "Momoras",
+        "text": "Don’t make it weird.",
+        "voice_clip": "res://audio/voices/EPI_POUR_ROOM__06__Momoras.mp3",
+        "next": "07"
+      },
+      "07": {
+        "speaker": "Amoras",
+        "text": "I’m making it so weird.",
+        "voice_clip": "res://audio/voices/EPI_POUR_ROOM__07__Amoras.mp3"
+      }
+    }
+  },
+  "EPI_WAKE_CHOSE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "The Wakewalkers chose Morning."
+      }
+    }
+  },
+  "EPI_WAKE_BROOM": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Tallow’s broom hangs in the Spire. Someone put a candle on it."
+      }
+    }
+  },
+  "EPI_WAKE_TRUTH": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Juniper kept his static. Facts are less scary than maybe."
+      }
+    }
+  },
+  "EPI_WAKE_KIND": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Juniper faded with the dream. He never knew what he was. He was still here."
+      }
+    }
+  },
+  "EPI_WAKE_GENTLE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Sir Napsalot woke with the sun. He was polite about it."
+      }
+    }
+  },
+  "EPI_WAKE_GRUMPY": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Sir Napsalot did not wake. He was moist about it."
+      }
+    }
+  },
+  "EPI_WAKE_KETTLER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "The Old Kettler put the kettle down."
+      }
+    }
+  },
+  "EPI_KEEP_CHOSE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "The Wakewalkers chose Keep."
+      }
+    }
+  },
+  "EPI_KEEP_LAMP": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "The Hush lasted one more generation. Then the last lamp went out."
+      }
+    }
+  },
+  "EPI_KEEP_TOWN": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "But for a while, there was a town where nobody was ever alone."
+      }
+    }
+  },
+  "EPI_KEEP_TRUTH": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Juniper knew what he was. He stayed."
+      }
+    }
+  },
+  "EPI_KEEP_KIND": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Juniper never found out. He stayed anyway."
+      }
+    }
+  },
+  "EPI_KEEP_BROOM": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Tallow’s broom hangs in the Spire. The candle is still lit."
+      }
+    }
+  },
+  "EPI_POUR_CHOSE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "The Wakewalkers chose Pour."
+      }
+    }
+  },
+  "EPI_POUR_COLD": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "The world went cold honestly."
+      }
+    }
+  },
+  "EPI_POUR_FREE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "The Collector was free."
+      }
+    }
+  },
+  "EPI_POUR_NAMES": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "They remembered every one. By name."
+      }
+    }
+  },
+  "EPI_POUR_TRUTH": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Juniper shivered. He laughed. He was a person."
+      }
+    }
+  },
+  "EPI_POUR_GENTLE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Sir Napsalot woke with the sun. He was polite about the cold."
+      }
+    }
+  },
+  "EPI_POUR_BROOM": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "screen": "Tallow’s broom hangs in the Spire. Someone put a coat on it."
+      }
+    }
+  }
+}
