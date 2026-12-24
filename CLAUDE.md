@@ -303,7 +303,7 @@ M1 — Prologue scenes + Yes/No UI + boring escalation. **Done (session 3), need
 ### Before submitting
 - [ ] Web export preset (needs Godot export templates installed) + Windows .exe, tested on the other teammate's PC
 - [ ] Note on how AI was used (competition rule); include the ElevenLabs credit line (free plan: check its terms)
-- [ ] Git, so both teammates share the project
+- [x] Git, so both teammates share the project (github.com/abedamaireh/beyond-dreams, public)
 
 ## Audio status (2026-12-19)
 Code is wired. Generated: **1 of 225 voice clips** (SNZ_FLOWER_TEACUP, pilot), **0 of 32 SFX**, **0 of 4 music**.
@@ -420,5 +420,5 @@ Tallow Laura, Napsalot George, Marrow Chris, Drowseman Brian, flowers Sarah.
   both lost-fight cases and both Napsalot / Juniper variants. Screenshots checked. Not tested: hand play, sound by ear,
   gamepad, browser, export, frame time. Pre-change copy: ../_backup_before_spire.
   Final files: `SMOKE_ONLY=spire` and the whole game both pass, normally and with every dialogue skipped.
-- **2026-12-24 (session 20):** Git set up (local first commit, `.gitignore` for `.godot/`). Not pushed yet: waiting for the
-  GitHub repository URL.
+- **2026-12-24 (session 20):** Git set up (`.gitignore` for `.godot/`) and pushed to the public repository
+  github.com/abedamaireh/beyond-dreams (the user chose public).
