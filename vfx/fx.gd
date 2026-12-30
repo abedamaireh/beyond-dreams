@@ -176,6 +176,20 @@ static func hitstop(seconds := 0.045) -> void:
 	_stopping = false
 
 
+## Slow motion for `seconds` of real time, after any hitstop. Not when something else already changed the speed (tests).
+static func slow(seconds: float, speed := 0.3) -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	while _stopping:
+		await tree.process_frame
+	if not is_equal_approx(Engine.time_scale, 1.0):
+		return
+	_stopping = true
+	Engine.time_scale = speed
+	await tree.create_timer(seconds, true, false, true).timeout
+	Engine.time_scale = 1.0
+	_stopping = false
+
+
 ## Plays a sound by name through the AudioManager autoload (looked up so tests can compile this file early).
 static func sfx(sound: String, volume_db := 0.0, pitch := 1.0) -> void:
 	var audio := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("AudioManager")

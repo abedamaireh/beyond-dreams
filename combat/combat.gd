@@ -86,6 +86,11 @@ func finish(won: bool) -> void:
 		e.combat = null
 		if won:
 			e.pay_out()  # a boss that is worn down but never falls
+	var foes := enemies.filter(func(e): return e.kind not in ["Dummy", "Greywether", "Mirror"])  # these have their own ending
+	if won and not foes.is_empty() and get_parent().has_method("finisher"):
+		var hero: Node3D = brothers[0] if brothers[0].controlled else brothers[1]
+		foes.sort_custom(func(a, b): return a.global_position.distance_to(hero.global_position) < b.global_position.distance_to(hero.global_position))
+		get_parent().finisher(boss if boss and is_instance_valid(boss) else foes[0])
 	if audio.music_name == "fight_theme":
 		audio.area_music()
 	ended.emit(won)
@@ -174,10 +179,10 @@ func _build_ui() -> void:
 	left.anchor_top = 1.0
 	left.anchor_bottom = 1.0
 	left.offset_left = 40
-	left.offset_top = -190
+	left.offset_top = -152
 	ui.add_child(left)
 	for b in brothers:
-		left.add_child(_bar_row(b, b.who, b.max_hp, VisualSpec.color("combat.health_" + b.who.to_lower(), Color("ff7a2e") if b.who == "Amoras" else Color("7c5cff")), 260))
+		left.add_child(_bar_row(b, b.who, b.max_hp, VisualSpec.color("combat.health_" + b.who.to_lower(), Color("ff7a2e") if b.who == "Amoras" else Color("7c5cff")), 150))
 	for e in enemies:
 		if Enemy.KINDS[e.kind].get("boss", false) or Enemy.KINDS[e.kind].get("unbeatable", false):
 			boss = e
@@ -217,16 +222,17 @@ func _bar_row(f: Node, title: String, max_value: float, color: Color, width: flo
 	var row := HBoxContainer.new()
 	var label := Label.new()
 	label.text = title
-	label.custom_minimum_size.x = 110
+	label.custom_minimum_size.x = 84
+	label.add_theme_font_size_override("font_size", 13)
 	label.add_theme_constant_override("outline_size", 6)
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
 	var both := VBoxContainer.new()
-	both.add_theme_constant_override("separation", 5)
+	both.add_theme_constant_override("separation", 3)
 	both.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var guard := _bar(f.max_shield, SHIELD_COLOR, Vector2(width * 0.7, 6))
+	var guard := _bar(f.max_shield, SHIELD_COLOR, Vector2(width * 0.7, 3))
 	guard.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	both.add_child(guard)
-	var bar := _bar(max_value, color, Vector2(width, 16))
+	var bar := _bar(max_value, color, Vector2(width, 7))
 	both.add_child(bar)
 	row.add_child(label)
 	row.add_child(both)
@@ -246,17 +252,17 @@ func _build_boss_bar() -> void:
 	var title := Label.new()
 	title.text = boss.kind
 	title.add_theme_font_override("font", UiStyle.title_font())
-	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_font_size_override("font_size", 18)
 	var state := Label.new()
-	state.add_theme_font_size_override("font_size", 13)
+	state.add_theme_font_size_override("font_size", 12)
 	for l in [title, state]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.add_theme_constant_override("outline_size", 7)
 		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
 	state.add_theme_color_override("font_color", SHIELD_COLOR.lightened(0.4))
-	var guard := _bar(1.0, SHIELD_COLOR, Vector2(520, 6))
+	var guard := _bar(1.0, SHIELD_COLOR, Vector2(330, 3))
 	guard.visible = boss.has_guard()
-	var health := _bar(boss.max_hp, VisualSpec.color("combat.health_enemy", Color("d9584a")), Vector2(520, 16))
+	var health := _bar(boss.max_hp, VisualSpec.color("combat.health_enemy", Color("d9584a")), Vector2(330, 7))
 	for part in [title, guard, health, state]:
 		rows.add_child(part)
 	for at in Enemy.KINDS[boss.kind].get("phases", []):

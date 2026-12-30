@@ -24,6 +24,7 @@ const EMBER := Color("ff9b3d")
 var napsalot: Node3D
 var marrow: Node3D
 var silent: Node3D
+var nap_solid: StaticBody3D
 var sprout: Node3D
 var flowers := {}        # id -> Node3D
 var lit: Array = []      # flowers lit so far
@@ -57,6 +58,23 @@ func play() -> void:
 	await DialogueManager.finished
 	_camera_home()
 	await act_done
+
+
+## After Act 2: the colour is back, the knight is awake, Marrow's garden is still there.
+func settle() -> void:
+	for m in drain_mats:
+		m.set_shader_parameter("drain_amount", 0.0)
+	env.fog_density = 0.0035
+	marrow.hide()
+	sprout.show()
+	visit_at("garden", marker(GARDEN_POS), "Look at Marrow's garden", "VIS_SNZ_MARROW")
+	rig_of(napsalot).asleep = false
+	rig_of(napsalot).relax(0.0)
+	if GameState.flags.get("hollow_keeper_sealed", false):
+		napsalot.hide()
+		nap_solid.queue_free()
+	else:
+		visit_at("napsalot", napsalot, "Talk to Sir Napsalot", "VIS_SNZ_NAPSALOT")
 
 
 # --- interactions -------------------------------------------------------------------------------
@@ -324,6 +342,7 @@ func shot(from: Vector3, target: Vector3, creep: float, seconds: float) -> void:
 func _on_cue(beat: String) -> void:
 	match beat:
 		"napsalot_wakes":
+			rig_of(napsalot).asleep = false
 			rig_of(napsalot).relax(3.0)
 			Fx.dust(self, NAP_POS, 5.0)
 			turn_toward(napsalot, player.global_position, 1.0)
@@ -474,11 +493,12 @@ func _approach() -> void:
 func _build_npcs() -> void:
 	napsalot = character("Sir Napsalot", NAP_POS, 0)
 	rig_of(napsalot).pose("doze")
+	rig_of(napsalot).asleep = true
 	interactables["napsalot"] = napsalot
 	var body := CylinderShape3D.new()
 	body.radius = 0.9
 	body.height = 3.0
-	solid(body, NAP_POS + Vector3(0, 1.5, 0))
+	nap_solid = solid(body, NAP_POS + Vector3(0, 1.5, 0))
 	marrow = character("Marrow", MARROW_POS, 115)
 	interactables["marrow"] = marrow
 

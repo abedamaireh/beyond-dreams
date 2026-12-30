@@ -78,10 +78,22 @@ const DRONE := {"len": 4.0, "noise": 0.08, "cut": [200, 200], "tone": 0.4, "hz":
 ## How people sound when a line has no recording: pitch (Hz), seconds per syllable, breath, crackle.
 const SPEECH := {
 	"Amoras": [172, 0.075, 0.05], "Momoras": [118, 0.105, 0.03], "The Collector": [92, 0.165, 0.35], "Pip": [335, 0.07, 0.05],
-	"Auntie Antenna": [214, 0.09, 0.08, 0.25], "Tallow": [262, 0.075, 0.04], "Sir Napsalot": [80, 0.15, 0.2], "Marrow": [106, 0.125, 0.12],
+	"Auntie Antenna": [214, 0.09, 0.08], "Tallow": [262, 0.075, 0.04], "Sir Napsalot": [80, 0.15, 0.2], "Marrow": [106, 0.125, 0.12],
 	"Drowseman": [62, 0.2, 0.4], "Juniper": [236, 0.085, 0.1, 0.6], "Chip": [430, 0.065, 0.02], "Lantern-Witch": [186, 0.125, 0.3],
 	"Porcelain Queen": [248, 0.115, 0.1], "Hollow Keeper": [55, 0.22, 0.3], "Old Kettler": [97, 0.13, 0.18], "Wren": [203, 0.09, 0.06],
 }
+## How the computer's own voice (or the browser's) reads each speaker's lines: man / woman (m2: a second man,
+## where there is one), pitch, speed.
+const TALK := {
+	"Amoras": ["m", 1.15, 1.15], "Momoras": ["m2", 0.95, 1.05], "The Collector": ["m", 0.55, 0.85], "Pip": ["f", 1.7, 1.2],
+	"Auntie Antenna": ["f", 0.75, 0.95], "Tallow": ["f", 1.25, 1.2], "Sir Napsalot": ["m2", 0.7, 0.9], "Marrow": ["m", 0.8, 0.85],
+	"Drowseman": ["m", 0.3, 0.6], "Juniper": ["f", 1.4, 1.0], "Chip": ["f", 2.0, 1.4], "Lantern-Witch": ["f", 0.6, 0.85],
+	"Porcelain Queen": ["f", 1.0, 0.8], "Hollow Keeper": ["m", 0.2, 0.6], "Old Kettler": ["m2", 0.6, 0.8], "Wren": ["f", 1.1, 1.0],
+}
+const MEN := ["david", "mark", "guy", "george", "daniel", "james", "ryan", "alex", "fred", "male"]  # in voice names
+const WOMEN := ["zira", "female", "hazel", "susan", "samantha", "aria", "jenny", "karen", "victoria", "eva"]
+const LETTERS_PER_SECOND := 14.0  # roughly, at speed 1
+
 const MUSIC_DB := -12.0
 const DUCK_DB := -22.0  # music while somebody is talking
 
@@ -100,6 +112,9 @@ var bed_name := ""
 var area := ""
 var detail_in := 20.0        # seconds until the area's detail is heard again
 var babble: AudioStreamPlayer   # speech made in code
+var read_aloud := true       # settings: real words, or only the made-up syllables
+var talk_left := 0.0         # seconds the spoken line still needs, about
+var talked := 0.0
 var syllables := {}          # speaker -> [three vowels]
 var saying := ""             # the line being babbled
 var saying_who := ""
@@ -163,9 +178,20 @@ func play_sfx(sound: String, volume_db := 0.0, pitch := 1.0) -> void:
 
 
 func _process(delta: float) -> void:
+	if talk_left > 0.0 and get_tree().paused != DisplayServer.tts_is_paused():
+		if get_tree().paused:
+			DisplayServer.tts_pause()
+		else:
+			DisplayServer.tts_resume()
 	if get_tree().paused:
 		return
 	_speak(delta)
+	if talk_left > 0.0:
+		talked += delta
+		talk_left = maxf(talk_left - delta, 0.05)
+		if talked > 0.6 and not DisplayServer.tts_is_speaking():  # it needs a moment to begin
+			talk_left = 0.0
+			_duck(false)
 	detail_in -= delta
 	if detail_in <= 0.0:
 		detail_in = randf_range(14.0, 30.0)
@@ -216,6 +242,43 @@ func play_voice(clip_path: String) -> float:
 	voice.play()
 	_duck(true)
 	return voice.stream.get_length()
+
+
+## A line with no recording, read out by the system. False when that is off or there is no voice for it.
+func read_line(who: String, line: String) -> bool:
+	if not read_aloud or who == "" or line == "" or DialogueManager.skipping or volume["Voice"] <= 0.0:
+		return false
+	var how: Array = TALK.get(who, ["m", 1.0, 1.0])
+	var id := _system_voice(how[0])
+	if id == "":
+		return false
+	DisplayServer.tts_speak(line, id, int(volume["Voice"] * 85.0), how[1], how[2], 0, true)
+	talked = 0.0
+	talk_left = line.length() / (LETTERS_PER_SECOND * how[2]) + 0.6
+	_duck(true)
+	return true
+
+
+## Asked for every line: a browser only knows its voices a moment after the page has loaded.
+func _system_voice(kind: String) -> String:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		return ""
+	var any := ""
+	var men: Array[String] = []
+	for v: Dictionary in DisplayServer.tts_get_voices():
+		if not str(v["language"]).begins_with("en"):
+			continue
+		var called := str(v["name"]).to_lower()
+		var woman := WOMEN.any(func(n): return n in called)
+		if kind == "f" and woman:
+			return v["id"]
+		if kind != "f" and not woman and MEN.any(func(n): return n in called):
+			men.append(v["id"])
+		if any == "":
+			any = v["id"]
+	if not men.is_empty():
+		return men[-1] if kind == "m2" else men[0]
+	return any
 
 
 ## A line with no recording: soft syllables in the speaker's own pitch for as long as it takes to type.
@@ -298,13 +361,19 @@ func _syllable(how: Array, formant: float) -> AudioStreamWAV:
 
 func stop_voice() -> void:
 	hush()
+	if talk_left > 0.0:
+		talk_left = 0.0
+		if DisplayServer.tts_is_paused():
+			DisplayServer.tts_resume()
+		DisplayServer.tts_stop()
+		_duck(false)
 	if voice.playing:
 		voice.stop()
 		_duck(false)
 
 
 func voice_left() -> float:
-	return maxf(voice.stream.get_length() - voice.get_playback_position(), 0.0) if voice.playing else 0.0
+	return maxf(voice.stream.get_length() - voice.get_playback_position(), 0.0) if voice.playing else talk_left
 
 
 ## Crossfades to audio/music/<track>.ogg|mp3|wav, looping. No such file: the old track just fades out.

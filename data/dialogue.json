@@ -3852,5 +3852,357 @@
         "screen": "Tallow’s broom hangs in the Spire. Someone put a coat on it."
       }
     }
+  },
+  "ROAD_SNOOZE_1": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "You’re holding that drawing very tightly.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/ROAD_SNOOZE_1__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "It might be windy.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/ROAD_SNOOZE_1__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "It isn’t windy.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/ROAD_SNOOZE_1__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "It might be.",
+        "voice_clip": "res://audio/voices/ROAD_SNOOZE_1__04__Amoras.mp3"
+      }
+    }
+  },
+  "ROAD_SNOOZE_2": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "If I go grey, finish my homework.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/ROAD_SNOOZE_2__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "You didn’t start your homework.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/ROAD_SNOOZE_2__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "Then it’ll be quick.",
+        "voice_clip": "res://audio/voices/ROAD_SNOOZE_2__03__Amoras.mp3"
+      }
+    }
+  },
+  "ROAD_PORCELAIN_1": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Marrow had dirt on his hands the whole time.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/ROAD_PORCELAIN_1__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "He was a farmer.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/ROAD_PORCELAIN_1__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "I know. I only just noticed.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/ROAD_PORCELAIN_1__03__Amoras.mp3"
+      },
+      "04": {
+        "speaker": "Momoras",
+        "text": "Me too.",
+        "voice_clip": "res://audio/voices/ROAD_PORCELAIN_1__04__Momoras.mp3"
+      }
+    }
+  },
+  "ROAD_PORCELAIN_2": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "There’s a teacup in that field the size of our kitchen.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/ROAD_PORCELAIN_2__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Don’t tell Mum. She’ll ask who’s washing it.",
+        "voice_clip": "res://audio/voices/ROAD_PORCELAIN_2__02__Amoras.mp3"
+      }
+    }
+  },
+  "ROAD_BELL_1": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "The Witch didn’t hesitate. I would have made a list.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/ROAD_BELL_1__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "You’d have made it fast.",
+        "voice_clip": "res://audio/voices/ROAD_BELL_1__02__Amoras.mp3"
+      }
+    }
+  },
+  "ROAD_BELL_2": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Listen.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/ROAD_BELL_2__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "I can’t hear anything.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/ROAD_BELL_2__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "That’s what I mean. No birds.",
+        "voice_clip": "res://audio/voices/ROAD_BELL_2__03__Amoras.mp3"
+      }
+    }
+  },
+  "ROAD_SPIRE_1": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "There’s still a cup on that table.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/ROAD_SPIRE_1__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Leave it. They might come back.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/ROAD_SPIRE_1__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "Amoras.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/ROAD_SPIRE_1__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "They might.",
+        "voice_clip": "res://audio/voices/ROAD_SPIRE_1__04__Amoras.mp3"
+      }
+    }
+  },
+  "ROAD_SPIRE_2": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "If it goes badly up there...",
+        "next": "02",
+        "voice_clip": "res://audio/voices/ROAD_SPIRE_2__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Stay where I can see you.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/ROAD_SPIRE_2__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Momoras",
+        "text": "That isn’t a plan.",
+        "next": "04",
+        "voice_clip": "res://audio/voices/ROAD_SPIRE_2__03__Momoras.mp3"
+      },
+      "04": {
+        "speaker": "Amoras",
+        "text": "It’s the only one I’ve ever had.",
+        "voice_clip": "res://audio/voices/ROAD_SPIRE_2__04__Amoras.mp3"
+      }
+    }
+  },
+  "VIS_EMB_AUNTIE": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Auntie Antenna",
+        "text": "You came back. People don’t, usually.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/VIS_EMB_AUNTIE__01__Auntie_Antenna.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "We forgot to say goodbye.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/VIS_EMB_AUNTIE__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Auntie Antenna",
+        "text": "Then don’t say it. Go on. Get there.",
+        "voice_clip": "res://audio/voices/VIS_EMB_AUNTIE__03__Auntie_Antenna.mp3"
+      }
+    }
+  },
+  "VIS_EMB_TALLOW": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Tallow",
+        "text": "The gate’s open. I’m watching it anyway.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/VIS_EMB_TALLOW__01__Tallow.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Why?",
+        "next": "03",
+        "voice_clip": "res://audio/voices/VIS_EMB_TALLOW__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Tallow",
+        "text": "Somebody should be here when Pip wakes up.",
+        "voice_clip": "res://audio/voices/VIS_EMB_TALLOW__03__Tallow.mp3"
+      }
+    }
+  },
+  "VIS_EMB_PIP": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Hello, Pip. We’ve still got your sun.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/VIS_EMB_PIP__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "He can’t hear you.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/VIS_EMB_PIP__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "You don’t know that.",
+        "voice_clip": "res://audio/voices/VIS_EMB_PIP__03__Amoras.mp3"
+      }
+    }
+  },
+  "VIS_SNZ_NAPSALOT": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Sir Napsalot",
+        "text": "I am not asleep. I am guarding with my eyes closed.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/VIS_SNZ_NAPSALOT__01__Sir_Napsalot.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "Guarding what?",
+        "next": "03",
+        "voice_clip": "res://audio/voices/VIS_SNZ_NAPSALOT__02__Amoras.mp3"
+      },
+      "03": {
+        "speaker": "Sir Napsalot",
+        "text": "The farmer’s garden. Quietly.",
+        "voice_clip": "res://audio/voices/VIS_SNZ_NAPSALOT__03__Sir_Napsalot.mp3"
+      }
+    }
+  },
+  "VIS_SNZ_MARROW": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Momoras",
+        "text": "Something’s coming up.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/VIS_SNZ_MARROW__01__Momoras.mp3"
+      },
+      "02": {
+        "speaker": "Amoras",
+        "text": "He’d have known what it was.",
+        "voice_clip": "res://audio/voices/VIS_SNZ_MARROW__02__Amoras.mp3"
+      }
+    }
+  },
+  "VIS_PRC_JUNIPER": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Juniper",
+        "text": "My cup’s still here. I checked.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/VIS_PRC_JUNIPER__01__Juniper.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "Do you want to stay?",
+        "next": "03",
+        "voice_clip": "res://audio/voices/VIS_PRC_JUNIPER__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Juniper",
+        "text": "No. I just like knowing where it is.",
+        "voice_clip": "res://audio/voices/VIS_PRC_JUNIPER__03__Juniper.mp3"
+      }
+    }
+  },
+  "VIS_PRC_WITCH": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "The ground’s still warm here.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/VIS_PRC_WITCH__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "I know. I’m standing on it.",
+        "voice_clip": "res://audio/voices/VIS_PRC_WITCH__02__Momoras.mp3"
+      }
+    }
+  },
+  "VIS_BEL_DOOR": {
+    "start": "01",
+    "nodes": {
+      "01": {
+        "speaker": "Amoras",
+        "text": "Auntie? We’re all right. We’re going up.",
+        "next": "02",
+        "voice_clip": "res://audio/voices/VIS_BEL_DOOR__01__Amoras.mp3"
+      },
+      "02": {
+        "speaker": "Momoras",
+        "text": "She’d say we’re late.",
+        "next": "03",
+        "voice_clip": "res://audio/voices/VIS_BEL_DOOR__02__Momoras.mp3"
+      },
+      "03": {
+        "speaker": "Amoras",
+        "text": "We are.",
+        "voice_clip": "res://audio/voices/VIS_BEL_DOOR__03__Amoras.mp3"
+      }
+    }
   }
 }

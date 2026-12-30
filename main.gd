@@ -32,6 +32,8 @@ const STORY_SO_FAR := {
 		"lantern_witch_dead": true, "porcelain_queen_defeated": true, "juniper_joined": true},
 	8: {"auntie_confessed": true, "grumble_chose": true, "ember_of_courage": true, "hollow_keeper_sealed": true, "auntie_dead": true},
 }
+const WorldMap := preload("res://ui/world_map.gd")
+const Road := preload("res://scenes/road.gd")
 const BAR_HEIGHT := 64.0
 
 var index := -1
@@ -39,6 +41,7 @@ var skip_title := false  # tests: straight into the story
 var saving := false      # only a game started from the title writes the save file
 var menu := preload("res://ui/menu.gd").new()
 var current: Node
+var stop := {}           # on the way between two acts: {"place": index} (a visit) or {"road": index}; else {}
 var fade: ColorRect
 var bars: Array[ColorRect] = []
 var objective_box: PanelContainer
@@ -90,6 +93,7 @@ func _ready() -> void:
 		restart_area()
 		get_tree().reload_current_scene())
 
+	menu.travel.connect(func(to: Dictionary): current.leave.emit(to))
 	GameState.objective_changed.connect(_on_objective_changed)
 	DialogueManager.started.connect(func(_id): _letterbox(true))
 	DialogueManager.finished.connect(func(_id): _letterbox(not current.free_roam))
@@ -143,18 +147,8 @@ func _play_next() -> void:
 	GameState.entry["saving"] = saving
 	if saving:
 		GameState.save(index)
-	if current:
-		current.queue_free()
-	var res: Resource = load(SCENES[index])
-	current = res.instantiate() if res is PackedScene else res.new()
-	add_child(current)
-	if current is PrologueScene:
-		current.letterbox.connect(_letterbox)
-	if current is FreeRoamScene:
-		current.shop_wanted.connect(menu.shop)
-	_letterbox(not current.free_roam)
-	var key: String = SCENES[index].get_file().get_basename()
-	AudioManager.enter_area(key if AudioManager.AREAS.has(key) else "dream" if current.dream else "real")
+	_open_set(_make(index))
+	_area_sound(index)
 	await _fade_to(Color(fade.color, 0.0))  # keeps the colour, so after the white flash we fade in from white
 	if SCENES[index].ends_with("arrival_field.tscn"):
 		await menu.intro()  # who the brothers are, before they wake
@@ -176,7 +170,79 @@ func _play_next() -> void:
 		story_finished.emit()
 		return
 	await _fade_to(current.exit_fade)
+	if Road.ROADS.has(index):
+		await _journey()
 	_play_next()
+
+
+func _make(at: int) -> Node:
+	var res: Resource = load(SCENES[at])
+	return res.instantiate() if res is PackedScene else res.new()
+
+
+func _open_set(next: Node) -> void:
+	if current:
+		current.queue_free()
+	current = next
+	add_child(current)
+	if current is PrologueScene:
+		current.letterbox.connect(_letterbox)
+	if current is FreeRoamScene:
+		current.shop_wanted.connect(menu.shop)
+		if current.free_roam:  # it opens on a look over the land: nobody walks off while the screen is still fading in
+			current.hold_for_arrival()
+	_letterbox(not current.free_roam or current.get("touring") == true)
+
+
+func _area_sound(at: int) -> void:
+	var key: String = SCENES[at].get_file().get_basename()
+	AudioManager.enter_area(key if AudioManager.AREAS.has(key) else "dream" if current.dream else "real")
+
+
+## Between two acts: the road to the next village, and from there (or from the map) back to any village already done.
+## Each stop is built fresh. The next act starts when you get there. Continue from the title goes straight to it.
+func _journey() -> void:
+	var goal := index + 1
+	if saving:
+		GameState.save(goal)
+	GameState.entry = {}  # nothing to restart here
+	var story := GameState.flags.duplicate(true)
+	stop = {"road": index}
+	var first := true
+	while stop.get("place", -1) != goal:
+		var on_road := stop.has("road")
+		var at: int = stop["road"] if on_road else stop["place"]
+		var next: Node = Road.new() if on_road else _make(at)
+		if on_road:
+			next.stretch = at
+			next.from_far = stop.get("back", false)
+			next.fresh = first
+		else:
+			next.visiting = at
+		first = false
+		_open_set(next)
+		_area_sound(at)
+		await _fade_to(Color(fade.color, 0.0))
+		if on_road:
+			current.play()
+		else:
+			current.visit(WorldMap.PLACES[at][0])
+		stop = await current.leave
+		current.hold_for_arrival()
+		await _fade_to(Color.BLACK)
+	GameState.flags = story
+	stop = {}
+
+
+## The furthest village on the map: the act being played, or the one the road leads to.
+func reached() -> int:
+	return clampi(index + (0 if stop.is_empty() else 1), 4, 8)
+
+
+## Free to open the map or set off: walking about, nothing else going on.
+func idle() -> bool:
+	return current is FreeRoamScene and current.free_roam and not current.touring and current.fight == null \
+		and not DialogueManager.is_active() and not DialogueManager.in_cutscene
 
 
 ## Slide the cinematic bars in (dialogue, cutscenes) or out (free roam).

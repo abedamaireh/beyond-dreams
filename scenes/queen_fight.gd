@@ -66,6 +66,7 @@ func run() -> bool:
 		flags["queen_seen"] = true
 		DialogueManager.start("PRC_BOSS")
 		await DialogueManager.finished
+		await town.boss_card(boss)
 	else:
 		await get_tree().create_timer(1.5, false).timeout
 		GameState.set_objective("Defeat the Porcelain Queen.")

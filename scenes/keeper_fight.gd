@@ -40,6 +40,7 @@ func run() -> bool:
 		flags["keeper_seen"] = true
 		DialogueManager.start("BEL_KEEPER")
 		await DialogueManager.finished
+		await town.boss_card(boss)
 	else:
 		await get_tree().create_timer(1.5, false).timeout
 		GameState.set_objective("Stop the Hollow Keeper.")

@@ -23,7 +23,7 @@ float noise(vec2 p) {
 
 void sky() {
 	float h = clamp(EYEDIR.y, 0.0, 1.0);
-	vec3 c = mix(horizon, top, smoothstep(0.02, 0.65, h));
+	vec3 c = mix(horizon, top, smoothstep(0.02, 0.5, h));
 	if (EYEDIR.y > 0.01) {
 		vec2 p = EYEDIR.xz / (EYEDIR.y + 0.25) * vec2(1.6, 3.6);
 		float n = noise(p) * 0.55 + noise(p * 2.3) * 0.3 + noise(p * 5.1) * 0.15;

@@ -140,6 +140,8 @@ static func path(set_: Node3D, points: Array, width: float, mat: Material, heigh
 		for s in steps:
 			line.append((points[i] as Vector3).cubic_interpolate(points[i + 1], a, d, float(s) / steps))
 	line.append(points[-1])
+	if set_ is PrologueScene:
+		set_.roads.append(points)
 	(mat as ShaderMaterial).set_shader_parameter("path", true)
 	width *= 1.22  # its edges fray away
 	var st := SurfaceTool.new()

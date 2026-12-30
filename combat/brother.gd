@@ -39,6 +39,7 @@ const SHIELD_SHARE := 0.5   # of each hit the shield takes while there is any
 const CALM_SECONDS := 4.5   # without hitting or being hit before a brother starts to mend
 const MEND_SECONDS := 9.0   # from nothing to full
 const SWAP_SAFE := 0.6      # nothing can hit the brother you just swapped to
+const SWAP_REST := 2.5      # until a swap protects again: mashing it must not make them untouchable
 
 var who := "Amoras"
 var partner: Brother
@@ -59,6 +60,7 @@ var shield := 40.0
 var calm := 0.0            # seconds since the last blow, given or taken
 var mending := false
 var safe_for := 0.0        # after a swap
+var safe_rest := 0.0
 var state := S.FREE
 var state_time := 0.0
 var stagger_time := 0.0
@@ -279,7 +281,10 @@ func _tag(to: Brother) -> void:
 	var color := Color("ff8a2a") if to.who == "Amoras" else Color("7fa8ff")
 	var world := get_parent()
 	var chest := Vector3(0, 1.0, 0)
-	to.safe_for = SWAP_SAFE
+	if safe_rest <= 0.0:
+		to.safe_for = SWAP_SAFE
+		safe_rest = SWAP_REST
+		to.safe_rest = SWAP_REST
 	Fx.sfx("swap", -5.0, 0.9 if to.who == "Amoras" else 1.15)
 	Fx.afterimage(world, visual, Color(color, 0.45))
 	var gap := to.global_position - global_position
@@ -566,6 +571,7 @@ func revive() -> void:
 	hp = max_hp
 	shield = max_shield
 	safe_for = 0.0
+	safe_rest = 0.0
 	latcher = null
 	go(S.FREE)
 	visual.relax()
@@ -599,6 +605,7 @@ func _tick(delta: float) -> void:
 	combo_time -= delta
 	surge_wait -= delta
 	safe_for -= delta
+	safe_rest -= delta
 	_mend(delta)
 	drowsy -= delta
 	if combo_time <= 0.0:

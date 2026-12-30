@@ -31,6 +31,9 @@ func run() -> bool:
 	var a: Brother = town.amoras_body
 	var m: Brother = town.momoras_body
 	_build()
+	if GameState.retries == 0:
+		town.cutscene(true)
+		await town.boss_card(boss)
 	town.cutscene(false)
 	AudioManager.play_music("boss_theme")
 	GameState.set_objective("Stop the Collector.")

@@ -287,7 +287,7 @@ func _dress() -> void:
 	var typing := text.text.length() / CHARS_PER_SEC
 	if spoken > 0.0:
 		typing = minf(typing, spoken * 0.9)
-	else:
+	elif not AudioManager.read_line(who, text.text):
 		AudioManager.babble_line(who, text.text, typing)
 	tween = create_tween()
 	tween.tween_property(text, "visible_ratio", 1.0, max(typing, 0.01))

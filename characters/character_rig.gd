@@ -40,6 +40,7 @@ var last_step := 0
 var last_pos := Vector3.INF
 var time := 0.0
 var blink := 2.0
+var asleep := false
 
 
 static func make(who: String) -> CharacterRig:
@@ -365,7 +366,7 @@ func _face(delta: float) -> void:
 	if blink < 0.0:
 		blink = randf_range(1.8, 4.5)
 	if eyes:
-		eyes.scale.y = 0.12 if blink < 0.11 else 1.0
+		eyes.scale.y = 0.12 if asleep or blink < 0.11 else 1.0
 	if mouth:
 		var open := 0.3 + absf(sin(time * 13.0)) * 1.1 if talk_time > 0.0 else 0.3
 		mouth.scale.y = lerpf(mouth.scale.y, open, 0.4)

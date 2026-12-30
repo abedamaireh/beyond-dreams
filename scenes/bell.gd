@@ -63,6 +63,14 @@ func play() -> void:
 	await act_done
 
 
+## After Act 4: everyone has gone on. The door is shut and she is behind it.
+func settle() -> void:
+	auntie.hide()
+	for id in allies:
+		allies[id].hide()
+	visit_at("door", marker(DOOR + Vector3(0, 0, 2.0)), "Knock on the door", "VIS_BEL_DOOR")
+
+
 # --- interactions -------------------------------------------------------------------------------
 
 func prompt_for(id: String) -> String:

@@ -34,6 +34,7 @@ The game works with keyboard and mouse or with a controller. Prompts switch to t
 | Swap brother (in a fight) | Q or Tab | LB / L1 |
 | Dreamflower, or a flask of tea | H | D-pad up |
 | Zoom | Mouse wheel, or + and - | D-pad left / right |
+| Map | M | D-pad down |
 | Pause | Esc | Start / Options |
 | Play again, on the end card | R | A / Cross |
 
@@ -57,8 +58,10 @@ Telegraphs: red `!` attack (block, parry or dodge), yellow `?` feint (do not blo
   more health or a thicker shield.
 - "Restart area" in the pause menu starts the current area again and keeps everything decided before it.
 - Six outfits for the brothers, on the title and pause menus.
+- A road to walk between each village and the next, a map with fast travel to villages you have finished, and a small map
+  in the corner. The roads and fast travel open when an act is over.
 - Every area has its own music, background sound and small noises; fights and bosses have their own music. Lines without a
-  recorded voice get a short babble in that character's pitch.
+  recording are read out by the computer's or browser's own voice (Settings can turn that into a babble).
 - No game over. Losing a fight puts you back, and each retry in an area makes incoming hits a little softer.
 - Three endings, chosen at the Three Roads: **Wake**, **Keep** and **Pour**.
   Pour is only open if you woke Sir Napsalot gently, told Juniper the truth, let Momoras choose his courage, and spoke
@@ -70,7 +73,8 @@ Telegraphs: red `!` attack (block, parry or dodge), yellow `?` feint (do not blo
 - Controller support was tested with simulated controllers (also in the browser), not yet with a physical one.
 - After replacing the web build, reload the page with Ctrl+F5: browsers keep the old game file.
 - Saves are per area: Continue puts you at the start of the area you were in.
-- Voice acting is not done: only a pilot clip exists; the other lines are text with a babble sound.
+- Voice acting is not recorded: only a pilot clip exists. The other lines are read out by the voices built into the computer
+  or browser, so they sound different on each machine, with a babble sound where there are none (or when switched off).
 - Sir Napsalot and Juniper "join" in the story only; they do not fight beside you.
 - Boss balance and the feel of the controls have had limited playtesting by hand.
 

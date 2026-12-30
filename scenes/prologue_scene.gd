@@ -17,6 +17,7 @@ var flower_material: ShaderMaterial  # set before calling sunflowers() to make t
 var camera: Camera3D
 var look_point := Vector3.ZERO  # what the scene camera is looking at
 var camera_tween: Tween
+var roads: Array = []   # every path laid with Vista.path, for the small map
 var brothers := {}  # name -> root Node3D of everyone who can speak; its child "Body" is the CharacterRig
 
 
@@ -81,11 +82,11 @@ func _apply_area(env: Environment) -> void:
 
 ## The dream's light: painted peach-gold sky, fog, a soft key light with shadows and a back light for the rims.
 func dream_light(fog_density: float, key_angle: Vector3, ambient_energy := 0.46) -> Environment:
-	fog_density *= 0.42  # long sightlines: the horizon is part of the set
-	var env := set_environment(PEACH, Color("f6cdc4"), ambient_energy * 0.82)
-	env.adjustment_contrast = 1.14
+	fog_density *= 0.34  # long sightlines: the horizon is part of the set
+	var env := set_environment(PEACH, Color("d3b6e0"), ambient_energy * 0.8)
+	env.adjustment_contrast = 1.2
 	env.adjustment_saturation = 1.2
-	env.tonemap_white = 2.1
+	env.tonemap_white = 2.6
 	var sky := Sky.new()
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://shaders/dream_sky.gdshader")
@@ -94,13 +95,13 @@ func dream_light(fog_density: float, key_angle: Vector3, ambient_energy := 0.46)
 	env.sky = sky
 	env.background_mode = Environment.BG_SKY
 	env.fog_enabled = true
-	env.fog_light_color = Color("eaa892")
+	env.fog_light_color = Color("dca3a6")
 	env.fog_density = fog_density
 	env.fog_sky_affect = 0.1
 	_apply_area(env)  # again: the lines above set their own values
 	var spec := VisualSpec.area_spec(area_name())
-	mat.set_shader_parameter("horizon", VisualSpec.pick(spec, "sky_horizon", Color(0.96, 0.75, 0.6)))
-	mat.set_shader_parameter("top", VisualSpec.pick(spec, "sky_top", Color(0.85, 0.55, 0.55)))
+	mat.set_shader_parameter("horizon", VisualSpec.pick(spec, "sky_horizon", Color(0.98, 0.72, 0.56)))
+	mat.set_shader_parameter("top", VisualSpec.pick(spec, "sky_top", Color(0.56, 0.48, 0.76)))
 	mat.set_shader_parameter("cloud", VisualSpec.pick(spec, "sky_cloud", Color(1.0, 0.9, 0.78)))
 	var panorama := VisualSpec.texture("skies/" + area_name())
 	if panorama:
@@ -108,11 +109,11 @@ func dream_light(fog_density: float, key_angle: Vector3, ambient_energy := 0.46)
 		mat.set_shader_parameter("use_panorama", true)
 	env.fog_light_color = VisualSpec.pick(spec, "fog_color", env.fog_light_color)
 	if spec.has("fog_density"):  # given as the game's own numbers are: before the long-sightline scaling
-		env.fog_density = VisualSpec.number(spec, "fog_density", fog_density / 0.42, 0.0, 0.05) * 0.42
+		env.fog_density = VisualSpec.number(spec, "fog_density", fog_density / 0.34, 0.0, 0.05) * 0.34
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = VisualSpec.angle(spec, "sun_angle", key_angle)
-	key.light_color = VisualSpec.pick(spec, "sun_color", Color("ffd9ae"))
-	key.light_energy = VisualSpec.number(spec, "sun_energy", 0.7, 0.0, 3.0)
+	key.light_color = VisualSpec.pick(spec, "sun_color", Color("ffdcb0"))
+	key.light_energy = VisualSpec.number(spec, "sun_energy", 0.95, 0.0, 3.0)
 	key.shadow_enabled = true
 	key.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL  # one shadow pass, not four
 	key.directional_shadow_max_distance = 58.0
@@ -121,7 +122,7 @@ func dream_light(fog_density: float, key_angle: Vector3, ambient_energy := 0.46)
 	var back := DirectionalLight3D.new()
 	back.rotation_degrees = Vector3(-18, key_angle.y + 165, 0)
 	back.light_color = VisualSpec.pick(spec, "rim_light_color", Color("ff9f7a"))
-	back.light_energy = 0.46  # rim light
+	back.light_energy = 0.36  # rim light
 	add_child(back)
 	return env
 
@@ -478,7 +479,7 @@ func _on_line_started(speaker: String) -> void:
 	var root: Node3D = brothers.get(speaker)
 	if root == null:
 		return
-	rig_of(root).speak(DialogueManager.current.get("text", "").length() / DialogueManager.CHARS_PER_SEC)
+	rig_of(root).speak(maxf(DialogueManager.current.get("text", "").length() / DialogueManager.CHARS_PER_SEC, AudioManager.talk_left - 0.6))
 	for who in brothers:
 		if who != speaker:
 			rig_of(brothers[who]).look_toward(root)

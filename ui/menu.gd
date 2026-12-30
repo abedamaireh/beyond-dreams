@@ -4,9 +4,11 @@ extends CanvasLayer
 
 signal closed
 signal restart  # the player confirmed Restart area
+signal travel(stop: Dictionary)  # from the map: where main.gd goes next
 signal picked(choice: Dictionary)  # from the title: {index} or a saved game {index, flags, road_points}
 
 const Icon := preload("res://ui/ability_icon.gd")
+const WorldMap := preload("res://ui/world_map.gd")
 const INTRO_SECONDS := 9.0
 ## Only moves the game really has: the keys are the ones in combat/brother.gd.
 const BROTHERS := [
@@ -45,6 +47,7 @@ func _ready() -> void:
 	if file.load(Pad.settings_path) == OK:
 		for bus in ["Music", "SFX", "Voice"]:
 			AudioManager.set_volume(bus, clampf(float(file.get_value("volume", bus, 1.0)), 0.0, 1.0))
+		AudioManager.read_aloud = bool(file.get_value("volume", "read_aloud", true))
 		Pad.rumble_on = bool(file.get_value("controller", "rumble", true))
 		Pad.sensitivity = clampf(float(file.get_value("controller", "sensitivity", 1.0)), 0.3, 2.5)
 		Pad.invert_y = bool(file.get_value("controller", "invert_y", false))
@@ -74,9 +77,9 @@ func is_open() -> bool:
 ## Shown once when the brothers arrive; any key closes it, and it closes by itself.
 func intro() -> void:
 	_abilities(true)
-	var mine := page
+	var mine := page.get_instance_id()  # an id: the page itself may be gone by then
 	get_tree().create_timer(INTRO_SECONDS).timeout.connect(func():
-		if page == mine:
+		if page and page.get_instance_id() == mine:
 			close())
 	await closed
 
@@ -95,7 +98,8 @@ func _capture(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		return
 	get_viewport().set_input_as_handled()
-	if (event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE) or Pad.pressed(event, JOY_BUTTON_START):
+	var no_pad: bool = capturing[0] == "pad" and (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed()
+	if no_pad or (event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE) or Pad.pressed(event, JOY_BUTTON_START):
 		var kept := capturing
 		capturing = []
 		_controls(kept[0], kept[1])
@@ -119,7 +123,14 @@ func _input(event: InputEvent) -> void:
 	var pressed: bool = (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton) \
 		and event.pressed and not event.is_echo()
 	var back := page != null and Pad.pressed(event, JOY_BUTTON_B)
-	if page and page.has_meta("any_key") and pressed:
+	var wants_map: bool = (event is InputEventKey and pressed and event.physical_keycode == KEY_M) or Pad.pressed(event, JOY_BUTTON_DPAD_DOWN)
+	if wants_map and not on_title and ((page and page.has_meta("map") and event is InputEventKey) or (page == null and get_parent().idle())):
+		if page:
+			close()
+		else:
+			map_page()
+		get_viewport().set_input_as_handled()
+	elif page and page.has_meta("any_key") and pressed:
 		if Time.get_ticks_msec() - int(page.get_meta("any_key")) > 500:
 			close()
 		get_viewport().set_input_as_handled()
@@ -178,6 +189,8 @@ func _pause_page() -> void:
 		if scene.fight:
 			kettle.disabled = true
 			kettle.text = "The kettle (not in a fight)"
+		var map := _button(column, "Map", map_page)
+		map.disabled = not get_parent().idle()
 	if not GameState.entry.is_empty():
 		_button(column, "Restart area", _restart_page)
 	_button(column, "Controls", _controls)
@@ -194,6 +207,46 @@ func _pause_page() -> void:
 	for b in column.get_children():
 		if b is Button:
 			b.custom_minimum_size.y = 40
+
+
+## The map. Between two acts it is also how you travel; in the middle of one it only shows where you are.
+func map_page() -> void:
+	var main := get_parent()
+	var free: bool = not main.stop.is_empty()
+	var column := _open(Color(0.06, 0.04, 0.07, 0.9))
+	page.set_meta("root", true)
+	page.set_meta("map", true)
+	column.add_theme_constant_override("separation", 10)
+	column.add_child(_label("Beyond Dreams", 40, UiStyle.GOLD, true))
+	var map := WorldMap.new()
+	map.reached = main.reached()
+	map.here = main.stop if free else {"place": main.reached()}
+	column.add_child(map)
+	var on_road: bool = main.stop.has("road")
+	for i in WorldMap.PLACES:
+		var b := Button.new()
+		UiStyle.style_button(b)
+		b.add_theme_font_size_override("font_size", 14)
+		b.text = WorldMap.PLACES[i][0] if i <= map.reached else "?"
+		b.custom_minimum_size = Vector2(124, 32)
+		b.position = WorldMap.PLACES[i][1] + Vector2(-62, 34)
+		b.disabled = not free or i > map.reached or main.stop.get("place", -1) == i
+		b.pressed.connect(func():
+			close()
+			travel.emit({"place": i}))
+		map.add_child(b)
+	column.add_child(_label("Pick a place to go there at once, or close the map and walk." if free
+		else "Finish what you came here for. Then the roads are open again.", 16, UiStyle.CREAM))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 16)
+	column.add_child(row)
+	if free and not on_road:
+		_button(row, "Walk the road north", func():
+			var from: int = main.stop["place"]
+			close()
+			travel.emit({"road": from}))
+	_button(row, "Close", close).grab_focus.call_deferred()
 
 
 ## Six looks for the brothers. Whoever is standing in the scene changes at once.
@@ -341,7 +394,7 @@ func _controls(focus_kind := "", focus_move := "") -> void:
 	var column := _open(Color(0.06, 0.04, 0.07, 0.95))
 	column.add_theme_constant_override("separation", 8)
 	column.add_child(_label("Controls", 40, UiStyle.GOLD, true))
-	column.add_child(_label("Pick a fight button to change it. Everything else is fixed.", 15, UiStyle.CREAM))
+	column.add_child(_label("Pick a fight button to change it (Esc keeps the old one). Everything else is fixed.", 15, UiStyle.CREAM))
 	var halves := HBoxContainer.new()
 	halves.alignment = BoxContainer.ALIGNMENT_CENTER
 	halves.add_theme_constant_override("separation", 56)
@@ -372,7 +425,7 @@ func _controls(focus_kind := "", focus_move := "") -> void:
 	for row in [["", "Keyboard, mouse", "Controller"], ["Move", "WASD / arrows", "Left stick"],
 			["Camera", "Drag right or middle", "Right stick"], ["Zoom", "Wheel, + and -", "D-pad left / right"],
 			["Jump", "Space", pad["interact"]], ["Talk, next line", "E / click", pad["interact"]],
-			["Skip a scene", "Hold Tab / Backspace", "Hold Back / Share"], ["Pause", "Esc", "Start / Options"]]:
+			["Skip a scene", "Hold Tab / Backspace", "Hold Back / Share"], ["Map", "M", "D-pad down"], ["Pause", "Esc", "Start / Options"]]:
 		for i in 3:
 			grids[1].add_child(_label(row[i], 15, UiStyle.GOLD if row[0] == "" or i == 0 else UiStyle.CREAM, false, HORIZONTAL_ALIGNMENT_LEFT))
 	column.add_child(_label("Two players: player 1 is Amoras, player 2 is Momoras on a controller. With one controller, player 1 uses the keyboard.", 14, UiStyle.CREAM))
@@ -397,6 +450,8 @@ func _settings() -> void:
 		column.add_child(row)
 		if bus[0] == "Music":
 			row.get_child(1).grab_focus.call_deferred()
+	_toggle(column, func() -> String: return "Characters: " + ("speak their lines" if AudioManager.read_aloud else "mumble"),
+		func(): AudioManager.read_aloud = not AudioManager.read_aloud)
 	column.add_child(_slider_row("Camera speed", 0.3, 2.5, Pad.sensitivity, func(v: float): Pad.sensitivity = v))
 	_toggle(column, func() -> String: return "Camera up / down: " + ("inverted" if Pad.invert_y else "normal"),
 		func(): Pad.invert_y = not Pad.invert_y)
@@ -440,6 +495,7 @@ func _save_settings() -> void:
 	var file := ConfigFile.new()
 	for bus in ["Music", "SFX", "Voice"]:
 		file.set_value("volume", bus, AudioManager.volume[bus])
+	file.set_value("volume", "read_aloud", AudioManager.read_aloud)
 	file.set_value("controller", "rumble", Pad.rumble_on)
 	file.set_value("controller", "sensitivity", Pad.sensitivity)
 	file.set_value("controller", "invert_y", Pad.invert_y)

@@ -29,6 +29,7 @@ var latch_scripted := false
 var gate_open := false
 var gate_doors: Array[Node3D] = []
 var gate_block: StaticBody3D
+var auntie_solid: StaticBody3D
 var greywether: GreywetherSequence
 var pip: Node3D
 var auntie: Node3D
@@ -79,12 +80,38 @@ func build() -> void:
 ## Runs after the fade-in: arrival cutscene, then free roam until the slice is over.
 func play() -> void:
 	Fx.sfx("bell", -6.0)
+	place_title("Emberfall")
 	await vista_pan(Vector3(-46, 26, 52), Vector3(30, 8, -60), Vector3(6, 13, 42), Vector3(0, 12, 0))
 	DialogueManager.start("CS-S06")
 	await DialogueManager.finished
 	while not GameState.flags.get("ambush_done", false):
 		await DialogueManager.finished
 	await greywether.run()
+
+
+## After Act 1: the gate stands open, Pip is still where he went grey. Once the Bell has rung nobody is left at home.
+func settle() -> void:
+	gate_open = true
+	gate_block.queue_free()
+	for i in gate_doors.size():
+		gate_doors[i].rotation_degrees.y = [-100.0, 100.0][i]
+	drawing.hide()
+	petals.hide()
+	kettle.hide()
+	pip.position = GreywetherSequence.PIP_SPOT
+	pip.rotation_degrees.y = 0.0
+	rig_of(pip).stance = "idle"
+	rig_of(pip).skin.set_shader_parameter("grey_below", 100.0)
+	visit_at("pip", pip, "Stand with Pip", "VIS_EMB_PIP")
+	tallow_body.position = TALLOW_ASIDE
+	if GameState.flags.get("hollow_keeper_sealed", false):
+		auntie.hide()
+		auntie_solid.queue_free()
+		tallow_body.hide()
+		tallow_body.position.y = -20.0  # a hidden body still blocks the way
+		return
+	visit_at("auntie", auntie, "Talk to Auntie Antenna", "VIS_EMB_AUNTIE")
+	visit_at("tallow", tallow, "Talk to Tallow", "VIS_EMB_TALLOW")
 
 
 # --- interactions -------------------------------------------------------------------------------
@@ -281,7 +308,7 @@ func _build_npcs() -> void:
 	var auntie_block := CylinderShape3D.new()
 	auntie_block.radius = 0.6
 	auntie_block.height = 2.0
-	solid(auntie_block, AUNTIE_POS + Vector3(0, 1, 0))
+	auntie_solid = solid(auntie_block, AUNTIE_POS + Vector3(0, 1, 0))
 
 	tallow_body = Enemy.new()  # stands still until the spar
 	tallow_body.kind = "Tallow"

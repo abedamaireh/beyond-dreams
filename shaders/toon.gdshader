@@ -35,6 +35,8 @@ void fragment() {
 
 void light() {
 	float n = dot(NORMAL, LIGHT);
-	float band = smoothstep(-0.15, 0.2, n) * 0.55 + smoothstep(0.3, 0.75, n) * 0.45;
-	DIFFUSE_LIGHT += band * 0.85 * ATTENUATION * LIGHT_COLOR / PI;
+	float band = smoothstep(-0.06, 0.1, n) * 0.6 + smoothstep(0.38, 0.62, n) * 0.4;
+	vec3 lit = mix(vec3(0.05, 0.03, 0.13), vec3(1.0), band);  // the dark side leans violet instead of grey
+	float shine = smoothstep(0.5, 0.75, pow(max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0), 28.0)) * step(0.0, n);
+	DIFFUSE_LIGHT += (lit * 0.88 + shine * 0.1) * ATTENUATION * LIGHT_COLOR / PI;
 }

@@ -11,7 +11,7 @@ game should be and what to change.
 | **Claude Code** (Anthropic) | Wrote all the GDScript, scenes, procedural characters and sets, VFX, UI, shaders, the automated tests and the music generator script. |
 | **DeepSeek** | Co-designed the story and scripts with the team. |
 | **Gemini** (AI Studio) | The store banner image (`assets/ui/store_banner.jpg`) shown in the prologue's console store. |
-| **ElevenLabs** (elevenlabs.io) | Voice clips in `audio/voices/`. Only a pilot clip so far; the other lines are text only. |
+| **ElevenLabs** (elevenlabs.io) | Voice clips in `audio/voices/`. Only a pilot clip so far; the other lines are read out by the computer's or browser's own voice. |
 | **Godot 4.7.2** | Engine (MIT licence). |
 
 ### Text written by Claude rather than the team

@@ -20,7 +20,7 @@ const PAD_NAMES := {
 }
 ## Keys that walk, talk, jump, zoom or pause: a fight action can't take them.
 const TAKEN := [KEY_W, KEY_A, KEY_S, KEY_D, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_E, KEY_SPACE, KEY_ENTER, KEY_BACKSPACE,
-	KEY_EQUAL, KEY_MINUS]
+	KEY_EQUAL, KEY_MINUS, KEY_M]
 ## The key as written in hints ("[U]  Hearth Surge") -> the action it stands for.
 const HINT_KEYS := {"[E]": "interact", "[U]": "surge", "[I]": "grab", "[Q]": "swap", "[H]": "heal", "[L]": "special",
 	"[O]": "dodge", "[Shift]": "guard", "[R]": "again"}
@@ -32,6 +32,7 @@ static var last_device := 0
 static var p2 := -1           # player 2's controller, -1 = solo
 static var rumble_on := true
 static var pretend: Array = []  # controllers the tests plug in
+static var real := true         # the tests ignore whatever is plugged into this computer
 static var binds := {"keys": {}, "pad": {}}  # action -> binding, only the changed ones
 static var sensitivity := 1.0
 static var invert_y := false
@@ -175,7 +176,7 @@ static func note(event: InputEvent) -> void:
 
 
 static func pads() -> Array:
-	return Input.get_connected_joypads() + pretend
+	return (Input.get_connected_joypads() if real else []) + pretend
 
 
 ## A controller was plugged in or pulled out (connected by DialogueManager: a lambda here outlives the script and crashes on quit).

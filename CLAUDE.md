@@ -47,6 +47,19 @@ at the start of each set; tests use their own `save_path`. A new set or flag tha
 - `main.restart_area()` restores `GameState.entry` (snapshot at the area's start) and reloads the main scene.
 - Brothers: `CharacterLooks.OUTFITS` + `outfit` (saved in settings.cfg), `_hoodie()` builds both. `SIZES[..].big` scales the
   head joint. Hats, capes and crowns are `dream_parts`; `PrologueScene.redress()` swaps the rigs live.
+**Roads, map, voices (session 24):**
+- `main.gd` `_journey()`: after Acts 1, 2, 3 and 4 the player walks `scenes/road.gd` (one script, `ROADS[stretch]` per road)
+  to the next village. `stop` = `{"road": i}` or `{"place": i}`; a set ends with its `leave(stop)` signal. The next act's
+  index is saved when the road starts, `GameState.entry` is empty (no restart there), flags are put back afterwards.
+- A finished village can be visited: `visiting` >= 0, `settle()` puts the set as its act left it, `visit_at()` lists who
+  talks (`VIS_*`), `sign_at("on" / "back")` are the signposts. A visit never calls `play()` and writes no flags.
+- Map: `ui/world_map.gd` on `menu.map_page()` (M, D-pad down, pause menu). Fast travel only between acts. `ui/mini_map.gd`
+  is the round one in the corner; it draws `roads` (filled by `Vista.path()`) and whatever has a prompt.
+- Film: `boss_card()` before each boss, `finisher()` after a won fight (`Fx.slow`), `place_title()`, and `_on_line_started`
+  cuts between speakers. `CharacterRig.asleep` keeps the eyes shut.
+- Voices: `AudioManager.read_line()` lets the system or browser voice read every line that has no recording (`TALK` per
+  speaker); without one, or when switched off in the settings, the babble plays. A recording always wins.
+- `Pad.real = false` in tests: a controller plugged into the PC must not press buttons in them.
 Game flow (main.tscn → main.gd): College → Bedroom → Midnight → white flash → Arrival Field (CS-S04 + CS-S05)
 → fade → Emberfall (CS-S06 on arrival, then free roam) → Tallow: Talk, or Fight (real spar; win or lose, no game over)
 → gate opens → sunflower meadow → CS-S11 Pallid ambush (scripted latch on Momoras) → far edge of the meadow: CS-S12
@@ -93,7 +106,7 @@ objective as OPTIONAL hints.
   `birds()`, `critters()` (glowing moths, `shaders/critter.gdshader`, one draw call), `lanterns()`, `villagers()` (one mesh each, not rigs, they don't talk).
 - `PrologueScene` scenery: `ground()` reaches 520 m (3 m grid in the middle, coarser outward, `far_hills()`);
   `sunflowers()` is tiled with a cheap far mesh beyond `FLOWER_LOD`; `far_field()` scatters flowers to the horizon;
-  `dream_light()` scales each scene's fog density by 0.42. `FreeRoamScene.vista_pan()` is the arrival pan (E skips).
+  `dream_light()` scales each scene's fog density by 0.34. `FreeRoamScene.vista_pan()` is the arrival pan (E skips).
 - `shaders/` — `toon` (characters, props), `ground` + `foliage` (both include `drain.gdshaderinc`, the Greywether's grey
   trail; `blight_z` drains everything north of it, set for Emberfall), `dream_sky`, `shockwave`, `critter`.
 - `scenes/village.gd` (`Village`): builds Emberfall's roads, tall bell tower, houses, lamps, props, villagers, hedge boundary and gate doors.
@@ -337,6 +350,8 @@ M1 — Prologue scenes + Yes/No UI + boring escalation. **Done (session 3), need
 - [x] Speech, SFX, area and fight music; shields, bars, mending, sparks; swap, zoom, walk-ins; rebinding; restart; outfits
 
 ## Audio status (2026-12-30)
+Until lines are recorded, the system / browser voice reads them. The flash model costs about 1 credit per character and all
+lines are ~18,700 characters, so the free plan covers a bit over half. On 30 Dec the service was busy; nothing was charged.
 Generated: **1 of 225 voice clips** (SNZ_FLOWER_TEACUP, pilot), **0 of 32 recorded SFX files** (code-made
 sounds play; `audio/sfx/` holds the 15 generated area sounds),
 **all music loops** (`python tests/make_music.py` writes them into audio/music/).
@@ -470,3 +485,9 @@ Tallow Laura, Napsalot George, Marrow Chris, Drowseman Brian, flowers Sarah.
   when the brothers are idle. The Spire keeps its staged opening (no walk-in). From the picture, the hand flames, glowing
   cyan sword and the Dreamers' cloud are not built. Web build: 9.5 ms a frame in Emberfall. Not tested: hand play, balance
   with shields, sound by ear, a physical controller. docs/screenshots still shows the old looks.
+- **2026-12-30 (session 24):** Bug pass, then the user's list: smaller bars, map, roads, fast travel, voices, more film
+  shots, shading. Auntie and Napsalot have human heads now (it replaces the radio head from session 8); the Collector keeps
+  his kettle mask because the ending takes it off, and the monsters keep theirs. Road names, `ROAD_*` and `VIS_*` lines and
+  map text are Claude's (edit freely). Fixed: endless invulnerability by mashing swap, a crash risk in the intro timer,
+  walking during the arrival fade, an empty sparks badge in the Spire, a stuck rebinding page. Not tested: hand play,
+  the voices by ear, a physical controller.

@@ -72,6 +72,27 @@ func play() -> void:
 	await act_done
 
 
+## After Act 3: part of the colour is back and the way across the crack is open.
+func settle() -> void:
+	for m in drain_mats:
+		m.set_shader_parameter("drain_amount", 0.4)
+	heal_mat.set_shader_parameter("grey_below", -2.0)
+	env.fog_density = 0.0036
+	if GameState.flags.get("juniper_bridge", false):
+		walls["bridge"].queue_free()
+		bridge.show()
+	else:
+		_shatter_plate()
+	ember.hide()
+	witch.hide()
+	visit_at("witch", marker(ARENA + Vector3(0, 0, 1.6)), "Where the Lantern-Witch fell", "VIS_PRC_WITCH")
+	if GameState.flags.get("hollow_keeper_sealed", false):
+		juniper.hide()
+	else:
+		mood = "happy"
+		visit_at("juniper", juniper_marker, "Talk to Juniper", "VIS_PRC_JUNIPER")
+
+
 # --- interactions -------------------------------------------------------------------------------
 
 func crossed() -> bool:
@@ -276,7 +297,7 @@ func _process(delta: float) -> void:
 	_followers(delta)
 	var f := GameState.flags
 	if not busy and fight == null and not DialogueManager.is_active():
-		if f.get("juniper_bridge", false) and not f.get("squeaked", false) and _flat_distance(player.global_position, SQUEAKY) < 1.3:
+		if f.get("juniper_bridge", false) and not f.get("squeaked", false) and visiting < 0 and _flat_distance(player.global_position, SQUEAKY) < 1.3:
 			_squeak()
 		elif f.get("witch_met", false) and not f.get("porcelain_queen_defeated", false) and player.global_position.z < BOSS_Z:
 			_boss()

@@ -53,6 +53,7 @@ func run() -> bool:
 		flags["drowseman_seen"] = true
 		DialogueManager.start("SNZ_BOSS")
 		await DialogueManager.finished
+		await town.boss_card(boss)
 	else:
 		await get_tree().create_timer(1.5, false).timeout
 		GameState.set_objective("Defeat the Drowseman.")

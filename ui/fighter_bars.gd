@@ -15,9 +15,9 @@ func _init(of: Node) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back.bg_color = Color(0.1, 0.07, 0.1, 0.85)
-	back.set_corner_radius_all(4)
-	back.set_expand_margin_all(2)
-	fill.set_corner_radius_all(3)
+	back.set_corner_radius_all(3)
+	back.set_expand_margin_all(1)
+	fill.set_corner_radius_all(2)
 
 
 func _process(delta: float) -> void:
@@ -40,13 +40,15 @@ func _draw() -> void:
 	if cam == null:
 		return
 	for f in alphas:
+		if not is_instance_valid(f):
+			continue
 		var a: float = alphas[f]
 		var tall: float = 2.0 if f is Brother else float(Enemy.KINDS[f.kind]["height"]) + 0.25
 		var at: Vector3 = f.global_position + Vector3(0, tall, 0)
 		if a <= 0.0 or cam.is_position_behind(at):
 			continue
 		var big := clampf(9.0 / maxf(cam.global_position.distance_to(at), 1.0), 0.6, 1.4)
-		var size_px := Vector2(78, 8) * big
+		var size_px := Vector2(46, 4) * big
 		var corner := cam.unproject_position(at) - Vector2(size_px.x / 2.0, size_px.y)
 		var color := Color("f0705a")
 		var guard := 0.0
@@ -56,15 +58,15 @@ func _draw() -> void:
 			guard = f.shield / f.max_shield
 			if f.mending:  # healing: the bar breathes and a small + stands beside it
 				color = color.lerp(Color("a8f0c6"), 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.01))
-				var c := corner + Vector2(size_px.x + 11.0 * big, size_px.y / 2.0)
-				for arm in [Vector2(5, 0), Vector2(0, 5)]:
-					draw_line(c - arm * big, c + arm * big, Color(0.66, 0.94, 0.78, a), 3.0 * big)
+				var c := corner + Vector2(size_px.x + 8.0 * big, size_px.y / 2.0)
+				for arm in [Vector2(3, 0), Vector2(0, 3)]:
+					draw_line(c - arm * big, c + arm * big, Color(0.66, 0.94, 0.78, a), 2.0 * big)
 		else:
 			guard = f.guard_state()[0]
 			guarded = f.has_guard()
 		_bar(Rect2(corner, size_px), f.hp / f.max_hp, color, a)
 		if guarded:
-			_bar(Rect2(corner - Vector2(0, 7.5 * big), Vector2(size_px.x, 4.0 * big)), guard, SHIELD, a)
+			_bar(Rect2(corner - Vector2(0, 4.5 * big), Vector2(size_px.x, 2.5 * big)), guard, SHIELD, a)
 
 
 func _bar(r: Rect2, share: float, color: Color, a: float) -> void:
@@ -72,4 +74,4 @@ func _bar(r: Rect2, share: float, color: Color, a: float) -> void:
 	draw_style_box(back, r)
 	if share > 0.01:
 		fill.bg_color = Color(color, a)
-		draw_style_box(fill, Rect2(r.position, Vector2(maxf(r.size.x * minf(share, 1.0), 4.0), r.size.y)))
+		draw_style_box(fill, Rect2(r.position, Vector2(maxf(r.size.x * minf(share, 1.0), 2.0), r.size.y)))

@@ -24,6 +24,7 @@ func _initialize() -> void:
 	create_timer(1000.0, true, false, true).timeout.connect(func():  # a stuck await fails the test instead of hanging it
 		printerr("FAIL: smoke test timed out after: ", last_check)
 		quit(1))
+	Pad.real = false
 	Pad.settings_path = "user://smoke_settings_%d.cfg" % OS.get_process_id()  # never the player's own
 	dm = root.get_node("DialogueManager")
 	gs = root.get_node("GameState")
@@ -324,8 +325,59 @@ func _greywether(main: Node, town: Node) -> void:
 	await _snooze(main)
 
 
+## The way between two acts: on foot, straight there from the map, or back to the last village first.
+func _road(main: Node, how: String) -> void:
+	await _until(func(): return main.stop.has("road") and main.idle(), 2400)
+	_check(main.stop.has("road") and main.idle(), "on the road after act %d" % main.index)
+	if not main.stop.has("road"):
+		return
+	var from: int = main.index
+	var road: Node = main.current
+	var before: Dictionary = gs.flags.duplicate(true)
+	_check(gs.entry.is_empty(), "nothing to restart on a road")
+	if how == "walk":
+		var talks := [0]
+		var count := func(_id): talks[0] += 1
+		dm.started.connect(count)
+		var start: Vector3 = road.player.global_position
+		var end := Time.get_ticks_msec() + 60000
+		Input.action_press("move_up")
+		while main.current == road and not main.stop.is_empty() and Time.get_ticks_msec() < end:
+			if dm.is_active():
+				await _play_dialogue(0)
+			var at: Vector3 = road.player.global_position
+			var to: Vector3 = road.on_road(at.z - 4.0) - at
+			road.player.arm.rotation.y = atan2(-to.x, -to.z)
+			await physics_frame
+			if not is_instance_valid(road):
+				break
+		Input.action_release("move_up")
+		dm.started.disconnect(count)
+		_check(start.z > 30.0 and talks[0] >= 2, "walked the road, %d talks on the way" % talks[0])
+	else:
+		if how == "visit":
+			main.menu.travel.emit({"place": from})
+			await _until(func(): return main.stop.get("place", -1) == from and main.idle(), 1500)
+			var town: Node = main.current
+			_check(town.visiting == from and not town.visits.is_empty(), "back in the last village")
+			await _seconds(0.5)
+			for id in town.visits:
+				_check(town._prompt(id) != "", "someone to talk to: " + id)
+				town._visit_talk(id)
+				await _play_dialogue(0)
+			_check(gs.flags == before, "a visit changes no flags")
+			main.menu.map_page()
+			await process_frame
+			_check(main.menu.is_open() and paused, "the map opens")
+			main.menu.close()
+		main.menu.travel.emit({"place": from + 1})
+	await _until(func(): return main.index == from + 1, 900)
+	_check(main.index == from + 1 and main.stop.is_empty(), "the next act starts (%s)" % how)
+
+
 ## Act 2, start to end card.
 func _snooze(main: Node) -> void:
+	await _road(main, "walk")
 	await _until(func(): return dm.scene_id == "SNZ_ARRIVE", 900)
 	_check(dm.scene_id == "SNZ_ARRIVE", "Emberfall leads into Snooze Fields")
 	var field: Node = main.current
@@ -376,7 +428,7 @@ func _snooze(main: Node) -> void:
 	m.global_position = Vector3(1.5, 0, -20)
 	await _until(func(): return dm.scene_id == "SNZ_BOSS", 300)
 	await _play_dialogue(0)
-	await _until(func(): return field.fight != null, 120)
+	await _until(func(): return field.fight != null, 600)
 	var boss_run: Node = field.boss_fight
 	var boss: Enemy = boss_run.boss
 	_check(field.fight != null and field.prompt_for("garden") == "", "boss fight on")
@@ -429,6 +481,7 @@ func _snooze(main: Node) -> void:
 	await _until(func(): return dm.scene_id == "SNZ_PORCELAIN", 120)
 	await _play_dialogue(0)
 	_check(gs.objective == "Go to Porcelain.", "objective: " + gs.objective)
+	await _road(main, "visit")
 	await _until(func(): return dm.scene_id == "PRC_ARRIVE", 900)
 	_check(dm.scene_id == "PRC_ARRIVE" and not main.ended, "Snooze Fields leads into Porcelain")
 	_check(gs.flags.get("napsalot_joined") == true, "Napsalot joined")
@@ -492,6 +545,7 @@ func _porcelain_pop(main: Node) -> void:
 	_check(gs.objective == "Go to The Bell.", "objective: " + gs.objective)
 	_check(gs.flags.get("porcelain_queen_defeated") == true and gs.flags.get("juniper_joined") == true and gs.road_points == 1,
 		"Act 3 flags and road point")
+	await _road(main, "travel")
 	await _until(func(): return dm.scene_id == "BEL_ARRIVE", 1500)
 	_check(dm.scene_id == "BEL_ARRIVE" and not main.ended, "Porcelain leads into The Bell")
 	_check(not is_instance_valid(town) or town.drain_mats[0].get_shader_parameter("drain_amount") < 0.5 and town.heal_mat.get_shader_parameter("grey_below") < 0.0,
@@ -753,6 +807,7 @@ func _bell(main: Node, choice: int, lose := false) -> void:
 	await _through(func(): return main.current != null and main.current.get_instance_id() != bell_id, 0)
 	gs.objective_changed.disconnect(note)
 	_check(objectives.has("Go on to Gone.") or gs.objective == "Go on to Gone." or skip_mode, "objective: %s" % [objectives])
+	await _road(main, "travel")
 	_check(main.current.has_signal("act_done") and main.current.has_method("pour_open"), "Act 4 leads to the Spire")
 
 
@@ -1230,6 +1285,9 @@ func _test_upgrades() -> void:
 	_check(m.controlled and m.safe_for > 0.0 and m.take_hit(q, {"dmg": 10.0}) == "dodged", "nothing hits you in the middle of a swap")
 	await _frames(50)
 	_check(m.can_move() and m.take_hit(q, {"dmg": 10.0}) == "hit", "it wears off and leaves you in control")
+	m.do_action("swap")
+	_check(a.controlled and a.safe_for <= 0.0, "swapping again at once protects nobody")
+	a.do_action("swap")
 
 	var far: float = m.arm.spring_length
 	for i in 40:
@@ -1268,6 +1326,8 @@ func _test_upgrades() -> void:
 func _test_restart() -> void:
 	var main := _main_at("porcelain")
 	gs.flags["from_before"] = true
+	await _until(func(): return main.current != null, 60)
+	_check(main.current.touring and main.current.amoras_body.frozen and not main.current.coin_box.visible, "nobody walks off while the screen fades in")
 	gs.coins = 20
 	await _until(func(): return not gs.entry.is_empty() and main.index == 6 and dm.is_active(), 900)
 	_check(main.current.interactables.has("stall"), "a kettle to rest at")
@@ -1496,6 +1556,8 @@ func _enemy(parent: Node, kind: String, pos: Vector3) -> Enemy:
 func _frames(n: int) -> void:
 	for i in n:
 		await physics_frame
+	await process_frame  # on a slow frame all n ticks fit between two drawn ones
+	await process_frame
 
 
 ## Losing both ways, in a fresh Emberfall: Tallow's pity, and the ambush respawn.
