@@ -157,7 +157,7 @@ func _process(delta: float) -> void:
 
 
 func _set_button(text: String, live: bool) -> void:
-	button.text = "[E / Click]  " + text if live else text
+	button.text = "[E / Click]  " + Lang.t(text) if live else text
 	button.disabled = not live
 	if not live:
 		button.release_focus()

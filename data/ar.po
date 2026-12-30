@@ -1,0 +1,2402 @@
+msgid ""
+msgstr "Language: ar\nContent-Type: text/plain; charset=UTF-8\n"
+
+msgid "Amoras"
+msgstr "أموراس"
+
+msgid "Okay. Be honest. That lecture. Worst two hours of my life or top three?"
+msgstr "طيب، كن صريحًا. تلك المحاضرة: أسوأ ساعتين في حياتي أم ضمن أسوأ ثلاث؟"
+
+msgid "Momoras"
+msgstr "موموراس"
+
+msgid "You fell asleep in the first ten minutes."
+msgstr "لقد نمت في أول عشر دقائق."
+
+msgid "I did not."
+msgstr "لم أنم."
+
+msgid "You snored."
+msgstr "كنت تشخر."
+
+msgid "I breathed emotionally."
+msgstr "كنت أتنفس بعاطفة."
+
+msgid "You drooled on your notes. On a slide about risk management."
+msgstr "سال لعابك على ملاحظاتك، فوق شريحة عن إدارة المخاطر."
+
+msgid "That's the most embarrassing sentence anyone's ever said to me and you said it like a weather report."
+msgstr "هذه أكثر جملة محرجة قيلت لي في حياتي، وقلتها كأنها نشرة الطقس."
+
+msgid "It was a bad class."
+msgstr "كانت محاضرة سيئة."
+
+msgid "You ever think about it?"
+msgstr "هل تفكر في الأمر أحيانًا؟"
+
+msgid "About what."
+msgstr "في ماذا؟"
+
+msgid "Like — this. All of this. Wake up, class, home, sleep, wake up, class, home. Every day until we're old. You ever think about what it'd be like to just go somewhere that doesn't exist?"
+msgstr "في... هذا. كل هذا. تستيقظ، محاضرة، البيت، تنام، تستيقظ، محاضرة، البيت. كل يوم حتى نشيخ. هل فكرت يومًا كيف سيكون الأمر لو ذهبنا إلى مكان غير موجود؟"
+
+msgid "Every day."
+msgstr "كل يوم."
+
+msgid "Yeah?"
+msgstr "حقًا؟"
+
+msgid "Yeah. But it doesn't happen."
+msgstr "أجل. لكنه لا يحدث."
+
+msgid "…It could."
+msgstr "...قد يحدث."
+
+msgid "Amoras."
+msgstr "أموراس."
+
+msgid "I'm just saying. Somewhere with a sword. Or a monster. Or a goblin who says one good line and then dies."
+msgstr "أنا أقول فقط. مكان فيه سيف. أو وحش. أو عفريت يقول جملة واحدة جيدة ثم يموت."
+
+msgid "That's a very specific fantasy."
+msgstr "هذه أمنية محددة جدًا."
+
+msgid "I have a specific fantasy. Don't judge my specific fantasy."
+msgstr "لدي أمنية محددة. لا تحكم على أمنيتي المحددة."
+
+msgid "Trash. Trash. Trash. Weird. Trash. …Momo. Look at this."
+msgstr "تافه. تافه. تافه. غريب. تافه. ...مومو. انظر إلى هذا."
+
+msgid "BEYOND DREAMS\n\nPrice: 0.00\n\n[ DOWNLOAD ]"
+msgstr "ما وراء الأحلام\n\nالسعر: 0.00\n\n[ تنزيل ]"
+
+msgid "…That's a terrible name."
+msgstr "...يا له من اسم فظيع."
+
+msgid "That's a terrifying name. It's free."
+msgstr "إنه اسم مرعب. وهي مجانية."
+
+msgid "Nothing's free."
+msgstr "لا شيء مجاني."
+
+msgid "It says zero."
+msgstr "مكتوب صفر."
+
+msgid "Then it's definitely a virus."
+msgstr "إذن هو فيروس بالتأكيد."
+
+msgid "It's downloading."
+msgstr "إنها تتنزّل."
+
+msgid "BEYOND DREAMS\n\nDownloading...  12%"
+msgstr "ما وراء الأحلام\n\nجارٍ التنزيل...  12%"
+
+msgid "It's downloading fast."
+msgstr "إنها تتنزّل بسرعة."
+
+msgid "BEYOND DREAMS\n\nDownloading...  97%"
+msgstr "ما وراء الأحلام\n\nجارٍ التنزيل...  97%"
+
+msgid "REVIEWS\n\nAN_OLD_FRIEND   ★☆☆☆☆\n\n\"It's not a game. Don't press yes. If you do, find the bell before it finds you.\""
+msgstr "التقييمات\n\nصديق_قديم   ★☆☆☆☆\n\n«ليست لعبة. لا تضغط نعم. وإن فعلت، فجد الجرس قبل أن يجدك.»"
+
+msgid "\"Find the bell before it finds you.\" That's a fake review."
+msgstr "«جد الجرس قبل أن يجدك.» هذا تقييم مزيف."
+
+msgid "It's got one star. It's obviously real."
+msgstr "عليها نجمة واحدة. من الواضح أنه حقيقي."
+
+msgid "It's got one star, Momo. One star means it's real."
+msgstr "عليها نجمة واحدة يا مومو. النجمة الواحدة تعني أنه حقيقي."
+
+msgid "That was ominous."
+msgstr "كان ذلك مشؤومًا."
+
+msgid "That was atmospheric. I'll play it tomorrow. I'm dead."
+msgstr "كان ذلك يضيف جوًّا. سألعبها غدًا. أنا ميت من التعب."
+
+msgid "You're going to sleep after that?"
+msgstr "ستنام بعد هذا؟"
+
+msgid "I'm going to sleep because of that. Goodnight. Love you. Don't die in the night."
+msgstr "سأنام بسبب هذا. تصبح على خير. أحبك. لا تمت في الليل."
+
+msgid "I'll try. No promises."
+msgstr "سأحاول. لا أعدك."
+
+msgid "Momo."
+msgstr "مومو."
+
+msgid "I see it."
+msgstr "أنا أراه."
+
+msgid "DO YOU WANT TO JOIN THE FANTASY WORLD?\n\nBEYOND DREAMS\nLIVE IN IT UNTIL YOU FINISH IT."
+msgstr "هل تريد الانضمام إلى عالم الخيال؟\n\nما وراء الأحلام\nعِش فيه حتى تنهيه."
+
+msgid "…It's not letting me pick."
+msgstr "...لا يسمح لي بالاختيار."
+
+msgid "It's asking."
+msgstr "إنه يسأل."
+
+msgid "You said you thought about it every day."
+msgstr "قلت إنك تفكر في هذا كل يوم."
+
+msgid "…Yeah."
+msgstr "...أجل."
+
+msgid "Then let's go."
+msgstr "إذن هيا بنا."
+
+msgid "YES, WE WANT"
+msgstr "نعم، نريد"
+
+msgid "NO, THANKS — WE WANT TO STAY NORMAL HUMANS"
+msgstr "لا، شكرًا — نريد أن نبقى بشرًا عاديين"
+
+msgid "Why are you so boring?"
+msgstr "لماذا أنت ممل إلى هذا الحد؟"
+
+msgid "Try again"
+msgstr "حاول مجددًا"
+
+msgid "Okay. Wow. You really are boring. The game is still here. The game is very patient."
+msgstr "حسنًا. يا سلام. أنت ممل فعلًا. اللعبة ما زالت هنا. واللعبة صبورة جدًا."
+
+msgid "You know the world out there is grey, right? You know you said you'd want this? We heard you. We heard you both."
+msgstr "تعرف أن العالم هناك رمادي، صحيح؟ تعرف أنك قلت إنك تريد هذا؟ سمعناك. سمعناكما معًا."
+
+msgid "You didn't press No. You just wanted to see what would happen. Okay. Now press Yes."
+msgstr "أنت لم تضغط «لا». أردت فقط أن ترى ماذا سيحدث. حسنًا. اضغط الآن «نعم»."
+
+msgid "BEYOND DREAMS"
+msgstr "ما وراء الأحلام"
+
+msgid "Find out where you are."
+msgstr "اكتشف أين أنت."
+
+msgid "…Momo. My hands are doing a thing."
+msgstr "...مومو. يداي تفعلان شيئًا."
+
+msgid "Your hands are doing a thing."
+msgstr "يداك تفعلان شيئًا."
+
+msgid "Your hair is doing a thing."
+msgstr "شعرك يفعل شيئًا."
+
+msgid "I have a lot of hair physics."
+msgstr "لشعري فيزياء كثيرة."
+
+msgid "Okay. We're in a game."
+msgstr "حسنًا. نحن داخل لعبة."
+
+msgid "We're in a game."
+msgstr "نحن داخل لعبة."
+
+msgid "We're in a game and the game has a sky that doesn't have a sun."
+msgstr "نحن داخل لعبة، واللعبة فيها سماء بلا شمس."
+
+msgid "It has a sun. It's just not awake."
+msgstr "فيها شمس. لكنها ليست مستيقظة."
+
+msgid "That's a weird thing to say."
+msgstr "هذا كلام غريب."
+
+msgid "It's a weird sky."
+msgstr "إنها سماء غريبة."
+
+msgid "The Collector"
+msgstr "الجامع"
+
+msgid "You do. It's a lovely thing, your hair. I'd hate to see it go grey."
+msgstr "بالفعل. شعرك جميل. سأكره أن أراه يصير رماديًا."
+
+msgid "Okay. Hi. We're — we're new."
+msgstr "حسنًا. مرحبًا. نحن... نحن جدد."
+
+msgid "I know. I watched you arrive. I always watch. You're the quiet one. I was the quiet one. It doesn't help. I thought it would help."
+msgstr "أعرف. رأيتكما تصلان. أنا أراقب دائمًا. أنت الهادئ. وأنا كنت الهادئ. هذا لا ينفع. ظننت أنه سينفع."
+
+msgid "Who are you."
+msgstr "من أنت؟"
+
+msgid "I'm the person who's been keeping this world warm for four hundred years. And I've been doing it wrong. But not as wrong as I'd be doing it if I stopped."
+msgstr "أنا من يحفظ دفء هذا العالم منذ أربعمئة سنة. وكنت أفعلها بالطريقة الخطأ. لكنها ليست خاطئة بقدر خطئي لو توقفت."
+
+msgid "We're not here to —"
+msgstr "لسنا هنا من أجل..."
+
+msgid "You're here because you downloaded a game. I know. I put it there. You're the first ones in a hundred years. I wanted to see if it would work."
+msgstr "أنتما هنا لأنكما نزّلتما لعبة. أعرف. أنا من وضعها هناك. أنتما أول من يأتي منذ مئة سنة. أردت أن أرى إن كان الأمر سينجح."
+
+msgid "What would work."
+msgstr "أي أمر سينجح؟"
+
+msgid "This world is dying. The only way to save it is to wake the dreamer under it. And the only way to wake the dreamer is for someone to get to the bell at the top of my tower. Which no one has ever done. Which I have made very, very difficult to do."
+msgstr "هذا العالم يحتضر. السبيل الوحيد لإنقاذه هو إيقاظ الحالم تحته. والسبيل الوحيد لإيقاظ الحالم أن يصل أحدهم إلى الجرس في قمة برجي. وهذا لم يفعله أحد قط. وقد جعلته صعبًا جدًا جدًا."
+
+msgid "So you're — you're the bad guy?"
+msgstr "إذن أنت... أنت الشرير؟"
+
+msgid "I'm the only guy. I'm the person who decided, a very long time ago, that if I couldn't save everyone, I'd keep the warmth somewhere safe. And I've been holding it ever since. You can try to take it. I'd like it if you did. But I'm not going to make it easy. Because if I make it easy and you fail, the whole world goes cold. And if I make it easy and you succeed, I don't get to be the one who saved it. And I've been the one who saved it for four hundred years. It's the only thing I have."
+msgstr "أنا الرجل الوحيد. أنا من قرر، قبل زمن طويل جدًا، أنني إن لم أستطع إنقاذ الجميع فسأحفظ الدفء في مكان آمن. وأنا أمسكه منذ ذلك الحين. يمكنكما أن تحاولا أخذه. وأتمنى أن تفعلا. لكنني لن أجعل الأمر سهلًا. لأنني إن جعلته سهلًا وفشلتما، برد العالم كله. وإن جعلته سهلًا ونجحتما، فلن أكون أنا من أنقذه. وأنا من ينقذه منذ أربعمئة سنة. هذا كل ما أملك."
+
+msgid "The village is that way. Auntie Antenna will explain. She's been waiting for you. She's been waiting for someone for a hundred years. Tell her I said hello. Tell her I'm sorry. Tell her both. She'll know what I mean."
+msgstr "القرية من هناك. العمة أنتينا ستشرح لكما. كانت تنتظركما. تنتظر أحدًا منذ مئة سنة. أبلغاها سلامي. أبلغاها أنني آسف. أبلغاها الاثنين. ستفهم قصدي."
+
+msgid "Yeah."
+msgstr "أجل."
+
+msgid "I don't think he's the bad guy."
+msgstr "لا أظنه هو الشرير."
+
+msgid "No. I think he's worse."
+msgstr "لا. أظنه أسوأ."
+
+msgid "Find the village."
+msgstr "جد القرية."
+
+msgid "It's beautiful."
+msgstr "إنه جميل."
+
+msgid "It's dying."
+msgstr "إنه يحتضر."
+
+msgid "Both can be true."
+msgstr "قد يكون الأمران صحيحين."
+
+msgid "Pip"
+msgstr "بيب"
+
+msgid "Are you the ones? Are you the ones who came from the real world?"
+msgstr "هل أنتما هما؟ أنتما اللذان جئتما من العالم الحقيقي؟"
+
+msgid "We're the ones who came from somewhere. That's for sure."
+msgstr "نحن اللذان جئنا من مكان ما. هذا مؤكد."
+
+msgid "I drew the sun. Because the sky doesn't have one right now. I drew it so it doesn't forget what it looks like."
+msgstr "رسمت الشمس. لأن السماء لا تملك واحدة الآن. رسمتها كي لا تنسى كيف تبدو."
+
+msgid "That's a really good sun."
+msgstr "هذه شمس رائعة حقًا."
+
+msgid "It's got a smile. Suns should smile."
+msgstr "لها ابتسامة. على الشموس أن تبتسم."
+
+msgid "Yeah. They should."
+msgstr "أجل. عليها ذلك."
+
+msgid "Find Auntie at the bell tower."
+msgstr "جد العمة عند برج الجرس."
+
+msgid "Auntie Antenna"
+msgstr "العمة أنتينا"
+
+msgid "You're late."
+msgstr "تأخرتما."
+
+msgid "The sun's late too. We're even."
+msgstr "والشمس تأخرت أيضًا. تعادلنا."
+
+msgid "Fair. You met him. Of course you met him. He does that. He likes to look at the new ones before he goes back to his jar."
+msgstr "معك حق. التقيتما به. طبعًا التقيتما به. هذه عادته. يحب أن ينظر إلى الجدد قبل أن يعود إلى جرّته."
+
+msgid "He said you'd explain."
+msgstr "قال إنك ستشرحين."
+
+msgid "Beyond Dreams is dying. Has been for a hundred years. The Collector sits in his Spire and takes the colour out of everything and puts it in a jar. He was a person once. Now he's a jar with a person around it."
+msgstr "ما وراء الأحلام يحتضر. منذ مئة سنة. الجامع يجلس في برجه ويسحب اللون من كل شيء ويضعه في جرّة. كان إنسانًا ذات يوم. وصار الآن جرّة حولها إنسان."
+
+msgid "How do we stop him?"
+msgstr "كيف نوقفه؟"
+
+msgid "You can't. Not yet. You need to wake Morrow. Morrow's the dream under the world. Wake Morrow and the world refills with colour. But waking Morrow kills everyone who's already grey. And it kills the Collector. And it might kill the world. Or it might save it. Nobody's ever done it."
+msgstr "لا تستطيعان. ليس بعد. عليكما إيقاظ مورو. مورو هو الحلم الذي تحت العالم. أيقظاه فيمتلئ العالم باللون من جديد. لكن إيقاظه يقتل كل من صار رماديًا. ويقتل الجامع. وقد يقتل العالم. أو ينقذه. لم يفعلها أحد قط."
+
+msgid "What happens if nobody does it?"
+msgstr "وماذا لو لم يفعلها أحد؟"
+
+msgid "Everyone goes grey. Including you two. So. Welcome. Make yourselves at home. Don't touch the kettle."
+msgstr "سيصير الجميع رماديين. وأنتما منهم. إذن. أهلًا بكما. البيت بيتكما. لا تلمسا الغلاية."
+
+msgid "These belonged to people who are gone. Use them better than they did."
+msgstr "كانت هذه لأناس رحلوا. استعملاها أفضل مما فعلوا."
+
+msgid "What were their names?"
+msgstr "ما أسماؤهم؟"
+
+msgid "Wren. And Sable. Wren was my friend. Sable was her brother. They went up the Spire. They didn't come back down. So. Use them better."
+msgstr "رين. وسيبل. رين كانت صديقتي. وسيبل أخوها. صعدا البرج. ولم ينزلا. لذا. استعملاها أفضل."
+
+msgid "We will."
+msgstr "سنفعل."
+
+msgid "Don't promise. Just do it. Go find Tallow. She's at the gate. She'll spar with you. She'll win. Let her. You'll learn something."
+msgstr "لا تعدا. افعلا فقط. اذهبا وجدا تالو. هي عند البوابة. ستتمرن معكما. وستفوز. دعاها تفوز. ستتعلمان شيئًا."
+
+msgid "Find Tallow at the gate."
+msgstr "جد تالو عند البوابة."
+
+msgid "The kettle's gone. I know it's a small thing. But it's my kettle. It's from my village. My real one. Before all this. Find it. Please."
+msgstr "اختفت الغلاية. أعرف أنه أمر صغير. لكنها غلايتي. من قريتي. قريتي الحقيقية. قبل كل هذا. جداها. أرجوكما."
+
+msgid "…Thank you."
+msgstr "...شكرًا لكما."
+
+msgid "She's crying in static."
+msgstr "إنها تبكي تشويشًا."
+
+msgid "Don't make it weird."
+msgstr "لا تجعل الأمر غريبًا."
+
+msgid "I'm making it a little weird. But softly."
+msgstr "أنا أجعله غريبًا قليلًا. لكن برفق."
+
+msgid "Can you hold it? Just for a minute. I want to go get some colour for it. From the field. I'm not supposed to go to the field. But the sun needs colour."
+msgstr "هل تمسكها؟ لدقيقة فقط. أريد أن أجلب لها بعض اللون. من الحقل. ليس مسموحًا لي أن أذهب إلى الحقل. لكن الشمس تحتاج إلى لون."
+
+msgid "Pip. I'll hold it. But you stay where I can see you. Okay?"
+msgstr "بيب. سأمسكها. لكن ابقَ حيث أراك. اتفقنا؟"
+
+msgid "Okay. I'll be quick."
+msgstr "اتفقنا. سأعود بسرعة."
+
+msgid "It's glowing."
+msgstr "إنها تتوهج."
+
+msgid "You're glowing."
+msgstr "أنت تتوهج."
+
+msgid "I'm glowing."
+msgstr "أنا أتوهج."
+
+msgid "Momo. What is this?"
+msgstr "مومو. ما هذا؟"
+
+msgid "I don't know. But it's not doing it to me."
+msgstr "لا أعرف. لكنها لا تفعل ذلك بي."
+
+msgid "I got petals! It's glowing. The sun is glowing."
+msgstr "جلبت بتلات! إنها تتوهج. الشمس تتوهج."
+
+msgid "Yeah. It is."
+msgstr "أجل. إنها كذلك."
+
+msgid "It's the warmest thing I've ever had."
+msgstr "هذا أدفأ شيء امتلكته في حياتي."
+
+msgid "Tallow"
+msgstr "تالو"
+
+msgid "You're the ones Auntie sent? Great. Try not to cry."
+msgstr "أنتما من أرسلتهما العمة؟ رائع. حاولا ألا تبكيا."
+
+msgid "I make no promises. I'm very hydrated."
+msgstr "لا أعد بشيء. أنا مرطّب جدًا."
+
+msgid "You think being soft is a strategy? I've watched you talk to a rock. The night doesn't care about your feelings. The night bites."
+msgstr "تظن أن اللين خطة؟ رأيتك تكلّم صخرة. الليل لا يهتم بمشاعرك. الليل يعض."
+
+msgid "It does."
+msgstr "فعلًا."
+
+msgid "…You. Quiet one. You know it bites."
+msgstr "...أنت. أيها الهادئ. أنت تعرف أنه يعض."
+
+msgid "I've been bitten."
+msgstr "لقد عُضضت."
+
+msgid "I like you. Broom up. Both of you. Let's see what the real world taught you."
+msgstr "أعجبتني. ارفعا المكانس، كلاكما. لنرَ ماذا علّمكما العالم الحقيقي."
+
+msgid "Fight"
+msgstr "قتال"
+
+msgid "Talk instead"
+msgstr "تحدّثا بدلًا من ذلك"
+
+msgid "I'm not going to fight you."
+msgstr "لن أقاتلك."
+
+msgid "That's a strategy?"
+msgstr "وهذه خطة؟"
+
+msgid "It's a choice. You're not the night. You're a kid with a broom. I don't want to hit either of you."
+msgstr "إنه اختيار. أنت لست الليل. أنت فتاة تحمل مكنسة. لا أريد أن أضرب أيًّا منكما."
+
+msgid "…You're weird. I'll allow it. I've been up all night holding this gate. Nobody's ever told me I could stop."
+msgstr "...أنت غريب. سأسمح بذلك. سهرت الليل كله أحرس هذه البوابة. لم يقل لي أحد قط إنني أستطيع التوقف."
+
+msgid "You can stop."
+msgstr "يمكنك أن تتوقفي."
+
+msgid "Nobody's ever told me that either. Weird. Okay. Go do the thing. I'll watch the gate. Shout if the moth comes."
+msgstr "ولم يقل لي أحد هذا أيضًا. غريب. حسنًا. اذهبا وافعلا ما عليكما. سأراقب البوابة. اصرخا إن جاءت العثّة."
+
+msgid "What moth?"
+msgstr "أي عثّة؟"
+
+msgid "It's what I call the thing I'm scared of. You know. A moth."
+msgstr "هكذا أسمّي الشيء الذي أخافه. تعرف. عثّة."
+
+msgid "I have a moth too."
+msgstr "لديّ عثّة أنا أيضًا."
+
+msgid "Everyone does."
+msgstr "لكل واحد عثّته."
+
+msgid "Find Sir Napsalot in Snooze Fields."
+msgstr "جد السير نابسالوت في حقول الغفوة."
+
+msgid "Okay. Okay! You're soft and you hit. That's cheating."
+msgstr "حسنًا. حسنًا! أنت ليّن وتضرب. هذا غش."
+
+msgid "You said the night bites. I figured I'd learn to bite back."
+msgstr "قلتِ إن الليل يعض. فقلت أتعلم العض بدوري."
+
+msgid "For luck. Don't read into it. I have plenty of luck and it's all the cheap kind."
+msgstr "للحظ. لا تقرأ فيها شيئًا. عندي حظ كثير وكله من النوع الرخيص."
+
+msgid "You're soft. Soft isn't weak. But learn to block."
+msgstr "أنت ليّن. واللين ليس ضعفًا. لكن تعلّم الصد."
+
+msgid "Noted."
+msgstr "مفهوم."
+
+msgid "Don't tell anyone I pulled you up. I have a reputation. It's mostly people I've knocked over."
+msgstr "لا تخبر أحدًا أنني ساعدتك على النهوض. لي سمعتي. ومعظمها أناس أوقعتهم."
+
+msgid "Thank you."
+msgstr "شكرًا لك."
+
+msgid "You're welcome. He talks, doesn't he. When it counts."
+msgstr "على الرحب. يتكلم، أليس كذلك؟ حين يهم الأمر."
+
+msgid "When it counts."
+msgstr "حين يهم الأمر."
+
+msgid "What are those."
+msgstr "ما هذه؟"
+
+msgid "Pallid. Auntie said they were dream-people."
+msgstr "الشاحبون. قالت العمة إنهم كانوا أناس الحلم."
+
+msgid "They don't look like people."
+msgstr "لا يشبهون الناس."
+
+msgid "They don't look like much of anything."
+msgstr "لا يشبهون أي شيء تقريبًا."
+
+msgid "Get off him!"
+msgstr "ابتعد عنه!"
+
+msgid "…Thanks."
+msgstr "...شكرًا."
+
+msgid "I'm making it a little weird."
+msgstr "أنا أجعل الأمر غريبًا قليلًا."
+
+msgid "Those were people."
+msgstr "كانوا أناسًا."
+
+msgid "They were people who went grey."
+msgstr "كانوا أناسًا صاروا رماديين."
+
+msgid "We just killed them."
+msgstr "لقد قتلناهم للتو."
+
+msgid "We just let them rest. There's a difference."
+msgstr "بل تركناهم يرتاحون. هناك فرق."
+
+msgid "Snooze Fields."
+msgstr "حقول الغفوة."
+
+msgid "You wake up by the bell tower. The Pallid are still out past the gate."
+msgstr "تستيقظان عند برج الجرس. الشاحبون ما زالوا خارج البوابة."
+
+msgid "That's the Greywether. He's a Pallid captain. He's been draining Emberfall's fields for years. You can't beat him. Not yet. Survive. Get back to the village. Get back to me."
+msgstr "ذاك هو الرمادي العظيم. قائد من الشاحبين. يستنزف حقول إمبرفول منذ سنين. لا تستطيعان هزيمته. ليس بعد. اصمدا. عودا إلى القرية. عودا إليّ."
+
+msgid "Survive. Great. Love that. Love that for us."
+msgstr "نصمد. رائع. أحب هذا. أحب هذا لنا."
+
+msgid "Two minutes."
+msgstr "دقيقتان."
+
+msgid "What?"
+msgstr "ماذا؟"
+
+msgid "Two minutes. Then we run."
+msgstr "دقيقتان. ثم نهرب."
+
+msgid "Survive."
+msgstr "اصمد."
+
+msgid "I found colour! I found colour for the sun!"
+msgstr "وجدت لونًا! وجدت لونًا للشمس!"
+
+msgid "Pip — PIP, RUN —"
+msgstr "بيب... بيب، اهرب..."
+
+msgid "It's for the sun! It's so the sun doesn't forget!"
+msgstr "إنه للشمس! كي لا تنسى الشمس!"
+
+msgid "Pip."
+msgstr "بيب."
+
+msgid "I have a sword that glows."
+msgstr "لديّ سيف يتوهج."
+
+msgid "We were too late."
+msgstr "تأخرنا كثيرًا."
+
+msgid "Momo —"
+msgstr "مومو..."
+
+msgid "He was eight."
+msgstr "كان في الثامنة."
+
+msgid "He was eight and he drew a sun and he just wanted to give it colour."
+msgstr "كان في الثامنة، ورسم شمسًا، وأراد فقط أن يعطيها لونًا."
+
+msgid "We need to get stronger."
+msgstr "علينا أن نصبح أقوى."
+
+msgid "We need to get strong enough to kill the thing that did this."
+msgstr "علينا أن نصبح أقوياء بما يكفي لنقتل ما فعل هذا."
+
+msgid "Then we go to Snooze Fields."
+msgstr "إذن نذهب إلى حقول الغفوة."
+
+msgid "Then we go."
+msgstr "إذن نذهب."
+
+msgid "THE WAKEWALKERS — BEYOND DREAMS: THE END"
+msgstr "السائرون نحو الصحوة — ما وراء الأحلام: النهاية"
+
+msgid "SNOOZE FIELDS"
+msgstr "حقول الغفوة"
+
+msgid "Sir Napsalot"
+msgstr "السير نابسالوت"
+
+msgid "Zzz… Halt. Who goes there. Quietly."
+msgstr "خخخ... قف. من هناك؟ بهدوء."
+
+msgid "Amoras. Lamplighter. Also this is Momoras. He's my brother. He's rude."
+msgstr "أموراس. موقد المصابيح. وهذا موموراس. إنه أخي. وهو وقح."
+
+msgid "I am horizontal. There is a difference."
+msgstr "أنا مستلقٍ أفقيًا. هناك فرق."
+
+msgid "The Hush is fading."
+msgstr "السكون يتلاشى."
+
+msgid "Everything fades. The trick is what you plant first."
+msgstr "كل شيء يتلاشى. السر في ما تزرعه أولًا."
+
+msgid "First the thing that warms the seed.\nThen the thing that remembers the tea.\nLast the thing that rings too loud.\nWake me up and I'll be proud."
+msgstr "أولًا ما يدفئ البذرة.\nثم ما يذكر الشاي.\nوأخيرًا ما يرن بصوت عالٍ.\nأيقظوني وسأكون فخورًا."
+
+msgid "Riddle. I hate riddles. I'm going to solve it by panicking."
+msgstr "لغز. أكره الألغاز. سأحله بالذعر."
+
+msgid "Sun. Teacup. Bell."
+msgstr "الشمس. الفنجان. الجرس."
+
+msgid "You solved it already?"
+msgstr "حللته بهذه السرعة؟"
+
+msgid "It's not hard."
+msgstr "ليس صعبًا."
+
+msgid "It was a little hard!"
+msgstr "كان صعبًا قليلًا!"
+
+msgid "Yeah. A little."
+msgstr "أجل. قليلًا."
+
+msgid "Wake Sir Napsalot."
+msgstr "أيقظ السير نابسالوت."
+
+msgid "Sun Flower"
+msgstr "زهرة الشمس"
+
+msgid "I'm not asleep. I'm photosynthesizing with my eyes closed."
+msgstr "لست نائمة. أنا أقوم بالتمثيل الضوئي وعيناي مغمضتان."
+
+msgid "Teacup Flower"
+msgstr "زهرة الفنجان"
+
+msgid "I remember being held."
+msgstr "أذكر أن أحدًا كان يحملني."
+
+msgid "Bell Flower"
+msgstr "زهرة الجرس"
+
+msgid "I'm going to be so loud."
+msgstr "سأكون عالية الصوت جدًا."
+
+msgid "How do you wake him?"
+msgstr "كيف توقظه؟"
+
+msgid "Say the rhyme, softly."
+msgstr "ردد الأنشودة بصوت ناعم."
+
+msgid "Dump water on him."
+msgstr "اسكب عليه الماء."
+
+msgid "I had the strangest dream. I was a scarecrow. Oh. Right. I am a scarecrow."
+msgstr "رأيت أغرب حلم. كنت فزّاعة. آه. صحيح. أنا فزّاعة فعلًا."
+
+msgid "You were asleep for a hundred years."
+msgstr "كنت نائمًا منذ مئة سنة."
+
+msgid "I guarded the sleeping sun. Then I took a nap. Best decision of my life."
+msgstr "حرست الشمس النائمة. ثم أخذت قيلولة. أفضل قرار في حياتي."
+
+msgid "This one's warm. Don't put it in your pocket unless you want a toasty pocket."
+msgstr "هذه دافئة. لا تضعها في جيبك إلا إذا أردت جيبًا محمّصًا."
+
+msgid "Why does it feel like a kitchen?"
+msgstr "لماذا تشعرني كأنها مطبخ؟"
+
+msgid "Because warmth remembers being somewhere."
+msgstr "لأن الدفء يتذكر أنه كان في مكان ما."
+
+msgid "…You wet a scarecrow. I am moist. I am a moist knight. I will be moist for the rest of this adventure."
+msgstr "...بللت فزّاعة. أنا رطب. أنا فارس رطب. سأبقى رطبًا بقية هذه المغامرة."
+
+msgid "Worth it."
+msgstr "كان يستحق."
+
+msgid "You made a hundred-year-old knight wet."
+msgstr "بللت فارسًا عمره مئة سنة."
+
+msgid "You two woke up loud. Loud is not the same as ready. Hit the straw fellows."
+msgstr "استيقظتما بصوت عالٍ. العلو ليس هو الاستعداد. اضربا رجال القش."
+
+msgid "Amoras. Hearth Surge starts in the belly, not the arms."
+msgstr "أموراس. اندلاع الموقد يبدأ من البطن، لا من الذراعين."
+
+msgid "Momoras. Thunderclap. Look where you want to land, then go."
+msgstr "موموراس. صاعقة الرعد. انظر إلى حيث تريد أن تهبط، ثم انطلق."
+
+msgid "Practise on the straw dummies."
+msgstr "تدرّب على دمى القش."
+
+msgid "Good. Fire breaks a guard. Thunder stops a big thing mid-swing. Remember that."
+msgstr "جيد. النار تكسر الدفاع. والرعد يوقف الكبير في منتصف ضربته. تذكّرا ذلك."
+
+msgid "Marrow"
+msgstr "مارو"
+
+msgid "Oh! You're the ones from the field! Nobody's crossed Emberfall in years. I'm Marrow. I grow things. Well — I used to. Now I mostly apologize to dirt."
+msgstr "أوه! أنتما من الحقل! لم يعبر أحد إمبرفول منذ سنين. أنا مارو. أزرع الأشياء. أو... كنت أزرعها. أما الآن فأعتذر للتراب غالبًا."
+
+msgid "We're heading to Porcelain."
+msgstr "نحن متجهان إلى بورسلين."
+
+msgid "Through here? You'll need to get past the Drowseman. He's the one who drained half our field. And he took my best sunflowers."
+msgstr "من هنا؟ عليكما تجاوز رجل النعاس أولًا. هو من استنزف نصف حقلنا. وأخذ أفضل زهرات الشمس عندي."
+
+msgid "If you find that silent sunflower out there — the one that's neither yellow nor grey — tell me what it is. It's been bothering me."
+msgstr "إن وجدتما تلك الزهرة الصامتة هناك — التي ليست صفراء ولا رمادية — فأخبراني ما هي. إنها تقلقني."
+
+msgid "And if you have a minute, help me plant this dream-seed. It's the last one I've got."
+msgstr "وإن كان لديكما دقيقة، ساعداني في زرع بذرة الحلم هذه. إنها آخر ما عندي."
+
+msgid "It's humming."
+msgstr "إنها تدندن."
+
+msgid "Flowers don't hum."
+msgstr "الزهور لا تدندن."
+
+msgid "This one does. It's holding a charge. Like it's waiting to be used."
+msgstr "هذه تدندن. إنها تحمل شحنة. كأنها تنتظر من يستعملها."
+
+msgid "You should take it."
+msgstr "عليك أن تأخذها."
+
+msgid "Yeah. I think I should."
+msgstr "أجل. أظن ذلك."
+
+msgid "THUNDERVEIN"
+msgstr "عرق الرعد"
+
+msgid "There. If it blooms, we'll know the soil's not dead yet."
+msgstr "ها هي. إن أزهرت، عرفنا أن التربة لم تمت بعد."
+
+msgid "Take this. A healing dreamflower. One use. Use it when it counts."
+msgstr "خذ هذه. زهرة حلم شافية. تُستعمل مرة واحدة. استعملها حين يهم الأمر."
+
+msgid "HEALING DREAMFLOWER\n[H] in a fight. One use."
+msgstr "زهرة الحلم الشافية\n[H] أثناء القتال. مرة واحدة."
+
+msgid "Drowseman"
+msgstr "رجل النعاس"
+
+msgid "Sleep… all sleep… nothing hurts… nothing leaves…"
+msgstr "ناموا... ناموا جميعًا... لا شيء يؤلم... لا أحد يرحل..."
+
+msgid "I don't want to sleep. I want my brother to stop worrying for five minutes."
+msgstr "لا أريد أن أنام. أريد أن يكفّ أخي عن القلق خمس دقائق."
+
+msgid "That's never happening."
+msgstr "هذا لن يحدث أبدًا."
+
+msgid "Defeat the Drowseman."
+msgstr "اهزم رجل النعاس."
+
+msgid "Amo — LOOK OUT —"
+msgstr "أمو... احذر..."
+
+msgid "Grow something… where I was… okay?"
+msgstr "ازرعا شيئًا... حيث كنت... اتفقنا؟"
+
+msgid "Marrow —"
+msgstr "مارو..."
+
+msgid "Up. The only one who naps on my watch is me."
+msgstr "انهضا. الوحيد الذي يغفو في نوبة حراستي هو أنا."
+
+msgid "He didn't even know us."
+msgstr "لم يكن يعرفنا حتى."
+
+msgid "He knew enough."
+msgstr "عرف ما يكفي."
+
+msgid "A good farmer. A better knight than me. He stood his ground."
+msgstr "مزارع طيب. وفارس أفضل مني. ثبت في مكانه."
+
+msgid "A good farmer. I'll be moist in his honor."
+msgstr "مزارع طيب. سأبقى رطبًا إكرامًا له."
+
+msgid "We go to Porcelain."
+msgstr "نذهب إلى بورسلين."
+
+msgid "Yeah. We go."
+msgstr "أجل. نذهب."
+
+msgid "Go to Porcelain."
+msgstr "اذهب إلى بورسلين."
+
+msgid "23:48"
+msgstr "23:48"
+
+msgid "00:00"
+msgstr "00:00"
+
+msgid "AMORAS + MOMORAS"
+msgstr "أموراس + موموراس"
+
+msgid "STORE"
+msgstr "المتجر"
+
+msgid "Featured"
+msgstr "مختارات"
+
+msgid "Free"
+msgstr "مجاني"
+
+msgid "Library"
+msgstr "المكتبة"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Live in it until you finish it."
+msgstr "عِش فيها حتى تنهيها."
+
+msgid "FREE"
+msgstr "مجاني"
+
+msgid "MYSTERY"
+msgstr "غموض"
+
+msgid "1 REVIEW"
+msgstr "تقييم واحد"
+
+msgid "HORROR? / ADVENTURE?"
+msgstr "رعب؟ / مغامرة؟"
+
+msgid "FREE — 0.00"
+msgstr "مجاني — 0.00"
+
+msgid "AN_OLD_FRIEND"
+msgstr "صديق_قديم"
+
+msgid "\"It's not a game. Don't press yes. If you do, find the bell before it finds you.\""
+msgstr "«ليست لعبة. لا تضغط نعم. وإن فعلت، فجد الجرس قبل أن يجدك.»"
+
+msgid "DOWNLOAD"
+msgstr "تنزيل"
+
+msgid "Downloading..."
+msgstr "جارٍ التنزيل..."
+
+msgid "Installing..."
+msgstr "جارٍ التثبيت..."
+
+msgid "Ready"
+msgstr "جاهزة"
+
+msgid "E / Click   Continue"
+msgstr "‏E / نقرة   متابعة"
+
+msgid "Arrows / mouse   Choose      Enter / Click   Confirm"
+msgstr "‏الأسهم / الفأرة   اختيار      Enter / نقرة   تأكيد"
+
+msgid "PORCELAIN"
+msgstr "بورسلين"
+
+msgid "Find Juniper in Porcelain."
+msgstr "جد جونيبر في بورسلين."
+
+msgid "Juniper"
+msgstr "جونيبر"
+
+msgid "Oh! Visitors. I'm Juniper. I'm made of static. It's a long story. Actually, it's a short story: I woke up one day and here I was."
+msgstr "أوه! زوّار. أنا جونيبر. أنا مصنوع من التشويش. إنها قصة طويلة. في الحقيقة قصة قصيرة: استيقظت يومًا وها أنا ذا."
+
+msgid "Are you okay?"
+msgstr "هل أنت بخير؟"
+
+msgid "I'm warm. I think that's okay."
+msgstr "أنا دافئ. أظن أن هذا بخير."
+
+msgid "You're quiet."
+msgstr "أنت هادئ."
+
+msgid "I like quiet. Quiet means I can hear myself hum."
+msgstr "أحب الهدوء. الهدوء يعني أنني أسمع نفسي أطنّ."
+
+msgid "You hum?"
+msgstr "أنت تطنّ؟"
+
+msgid "All the time! It's the only thing I do better than talking."
+msgstr "طوال الوقت! إنه الشيء الوحيد الذي أتقنه أكثر من الكلام."
+
+msgid "Find a way to the Ember of Memory."
+msgstr "جد طريقًا إلى جمرة الذاكرة."
+
+msgid "That's my roof. I've been under it for a while. It's very roof-y."
+msgstr "ذاك سقفي. كنت تحته منذ مدة. إنه سقفيّ جدًا."
+
+msgid "The plate is in the way."
+msgstr "الطبق يسد الطريق."
+
+msgid "Momoras. Pop it."
+msgstr "موموراس. فرقعه."
+
+msgid "Wait. I see something."
+msgstr "انتظر. أرى شيئًا."
+
+msgid "It's his roof."
+msgstr "إنه سقفه."
+
+msgid "It's blocking the ember."
+msgstr "إنه يحجب الجمرة."
+
+msgid "I know."
+msgstr "أعرف."
+
+msgid "…Okay."
+msgstr "...حسنًا."
+
+msgid "Oh. That was my roof. But okay. I'm flexible. I'm static. Now I can see the sky. The sky is grey and warm. That's the whole sky."
+msgstr "أوه. كان ذلك سقفي. لكن لا بأس. أنا مرن. أنا تشويش. صرت أرى السماء الآن. السماء رمادية ودافئة. هذه هي السماء كلها."
+
+msgid "I'm sorry."
+msgstr "أنا آسف."
+
+msgid "You saw a bridge? Nobody ever sees my bridge. I thought I made it up."
+msgstr "رأيت جسرًا؟ لا أحد يرى جسري أبدًا. ظننت أنني اختلقته."
+
+msgid "It's a very good bridge."
+msgstr "إنه جسر جيد جدًا."
+
+msgid "It goes nowhere. That's the point. Bridges are for going nowhere with someone. I've been waiting for someone."
+msgstr "لا يؤدي إلى أي مكان. وهذا هو المقصود. الجسور للذهاب إلى لا مكان مع أحد. كنت أنتظر أحدًا."
+
+msgid "How did you see it?"
+msgstr "كيف رأيته؟"
+
+msgid "I don't know. It was like — you know when something's there and you just have to look at it right?"
+msgstr "لا أعرف. كأن... تعرف حين يكون الشيء موجودًا وعليك فقط أن تنظر إليه جيدًا؟"
+
+msgid "No."
+msgstr "لا."
+
+msgid "I'll teach you."
+msgstr "سأعلمك."
+
+msgid "Chip"
+msgstr "تشيب"
+
+msgid "…not grey. Not grey yet."
+msgstr "...ليس رماديًا. ليس رماديًا بعد."
+
+msgid "Hey. Little guy. You want to come with us?"
+msgstr "مرحبًا أيها الصغير. تريد أن تأتي معنا؟"
+
+msgid "Chip."
+msgstr "تشيب."
+
+msgid "CHIP\nscout companion\nJoined the party."
+msgstr "تشيب\nرفيق استطلاع\nانضم إلى الفريق."
+
+msgid "Can I ask you something? What's a dream?"
+msgstr "أيمكنني أن أسألكما شيئًا؟ ما هو الحلم؟"
+
+msgid "Juniper is waiting."
+msgstr "جونيبر ينتظر."
+
+msgid "You're a dream, Juniper."
+msgstr "أنت حلم يا جونيبر."
+
+msgid "You're a person. That's all."
+msgstr "أنت إنسان. هذا كل ما في الأمر."
+
+msgid "That's rude. I'm a person."
+msgstr "هذا وقاحة. أنا إنسان."
+
+msgid "But… thank you for saying it like it’s a fact. Facts are less scary than maybe."
+msgstr "لكن... شكرًا لأنك قلتها كأنها حقيقة. الحقائق أقل رعبًا من «ربما»."
+
+msgid "You're still here."
+msgstr "ما زلت هنا."
+
+msgid "I'm still here. I decided it doesn't matter. That's a very person thing to decide, isn't it?"
+msgstr "ما زلت هنا. قررت أن الأمر لا يهم. هذا قرار إنساني جدًا، أليس كذلك؟"
+
+msgid "It is. It really is."
+msgstr "إنه كذلك. حقًا."
+
+msgid "Good. I was worried I was a metaphor."
+msgstr "جيد. كنت أخشى أن أكون استعارة."
+
+msgid "You lied."
+msgstr "لقد كذبت."
+
+msgid "I think it was a kind lie. I think kind lies are heavy."
+msgstr "أظنها كذبة لطيفة. وأظن أن الأكاذيب اللطيفة ثقيلة."
+
+msgid "This is the Ember of Memory. It smells like a kitchen you've never been in. It's yours now."
+msgstr "هذه جمرة الذاكرة. رائحتها كمطبخ لم تدخله قط. صارت لكما."
+
+msgid "Why are you giving it to me?"
+msgstr "لماذا تعطيني إياها؟"
+
+msgid "Because you're going to do something big, and I'm just a boy in a cup. Also I think I'm supposed to."
+msgstr "لأنكما ستفعلان شيئًا كبيرًا، وأنا مجرد ولد في فنجان. وأظن أيضًا أن عليّ ذلك."
+
+msgid "Will you come back? Even if I'm a dream?"
+msgstr "هل ستعودان؟ حتى لو كنت حلمًا؟"
+
+msgid "I'll try."
+msgstr "سأحاول."
+
+msgid "\"Try\" is a good word. It has legs."
+msgstr "«سأحاول» كلمة طيبة. لها ساقان."
+
+msgid "Talk to the Lantern-Witch."
+msgstr "تحدث إلى ساحرة الفوانيس."
+
+msgid "Lantern-Witch"
+msgstr "ساحرة الفوانيس"
+
+msgid "That shield of hers is porcelain and pride. Break the pride, the porcelain follows."
+msgstr "درعها ذاك من خزف وكبرياء. اكسر الكبرياء يتبعه الخزف."
+
+msgid "Face the Porcelain Queen."
+msgstr "واجه ملكة الخزف."
+
+msgid "Porcelain Queen"
+msgstr "ملكة الخزف"
+
+msgid "Pretty things should stay whole. I will keep them whole."
+msgstr "الأشياء الجميلة يجب أن تبقى كاملة. وسأبقيها كاملة."
+
+msgid "You're draining a whole village."
+msgstr "أنتِ تستنزفين قرية كاملة."
+
+msgid "I am keeping it from cracking."
+msgstr "أنا أحميها من التشقق."
+
+msgid "Defeat the Porcelain Queen."
+msgstr "اهزم ملكة الخزف."
+
+msgid "I've held these lanterns for ninety years. Let me hold them for one more minute."
+msgstr "حملت هذه الفوانيس تسعين سنة. دعوني أحملها دقيقة أخرى."
+
+msgid "Light the rest of the way… for me…"
+msgstr "أضيئا بقية الطريق... من أجلي..."
+
+msgid "JUNIPER\nJoined the party."
+msgstr "جونيبر\nانضم إلى الفريق."
+
+msgid "Go to The Bell."
+msgstr "اذهب إلى الجرس."
+
+msgid "Again."
+msgstr "مجددًا."
+
+msgid "THE BELL"
+msgstr "الجرس"
+
+msgid "Talk to Auntie Antenna at the garrison."
+msgstr "تحدث إلى العمة أنتينا عند الحصن."
+
+msgid "That's the tower. The review said find the bell."
+msgstr "هذا هو البرج. قال التقييم: جد الجرس."
+
+msgid "Before it finds us."
+msgstr "قبل أن يجدنا."
+
+msgid "Yeah. I was leaving that part out."
+msgstr "أجل. كنت أتجاهل ذلك الجزء."
+
+msgid "You made it. Sit. No, don't sit. There isn't time to sit."
+msgstr "وصلتما. اجلسا. لا، لا تجلسا. لا وقت للجلوس."
+
+msgid "Auntie? How did you get here before us?"
+msgstr "عمة؟ كيف وصلتِ قبلنا؟"
+
+msgid "I never left here. Not properly. I was the first keeper of this bell."
+msgstr "لم أغادر من هنا أصلًا. ليس كما يجب. كنت أول حارسة لهذا الجرس."
+
+msgid "How long?"
+msgstr "منذ متى؟"
+
+msgid "A hundred years. Hiding. Waiting for somebody brave enough to ring it."
+msgstr "مئة سنة. أختبئ. أنتظر من يملك الشجاعة ليقرعه."
+
+msgid "You could've rung it."
+msgstr "كان بإمكانك أن تقرعيه."
+
+msgid "...Yes. I could have."
+msgstr "...أجل. كان بإمكاني."
+
+msgid "Go and sit with your brother, dear. He's gone very quiet, even for him."
+msgstr "اذهب واجلس مع أخيك يا عزيزي. صار هادئًا جدًا، حتى بمقاييسه."
+
+msgid "Sit with Momoras by the tower."
+msgstr "اجلس مع موموراس عند البرج."
+
+msgid "You okay?"
+msgstr "أنت بخير؟"
+
+msgid "Fine."
+msgstr "بخير."
+
+msgid "That was a short fine. Even for you."
+msgstr "كانت «بخير» قصيرة. حتى بمقاييسك."
+
+msgid "Pip. Marrow. The Witch. I stood there."
+msgstr "بيب. مارو. الساحرة. وأنا واقف هناك."
+
+msgid "I can argue with a talking robe. I can't ring one bell."
+msgstr "أستطيع أن أجادل رداءً ناطقًا. ولا أستطيع أن أقرع جرسًا واحدًا."
+
+msgid "Momoras is looking at the rope."
+msgstr "موموراس ينظر إلى الحبل."
+
+msgid "Let him choose"
+msgstr "دعه يختار"
+
+msgid "Comfort him loudly"
+msgstr "واسِه بصوت عالٍ"
+
+msgid "Push him forward"
+msgstr "ادفعه إلى الأمام"
+
+msgid "I'm not going to tell you what to do."
+msgstr "لن أملي عليك ما تفعل."
+
+msgid "That's new."
+msgstr "هذا جديد."
+
+msgid "I know. It's horrible. I'll just be here."
+msgstr "أعرف. إنه فظيع. سأبقى هنا فقط."
+
+msgid "..."
+msgstr "..."
+
+msgid "I'm not scared of the thing. I'm scared that I'll stand still."
+msgstr "لست خائفًا من ذلك الشيء. أخاف أن أقف ساكنًا."
+
+msgid "I stood still when Pip went grey. I counted. I could tell you the number."
+msgstr "وقفت ساكنًا حين صار بيب رماديًا. كنت أعدّ. أستطيع أن أخبرك بالرقم."
+
+msgid "You move first. You always move first. I let you, and I called that being calm."
+msgstr "أنت تتحرك أولًا. دائمًا تتحرك أولًا. كنت أتركك، وأسمّي ذلك هدوءًا."
+
+msgid "It isn't calm. It's quiet. They aren't the same."
+msgstr "ليس هدوءًا. إنه صمت. وهما ليسا سواء."
+
+msgid "So this one I move first. Not because you said. You didn't say."
+msgstr "لذا هذه المرة أنا أتحرك أولًا. ليس لأنك قلت. فأنت لم تقل."
+
+msgid "Because I want to."
+msgstr "بل لأنني أريد."
+
+msgid "...Okay. Wow."
+msgstr "...حسنًا. يا سلام."
+
+msgid "Don't."
+msgstr "لا تبدأ."
+
+msgid "I'm not. My face is doing it on its own."
+msgstr "لم أبدأ. وجهي يفعلها وحده."
+
+msgid "Listen. LISTEN. You're the bravest person I know and I will fight a bell about it."
+msgstr "اسمع. اسمعني! أنت أشجع من أعرف، وسأتعارك مع جرس من أجل ذلك."
+
+msgid "You're very loud."
+msgstr "صوتك عالٍ جدًا."
+
+msgid "You're very brave."
+msgstr "وأنت شجاع جدًا."
+
+msgid "...Stop."
+msgstr "...كفى."
+
+msgid "Never."
+msgstr "أبدًا."
+
+msgid "Fine. Stand next to me while I do it."
+msgstr "حسنًا. قف بجانبي وأنا أفعلها."
+
+msgid "Then stop standing there and ring it."
+msgstr "إذن كفى وقوفًا واقرعه."
+
+msgid "We don't get to freeze. Not now."
+msgstr "لا يحق لنا أن نتجمد. ليس الآن."
+
+msgid "You think I don't know that."
+msgstr "أتظنني لا أعرف ذلك؟"
+
+msgid "Momo..."
+msgstr "مومو..."
+
+msgid "I'll ring it. Don't talk to me."
+msgstr "سأقرعه. لا تكلمني."
+
+msgid "EMBER OF COURAGE\n\nIt was quiet the whole time."
+msgstr "جمرة الشجاعة\n\nكانت صامتة طوال الوقت."
+
+msgid "Face whatever answers the bell."
+msgstr "واجه ما يجيب على الجرس."
+
+msgid "Hollow Keeper"
+msgstr "الحارس الأجوف"
+
+msgid "The rope was cut for your own quiet."
+msgstr "قُطع الحبل من أجل راحتك وسكونك."
+
+msgid "Don't listen. It said that to me too."
+msgstr "لا تسمعوا له. قال لي ذلك أيضًا."
+
+msgid "Did it work?"
+msgstr "وهل نجح؟"
+
+msgid "For a hundred years."
+msgstr "مئة سنة."
+
+msgid "Stop the Hollow Keeper."
+msgstr "أوقف الحارس الأجوف."
+
+msgid "It doesn't die. I've checked. But it can be shut in."
+msgstr "لا يموت. تحققت من ذلك. لكن يمكن حبسه."
+
+msgid "Go through. All of you. Now."
+msgstr "اعبروا. كلكم. الآن."
+
+msgid "Not without you."
+msgstr "ليس من دونك."
+
+msgid "Somebody has to close it from this side."
+msgstr "لا بد أن يغلقه أحد من هذه الجهة."
+
+msgid "Auntie."
+msgstr "عمة."
+
+msgid "I've been a coward a hundred years. Let me be brave for one."
+msgstr "كنت جبانة مئة سنة. دعاني أكون شجاعة مرة واحدة."
+
+msgid "She didn't even say goodbye."
+msgstr "لم تقل وداعًا حتى."
+
+msgid "She did. That was it."
+msgstr "بل قالت. تلك كانت هي."
+
+msgid "Which way?"
+msgstr "أي طريق؟"
+
+msgid "The one with no lights."
+msgstr "الطريق الذي لا أضواء فيه."
+
+msgid "Go on to Gone."
+msgstr "تابع إلى غون."
+
+msgid "Someone cut this rope on purpose."
+msgstr "أحدهم قطع هذا الحبل عمدًا."
+
+msgid "Tie it."
+msgstr "اربطه."
+
+msgid "The warning bell rings out over the garrison. Somewhere, somebody wakes up."
+msgstr "يرن جرس الإنذار فوق الحصن. في مكان ما، يستيقظ أحدهم."
+
+msgid "You actually hit things properly now. Annoying."
+msgstr "صرت تضرب الأشياء كما يجب. أمر مزعج."
+
+msgid "Wasn't a compliment. Mostly."
+msgstr "لم يكن مديحًا. غالبًا."
+
+msgid "Still in one piece? I had a bet."
+msgstr "ما زلت قطعة واحدة؟ كنت قد راهنت."
+
+msgid "Which way did you bet?"
+msgstr "على أي نتيجة راهنتِ؟"
+
+msgid "...The way that loses. Don't make me say it."
+msgstr "...على الخاسرة. لا تجعلني أقولها."
+
+msgid "Don't leave me on door duty. I mean it."
+msgstr "لا تتركاني على حراسة الباب. أنا جادّة."
+
+msgid "You're on door duty."
+msgstr "أنتِ على حراسة الباب."
+
+msgid "I hate you."
+msgstr "أكرهك."
+
+msgid "I have rested my eyelids and I am prepared, small knights."
+msgstr "أرحت جفنيّ وأنا مستعد أيها الفارسان الصغيران."
+
+msgid "You're yawning."
+msgstr "أنت تتثاءب."
+
+msgid "Preparedly."
+msgstr "باستعداد."
+
+msgid "I was shouted awake for this."
+msgstr "أيقظني الصراخ من أجل هذا."
+
+msgid "Still mad?"
+msgstr "ما زلت غاضبًا؟"
+
+msgid "Chivalrously."
+msgstr "بفروسية."
+
+msgid "The bell remembers every time it was rung. It doesn't remember many."
+msgstr "الجرس يتذكر كل مرة قُرع فيها. وهو لا يتذكر الكثير."
+
+msgid "I looked at the door. It's a good door."
+msgstr "نظرت إلى الباب. إنه باب جيد."
+
+msgid "Up. It's still ringing."
+msgstr "انهضا. ما زال يرن."
+
+msgid "THE SPIRE"
+msgstr "البرج العالي"
+
+msgid "Climb the Spire."
+msgstr "تسلق البرج العالي."
+
+msgid "It’s taller up close."
+msgstr "إنه أعلى عن قرب."
+
+msgid "Everything is."
+msgstr "كل شيء كذلك."
+
+msgid "That’s not comforting."
+msgstr "هذا لا يطمئن."
+
+msgid "Wasn’t trying."
+msgstr "لم أحاول."
+
+msgid "Old Kettler"
+msgstr "صانع الغلايات العجوز"
+
+msgid "I drained Gone."
+msgstr "أنا من استنزف غون."
+
+msgid "We know."
+msgstr "نعرف."
+
+msgid "I told them they agreed."
+msgstr "قلت لهم إنهم وافقوا."
+
+msgid "Did they?"
+msgstr "وهل وافقوا؟"
+
+msgid "No. Not really."
+msgstr "لا. ليس حقًا."
+
+msgid "Okay."
+msgstr "حسنًا."
+
+msgid "That’s all? Okay?"
+msgstr "هذا كل شيء؟ «حسنًا»؟"
+
+msgid "You told us. That’s more than most."
+msgstr "أنت أخبرتنا. هذا أكثر مما يفعله معظم الناس."
+
+msgid "I’ve been thinking about what to call you."
+msgstr "كنت أفكر في ما أسمّيكما به."
+
+msgid "“The brothers” is fine."
+msgstr "«الأخوان» تكفي."
+
+msgid "Not enough."
+msgstr "لا تكفي."
+
+msgid "It’s accurate."
+msgstr "إنها دقيقة."
+
+msgid "Accurate isn’t the same as true."
+msgstr "الدقيق ليس هو الصادق."
+
+msgid "You walked into a dying world with nothing but each other. You got powers. You got weapons. You got friends. You got a title now."
+msgstr "دخلتما عالمًا يحتضر ولا شيء معكما إلا أحدكما الآخر. نلتما قوى. ونلتما أسلحة. ونلتما أصدقاء. والآن لكما لقب."
+
+msgid "What title?"
+msgstr "أي لقب؟"
+
+msgid "The Wakewalkers."
+msgstr "السائرون نحو الصحوة."
+
+msgid "Wakewalkers."
+msgstr "السائرون نحو الصحوة."
+
+msgid "It’s a good title."
+msgstr "إنه لقب جيد."
+
+msgid "It’s a true title. That’s better."
+msgstr "إنه لقب صادق. وهذا أفضل."
+
+msgid "Then we’d better be worth it."
+msgstr "إذن علينا أن نستحقه."
+
+msgid "I’m not brave."
+msgstr "لست شجاعًا."
+
+msgid "I’ve told my brother that. I’ve told myself that. But I’ve been standing here the whole time. That’s not nothing. I think that’s the whole job. Standing here."
+msgstr "قلت هذا لأخي. وقلته لنفسي. لكنني كنت أقف هنا طوال الوقت. وهذا ليس لا شيء. أظن أن هذه هي المهمة كلها. أن تقف هنا."
+
+msgid "So that’s what we’re going to do. We’re going to walk toward the waking. All of us. Together. And some of us won’t come back. But the ones who do, they’re going to remember the ones who didn’t. Every one. By name."
+msgstr "إذن هذا ما سنفعله. سنمشي نحو الصحوة. جميعنا. معًا. وبعضنا لن يعود. لكن من يعودون سيتذكرون من لم يعودوا. كلهم. بأسمائهم."
+
+msgid "Don’t make it weird."
+msgstr "لا تجعل الأمر غريبًا."
+
+msgid "I’m making it so weird."
+msgstr "أنا أجعله غريبًا جدًا."
+
+msgid "You’re both weird. I’ll allow it."
+msgstr "كلاكما غريب. سأسمح بذلك."
+
+msgid "Old Friend"
+msgstr "صديقة قديمة"
+
+msgid "I’m Wren. Auntie’s old friend. The review was him. He signed my name."
+msgstr "أنا رين. صديقة العمة القديمة. ذلك التقييم كتبه هو. ووقّع باسمي."
+
+msgid "“Find the bell before it finds you.”"
+msgstr "«جد الجرس قبل أن يجدك.»"
+
+msgid "Wren"
+msgstr "رين"
+
+msgid "I told him that once. He kept it."
+msgstr "قلتها له مرة. فاحتفظ بها."
+
+msgid "You’re soft. Soft isn’t weak."
+msgstr "أنت ليّن. واللين ليس ضعفًا."
+
+msgid "She was soft. I’m soft. Come and see."
+msgstr "كانت ليّنة. وأنا ليّن. تعالوا وانظروا."
+
+msgid "I’m horizontal. There’s a difference."
+msgstr "أنا مستلقٍ أفقيًا. هناك فرق."
+
+msgid "He was moist about it."
+msgstr "كان رطبًا بشأن الأمر."
+
+msgid "I’ll hold the gate. Politely."
+msgstr "سأحرس البوابة. بأدب."
+
+msgid "Don’t die."
+msgstr "لا تمت."
+
+msgid "I’ll try. No promises."
+msgstr "سأحاول. لا أعدك."
+
+msgid "Tell the Bell I came back down."
+msgstr "أخبر الجرس أنني نزلت من جديد."
+
+msgid "I carried the kettle long enough."
+msgstr "حملت الغلاية مدة كافية."
+
+msgid "Don’t thank me. Finish it."
+msgstr "لا تشكرني. أنهِ الأمر."
+
+msgid "Tell the real world I said hi. And that I was here."
+msgstr "سلّم لي على العالم الحقيقي. وأخبره أنني كنت هنا."
+
+msgid "I know what I am. I decided it doesn’t matter. I’m still here."
+msgstr "أعرف ما أنا. قررت أن الأمر لا يهم. ما زلت هنا."
+
+msgid "You pressed yes. Eventually."
+msgstr "ضغطتما «نعم». أخيرًا."
+
+msgid "You put the game in our store."
+msgstr "أنت وضعت اللعبة في متجرنا."
+
+msgid "I put it everywhere. I waited a hundred years for someone to press yes."
+msgstr "وضعتها في كل مكان. انتظرت مئة سنة حتى يضغط أحدهم «نعم»."
+
+msgid "And now?"
+msgstr "والآن؟"
+
+msgid "Now you’re going to put the jar down. And I’m going to be free. I didn’t think I’d be free."
+msgstr "الآن ستضعان الجرّة. وسأصبح حرًّا. لم أظن أنني سأصبح حرًّا."
+
+msgid "You drained a world."
+msgstr "لقد استنزفت عالمًا."
+
+msgid "I kept a world. One village at a time. I know exactly what I am."
+msgstr "بل حفظت عالمًا. قرية بعد قرية. أعرف تمامًا ما أنا."
+
+msgid "Then put it down."
+msgstr "إذن ضعها."
+
+msgid "I don’t know how."
+msgstr "لا أعرف كيف."
+
+msgid "So. Wake Morrow. Colour returns. The world ends warm. Or keep the jar. The world stays warm. Or pour it out. The world goes cold. Honest."
+msgstr "إذن. أيقظا مورو: يعود اللون وينتهي العالم دافئًا. أو احتفظا بالجرّة: يبقى العالم دافئًا. أو اسكباها: يبرد العالم. بصدق."
+
+msgid "I’ve been holding it for four hundred years. I’d like to put it down. But I won’t. Not unless you tell me what to do with it."
+msgstr "أمسكها منذ أربعمئة سنة. أود أن أضعها. لكنني لن أفعل. ما لم تخبراني ماذا أفعل بها."
+
+msgid "I’m so tired."
+msgstr "أنا متعب جدًا."
+
+msgid "Whatever you pick, I’m picking it with you."
+msgstr "أيًّا كان ما تختاره، فأنا أختاره معك."
+
+msgid "That’s not how a choice works."
+msgstr "ليس هكذا يكون الاختيار."
+
+msgid "It’s how ours works."
+msgstr "لكن هكذا يكون اختيارنا."
+
+msgid "Three roads."
+msgstr "ثلاث طرق."
+
+msgid "WAKE\nWake Morrow. Colour returns. Go home."
+msgstr "أيقِظ\nأيقظا مورو. يعود اللون. تعودان إلى البيت."
+
+msgid "KEEP\nTake the jar. Keep the world warm. Never go home."
+msgstr "احتفظ\nخذا الجرّة. أبقيا العالم دافئًا. ولا تعودا أبدًا."
+
+msgid "POUR\nPour it into the ground together. The world goes cold. He goes free."
+msgstr "اسكب\nاسكباها معًا في الأرض. يبرد العالم. ويتحرر هو."
+
+msgid "The ground is not listening yet."
+msgstr "الأرض لا تصغي بعد."
+
+msgid "Morrow"
+msgstr "مورو"
+
+msgid "Oh. Good morning. Did I miss anything?"
+msgstr "أوه. صباح الخير. هل فاتني شيء؟"
+
+msgid "The whole night."
+msgstr "الليل كله."
+
+msgid "Did I miss anything good?"
+msgstr "هل فاتني شيء جيد؟"
+
+msgid "Yeah. It was good."
+msgstr "أجل. كان جيدًا."
+
+msgid "We keep it warm."
+msgstr "سنبقيه دافئًا."
+
+msgid "I didn’t know I was allowed to be tired."
+msgstr "لم أكن أعرف أنه يُسمح لي بالتعب."
+
+msgid "The real one’s cold."
+msgstr "العالم الحقيقي بارد."
+
+msgid "I think I like boring. Boring means more days."
+msgstr "أظنني أحب الملل. الملل يعني أيامًا أكثر."
+
+msgid "It was warm because it was ending."
+msgstr "كان دافئًا لأنه كان ينتهي."
+
+msgid "They’re still in it. It’s still warm. It’s still not morning."
+msgstr "ما زالوا فيه. ما زال دافئًا. وما زال الصباح لم يأتِ."
+
+msgid "Did we do the right thing?"
+msgstr "هل فعلنا الصواب؟"
+
+msgid "We did a thing. We did it together. I think that’s the right thing."
+msgstr "فعلنا شيئًا. وفعلناه معًا. أظن أن هذا هو الصواب."
+
+msgid "That’s the most romantic thing you’ve ever said to me."
+msgstr "هذا أكثر كلام رومانسي قلته لي في حياتك."
+
+msgid "The Wakewalkers chose Morning."
+msgstr "اختار السائرون نحو الصحوة الصباح."
+
+msgid "Tallow’s broom hangs in the Spire. Someone put a candle on it."
+msgstr "مكنسة تالو معلقة في البرج. وضع أحدهم عليها شمعة."
+
+msgid "Juniper kept his static. Facts are less scary than maybe."
+msgstr "احتفظ جونيبر بتشويشه. الحقائق أقل رعبًا من «ربما»."
+
+msgid "Juniper faded with the dream. He never knew what he was. He was still here."
+msgstr "تلاشى جونيبر مع الحلم. لم يعرف قط ما كان. لكنه كان هنا."
+
+msgid "Sir Napsalot woke with the sun. He was polite about it."
+msgstr "استيقظ السير نابسالوت مع الشمس. وكان مهذبًا في ذلك."
+
+msgid "Sir Napsalot did not wake. He was moist about it."
+msgstr "لم يستيقظ السير نابسالوت. وكان رطبًا بشأن الأمر."
+
+msgid "The Old Kettler put the kettle down."
+msgstr "وضع صانع الغلايات العجوز غلايته."
+
+msgid "The Wakewalkers chose Keep."
+msgstr "اختار السائرون نحو الصحوة الاحتفاظ."
+
+msgid "The Hush lasted one more generation. Then the last lamp went out."
+msgstr "دام السكون جيلًا آخر. ثم انطفأ آخر مصباح."
+
+msgid "But for a while, there was a town where nobody was ever alone."
+msgstr "لكن لفترة من الزمن، كانت هناك بلدة لا يبقى فيها أحد وحيدًا."
+
+msgid "Juniper knew what he was. He stayed."
+msgstr "عرف جونيبر ما هو. وبقي."
+
+msgid "Juniper never found out. He stayed anyway."
+msgstr "لم يعرف جونيبر قط. وبقي رغم ذلك."
+
+msgid "Tallow’s broom hangs in the Spire. The candle is still lit."
+msgstr "مكنسة تالو معلقة في البرج. والشمعة ما زالت مشتعلة."
+
+msgid "The Wakewalkers chose Pour."
+msgstr "اختار السائرون نحو الصحوة السكب."
+
+msgid "The world went cold honestly."
+msgstr "برد العالم بصدق."
+
+msgid "The Collector was free."
+msgstr "تحرر الجامع."
+
+msgid "They remembered every one. By name."
+msgstr "تذكروا كل واحد. باسمه."
+
+msgid "Juniper shivered. He laughed. He was a person."
+msgstr "ارتجف جونيبر. ثم ضحك. كان إنسانًا."
+
+msgid "Sir Napsalot woke with the sun. He was polite about the cold."
+msgstr "استيقظ السير نابسالوت مع الشمس. وكان مهذبًا بشأن البرد."
+
+msgid "Tallow’s broom hangs in the Spire. Someone put a coat on it."
+msgstr "مكنسة تالو معلقة في البرج. وضع أحدهم عليها معطفًا."
+
+msgid "Paused"
+msgstr "إيقاف مؤقت"
+
+msgid "Resume"
+msgstr "متابعة"
+
+msgid "The kettle (spend sparks)"
+msgstr "الغلاية (أنفق الشرر)"
+
+msgid "The kettle (not in a fight)"
+msgstr "الغلاية (ليس أثناء القتال)"
+
+msgid "Restart area"
+msgstr "إعادة المنطقة"
+
+msgid "Controls"
+msgstr "التحكم"
+
+msgid "Outfits"
+msgstr "الأزياء"
+
+msgid "Abilities & Themes"
+msgstr "القدرات والطابع"
+
+msgid "Credits"
+msgstr "صنّاع اللعبة"
+
+msgid "Quit to title"
+msgstr "العودة إلى القائمة"
+
+msgid "Quit"
+msgstr "خروج"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "How the brothers look in Beyond Dreams. Nothing else changes."
+msgstr "مظهر الأخوين في ما وراء الأحلام. لا يتغير شيء آخر."
+
+msgid "(worn)"
+msgstr "(مرتدى)"
+
+msgid "The Adventurers"
+msgstr "المغامرون"
+
+msgid "The Mages"
+msgstr "السحرة"
+
+msgid "The Hackers"
+msgstr "المخترقون"
+
+msgid "The Elemental Brothers"
+msgstr "أخوا العناصر"
+
+msgid "The Dreamers"
+msgstr "الحالمون"
+
+msgid "The Legends"
+msgstr "الأساطير"
+
+msgid "Restart this area?"
+msgstr "إعادة هذه المنطقة؟"
+
+msgid "You go back to its entrance. What you did, earned and spent in this area is undone;\neverything from the areas before it stays."
+msgstr "تعود إلى مدخلها. كل ما فعلته وكسبته وأنفقته في هذه المنطقة يُلغى؛\nويبقى كل ما في المناطق السابقة."
+
+msgid "Keep playing"
+msgstr "مواصلة اللعب"
+
+msgid "The kettle is on"
+msgstr "الغلاية على النار"
+
+msgid "You have %d sparks. Beaten enemies give back the light they held."
+msgstr "لديك %d من الشرر. الأعداء المهزومون يعيدون الضوء الذي حملوه."
+
+msgid "%d sparks"
+msgstr "%d شرارة"
+
+msgid "Sold out"
+msgstr "نفد"
+
+msgid "Warm up"
+msgstr "تدفّأ"
+
+msgid "Health and shield back to full, both brothers."
+msgstr "تعود الصحة والدرع كاملين للأخوين."
+
+msgid "Flask of tea"
+msgstr "قارورة شاي"
+
+msgid "Carry up to 3. Press [H] in a fight: half your health back."
+msgstr "احمل حتى 3. اضغط [H] أثناء القتال: تستعيد نصف صحتك."
+
+msgid "Bigger hearts"
+msgstr "قلوب أكبر"
+
+msgid "+10 maximum health, both brothers. Up to 3."
+msgstr "‏+10 للحد الأقصى للصحة للأخوين. حتى 3 مرات."
+
+msgid "Thicker coats"
+msgstr "معاطف أسمك"
+
+msgid "+10 maximum shield, both brothers. Up to 3."
+msgstr "‏+10 للحد الأقصى للدرع للأخوين. حتى 3 مرات."
+
+msgid "BEYOND\nDREAMS"
+msgstr "ما وراء\nالأحلام"
+
+msgid "Two brothers. One download. A world going cold."
+msgstr "أخوان. تنزيل واحد. وعالم يبرد."
+
+msgid "Continue"
+msgstr "متابعة"
+
+msgid "New game"
+msgstr "لعبة جديدة"
+
+msgid "Chapters"
+msgstr "الفصول"
+
+msgid "Later chapters assume the kindest choices so far."
+msgstr "الفصول المتقدمة تفترض ألطف الاختيارات حتى الآن."
+
+msgid "Prologue"
+msgstr "المقدمة"
+
+msgid "Arrival"
+msgstr "الوصول"
+
+msgid "Emberfall"
+msgstr "إمبرفول"
+
+msgid "Snooze Fields"
+msgstr "حقول الغفوة"
+
+msgid "Porcelain"
+msgstr "بورسلين"
+
+msgid "The Bell"
+msgstr "الجرس"
+
+msgid "The Spire"
+msgstr "البرج العالي"
+
+msgid "Two players: on"
+msgstr "لاعبان: مفعّل"
+
+msgid "Two players: off"
+msgstr "لاعبان: متوقف"
+
+msgid "Connect a controller first"
+msgstr "وصّل يد تحكم أولًا"
+
+msgid "Pick a fight button to change it. Everything else is fixed."
+msgstr "اختر زر قتال لتغييره. كل ما عداه ثابت."
+
+msgid "In a fight"
+msgstr "أثناء القتال"
+
+msgid "Keyboard, mouse"
+msgstr "لوحة المفاتيح والفأرة"
+
+msgid "Controller"
+msgstr "يد التحكم"
+
+msgid "Light attack"
+msgstr "ضربة خفيفة"
+
+msgid "Heavy attack"
+msgstr "ضربة قوية"
+
+msgid "Kick / spear sweep"
+msgstr "ركلة / كنس بالرمح"
+
+msgid "Clinch & throw / dash"
+msgstr "إمساك ورمي / اندفاع"
+
+msgid "Block / parry"
+msgstr "صد / رد"
+
+msgid "Dodge"
+msgstr "مراوغة"
+
+msgid "Special"
+msgstr "مهارة خاصة"
+
+msgid "Dreamflower / tea"
+msgstr "زهرة الحلم / شاي"
+
+msgid "Swap brother"
+msgstr "تبديل الأخ"
+
+msgid "Not that one"
+msgstr "ليس هذا"
+
+msgid "Press a key..."
+msgstr "اضغط مفتاحًا..."
+
+msgid "Press a button..."
+msgstr "اضغط زرًّا..."
+
+msgid "Move"
+msgstr "الحركة"
+
+msgid "WASD / arrows"
+msgstr "WASD / الأسهم"
+
+msgid "Left stick"
+msgstr "العصا اليسرى"
+
+msgid "Camera"
+msgstr "الكاميرا"
+
+msgid "Drag right or middle"
+msgstr "اسحب بالزر الأيمن أو الأوسط"
+
+msgid "Right stick"
+msgstr "العصا اليمنى"
+
+msgid "Zoom"
+msgstr "التقريب"
+
+msgid "Wheel, + and -"
+msgstr "العجلة، + و -"
+
+msgid "D-pad left / right"
+msgstr "أسهم اليد يسار / يمين"
+
+msgid "Jump"
+msgstr "القفز"
+
+msgid "Space"
+msgstr "المسافة"
+
+msgid "Talk, next line"
+msgstr "الكلام، السطر التالي"
+
+msgid "E / click"
+msgstr "E / نقرة"
+
+msgid "Skip a scene"
+msgstr "تخطي المشهد"
+
+msgid "Hold Tab / Backspace"
+msgstr "استمر بضغط Tab / Backspace"
+
+msgid "Hold Back / Share"
+msgstr "استمر بضغط Back / Share"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Start / Options"
+msgstr "Start / Options"
+
+msgid "Two players: player 1 is Amoras, player 2 is Momoras on a controller. With one controller, player 1 uses the keyboard."
+msgstr "لاعبان: اللاعب 1 هو أموراس، واللاعب 2 هو موموراس بيد تحكم. مع يد تحكم واحدة يستعمل اللاعب 1 لوحة المفاتيح."
+
+msgid "Back to the original buttons"
+msgstr "استعادة الأزرار الأصلية"
+
+msgid "Music"
+msgstr "الموسيقى"
+
+msgid "Effects"
+msgstr "المؤثرات"
+
+msgid "Voices"
+msgstr "الأصوات"
+
+msgid "Camera speed"
+msgstr "سرعة الكاميرا"
+
+msgid "Camera up / down: inverted"
+msgstr "الكاميرا أعلى / أسفل: معكوسة"
+
+msgid "Camera up / down: normal"
+msgstr "الكاميرا أعلى / أسفل: عادية"
+
+msgid "Controller rumble: on"
+msgstr "اهتزاز يد التحكم: مفعّل"
+
+msgid "Controller rumble: off"
+msgstr "اهتزاز يد التحكم: متوقف"
+
+msgid "Change the buttons"
+msgstr "تغيير الأزرار"
+
+msgid "Full screen on / off"
+msgstr "ملء الشاشة: تشغيل / إيقاف"
+
+msgid "BEYOND DREAMS\n\nConcept, story, direction and decisions: the Beyond Dreams team\nStory developed with DeepSeek\nCode, scenes, effects and tests: written by Claude (Claude Code) under the team's direction\nStore banner art: Gemini\nVoice pilot clip: ElevenLabs (elevenlabs.io)\nMusic and sound effects: synthesised in code\nFonts: Inter, Droid Serif\nMade with Godot 4.7\n\nAn original world and original characters."
+msgstr "ما وراء الأحلام\n\nالفكرة والقصة والإخراج والقرارات: فريق ما وراء الأحلام\nالقصة طُوّرت مع DeepSeek\nالبرمجة والمشاهد والمؤثرات والاختبارات: كتبها Claude (Claude Code) بتوجيه الفريق\nصورة واجهة المتجر: Gemini\nمقطع الصوت التجريبي: ElevenLabs (elevenlabs.io)\nالموسيقى والمؤثرات الصوتية: مولّدة بالبرمجة\nالخطوط: Inter, Droid Serif, Noto Naskh Arabic\nصُنعت بمحرك Godot 4.7\n\nعالم أصلي وشخصيات أصلية."
+
+msgid "The Explorer (Hearth / Adventure)"
+msgstr "المستكشف (الموقد / المغامرة)"
+
+msgid "The Strategist (Storm / Intelligence)"
+msgstr "المخطط (العاصفة / الذكاء)"
+
+msgid "Clinch & Throw  [I]"
+msgstr "إمساك ورمي  [I]"
+
+msgid "Grab and throw. Pulls a latched enemy off his brother."
+msgstr "أمسك وارمِ. ينتزع العدو المتشبث بأخيه."
+
+msgid "Warm Guard  [Shift]"
+msgstr "الدرع الدافئ  [Shift]"
+
+msgid "Hold to block damage."
+msgstr "استمر بالضغط لصد الضرر."
+
+msgid "Ember Lean  [O]"
+msgstr "ميلة الجمر  [O]"
+
+msgid "Quick dodge out of danger."
+msgstr "مراوغة سريعة بعيدًا عن الخطر."
+
+msgid "Hearth Surge  [U]"
+msgstr "اندلاع الموقد  [U]"
+
+msgid "A burst of fire all around. Unlocked in the story."
+msgstr "انفجار نار في كل اتجاه. يُفتح خلال القصة."
+
+msgid "Static Sweep  [L]"
+msgstr "الكنسة الساكنة  [L]"
+
+msgid "A wide spear sweep that hits the space around him."
+msgstr "كنسة واسعة بالرمح تضرب ما حوله."
+
+msgid "Thunderclap  [U]"
+msgstr "صاعقة الرعد  [U]"
+
+msgid "A dash-thrust that stuns. Unlocked in the story."
+msgstr "طعنة مندفعة تصعق. تُفتح خلال القصة."
+
+msgid "Afterimage Dash  [I]"
+msgstr "اندفاع الطيف  [I]"
+
+msgid "Blink across the fight."
+msgstr "اقفز خاطفًا عبر ساحة القتال."
+
+msgid "Static Parry  [Shift]"
+msgstr "الرد الساكن  [Shift]"
+
+msgid "Tap on the hit to block it and open the enemy."
+msgstr "اضغط لحظة الضربة لصدها وكشف العدو."
+
+msgid "ABILITIES & THEMES"
+msgstr "القدرات والطابع"
+
+msgid "Press any key   ·   the pause menu opens this again"
+msgstr "اضغط أي مفتاح   ·   يمكنك فتحها ثانيةً من قائمة الإيقاف"
+
+msgid "E / click  >"
+msgstr "E / نقرة  <"
+
+msgid "[ SKIP >> ]"
+msgstr "[ تخطي >> ]"
+
+msgid "[Tab: Skip Scene]"
+msgstr "[Tab: تخطي المشهد]"
+
+msgid "[Hold Back: Skip Scene]"
+msgstr "[استمر بضغط Back: تخطي المشهد]"
+
+msgid "OBJECTIVE"
+msgstr "الهدف"
+
+msgid "[R]  Play again"
+msgstr "[R]  العب مجددًا"
+
+msgid "OPTIONAL"
+msgstr "اختياري"
+
+msgid "Sparks  %d"
+msgstr "الشرر  %d"
+
+msgid "Warm up at the kettle"
+msgstr "تدفّأ عند الغلاية"
+
+msgid "Talk to Auntie Antenna"
+msgstr "تحدث إلى العمة أنتينا"
+
+msgid "Give Auntie her kettle"
+msgstr "أعطِ العمة غلايتها"
+
+msgid "Talk to Pip"
+msgstr "تحدث إلى بيب"
+
+msgid "Pick up the kettle"
+msgstr "التقط الغلاية"
+
+msgid "Talk to Tallow"
+msgstr "تحدث إلى تالو"
+
+msgid "Sit with Momoras"
+msgstr "اجلس مع موموراس"
+
+msgid "Tie the cut rope and ring the warning bell"
+msgstr "اربط الحبل المقطوع واقرع جرس الإنذار"
+
+msgid "Talk to Sir Napsalot"
+msgstr "تحدث إلى السير نابسالوت"
+
+msgid "Talk to Juniper"
+msgstr "تحدث إلى جونيبر"
+
+msgid "Talk to Chip"
+msgstr "تحدث إلى تشيب"
+
+msgid "Look at the plate in the way"
+msgstr "تفحّص الطبق الذي يسد الطريق"
+
+msgid "Reach for the Ember of Memory"
+msgstr "مد يدك إلى جمرة الذاكرة"
+
+msgid "Free the one that isn't grey"
+msgstr "حرر الذي لم يصر رماديًا"
+
+msgid "Talk to the Lantern-Witch"
+msgstr "تحدث إلى ساحرة الفوانيس"
+
+msgid "Wake Sir Napsalot"
+msgstr "أيقظ السير نابسالوت"
+
+msgid "Touch the Sun flower"
+msgstr "المس زهرة الشمس"
+
+msgid "Touch the Teacup flower"
+msgstr "المس زهرة الفنجان"
+
+msgid "Touch the Bell flower"
+msgstr "المس زهرة الجرس"
+
+msgid "Talk to Marrow"
+msgstr "تحدث إلى مارو"
+
+msgid "Investigate the silent sunflower"
+msgstr "تفحّص زهرة الشمس الصامتة"
+
+msgid "Plant the dream-seed"
+msgstr "ازرع بذرة الحلم"
+
+msgid "· Talk to Pip"
+msgstr "· تحدث إلى بيب"
+
+msgid "· Talk to Auntie again"
+msgstr "· تحدث إلى العمة مجددًا"
+
+msgid "· Bring Auntie her kettle"
+msgstr "· أحضر للعمة غلايتها"
+
+msgid "· Find Auntie's kettle (behind the tower)"
+msgstr "· جد غلاية العمة (خلف البرج)"
+
+msgid "· Ring the garrison warning bell"
+msgstr "· اقرع جرس الإنذار في الحصن"
+
+msgid "· Find a Chipped that hasn't gone grey"
+msgstr "· جد متكسّرًا لم يصر رماديًا"
+
+msgid "· Find the silent sunflower"
+msgstr "· جد زهرة الشمس الصامتة"
+
+msgid "· Plant Marrow's dream-seed"
+msgstr "· ازرع بذرة حلم مارو"
+
+msgid "[color=#%s]![/color] attack: block / parry / dodge    [color=#%s]?[/color] feint: don't block early    [color=#%s]!![/color] grab: dodge or hit it"
+msgstr "[color=#%s]![/color] هجوم: صد / رد / راوغ    [color=#%s]?[/color] خدعة: لا تصد مبكرًا    [color=#%s]!![/color] إمساك: راوغ أو اضربه"
+
+msgid "[b]Amoras[/b]  {light} jab-cross   {heavy} elbow (breaks guard)   {special} round kick   {grab} clinch & throw   {guard} block   {dodge} lean"
+msgstr "[b]أموراس[/b]  {light} لكمات   {heavy} مرفق (يكسر الدفاع)   {special} ركلة دائرية   {grab} إمساك ورمي   {guard} صد   {dodge} ميلة"
+
+msgid "[b]Momoras[/b]  {light} spear jab   {heavy} charged thrust   {special} spear sweep   {grab} dash   {guard} parry (tap, on the hit)   {dodge} phase"
+msgstr "[b]موموراس[/b]  {light} وخزة رمح   {heavy} طعنة مشحونة   {special} كنسة رمح   {grab} اندفاع   {guard} رد (نقرة لحظة الضربة)   {dodge} تلاشٍ"
+
+msgid "swap"
+msgstr "تبديل"
+
+msgid "Dreamflower"
+msgstr "زهرة الحلم"
+
+msgid "tea x%d"
+msgstr "شاي ×%d"
+
+msgid "Hearth Surge"
+msgstr "اندلاع الموقد"
+
+msgid "Thunderclap"
+msgstr "صاعقة الرعد"
+
+msgid "Mash any fight key to shake it off!"
+msgstr "اضغط أي زر قتال بسرعة للتخلص منه!"
+
+msgid "Your brother is down. Keep going!"
+msgstr "سقط أخوك. واصل!"
+
+msgid "Too weak"
+msgstr "ضعيف جدًا"
+
+msgid "Guard broken!"
+msgstr "انكسر الدفاع!"
+
+msgid "Shield broken!"
+msgstr "انكسر الدرع!"
+
+msgid "Stunned!"
+msgstr "مصعوق!"
+
+msgid "Guarded"
+msgstr "محمي"
+
+msgid "Shielded"
+msgstr "مدرّع"
+
+msgid "+%d sparks"
+msgstr "‏+%d شرارة"
+
+msgid "SHIELDED: only Hearth Surge breaks it"
+msgstr "مدرّع: لا يكسره إلا اندلاع الموقد"
+
+msgid "GUARDED: Hearth Surge breaks it"
+msgstr "محمي: اندلاع الموقد يكسره"
+
+msgid "Greywether"
+msgstr "الرمادي العظيم"
+
+msgid "[I]  Clinch: throw it off Momoras!"
+msgstr "[I]  إمساك: أبعده عن موموراس!"
+
+msgid "[I]  Clinch: pull it off Momoras!"
+msgstr "[I]  إمساك: انتزعه عن موموراس!"
+
+msgid "[I]  Clinch: cut Momoras loose!"
+msgstr "[I]  إمساك: حرر موموراس!"
+
+msgid "[I]  Clinch: The Pull"
+msgstr "[I]  إمساك: الجذبة"
+
+msgid "[Q]  Swap to Amoras"
+msgstr "[Q]  بدّل إلى أموراس"
+
+msgid "Survive   %d:%02d"
+msgstr "اصمد   %d:%02d"
+
+msgid "[Q]  Swap to %s for %s"
+msgstr "[Q]  بدّل إلى %s من أجل %s"
+
+msgid "Stand between him and the flower"
+msgstr "قف بينه وبين الزهرة"
+
+msgid "Protect the flower (%d)"
+msgstr "احمِ الزهرة (%d)"
+
+msgid "[U]  Thunderclap stuns him"
+msgstr "[U]  صاعقة الرعد تصعقه"
+
+msgid "Stunned! Hit him now."
+msgstr "مصعوق! اضربه الآن."
+
+msgid "[U] Hearth Surge breaks his guard"
+msgstr "[U] اندلاع الموقد يكسر دفاعه"
+
+msgid "[U] Thunderclap stuns him   ·   [Q] Amoras can break his guard"
+msgstr "[U] صاعقة الرعد تصعقه   ·   [Q] أموراس يستطيع كسر دفاعه"
+
+msgid "The real mark sits in an amber diamond"
+msgstr "العلامة الحقيقية داخل معيّن كهرماني"
+
+msgid "[U]  Thunderclap stuns it"
+msgstr "[U]  صاعقة الرعد تصعقه"
+
+msgid "[U]  Hearth Surge breaks her shield"
+msgstr "[U]  اندلاع الموقد يكسر درعها"
+
+msgid "[Q]  Swap to Amoras: Hearth Surge breaks her shield"
+msgstr "[Q]  بدّل إلى أموراس: اندلاع الموقد يكسر درعها"
+
+msgid "Finish it!"
+msgstr "أنهِ الأمر!"
+
+msgid "[Q]  Swap to Amoras and finish it!"
+msgstr "[Q]  بدّل إلى أموراس وأنهِ الأمر!"
+
+msgid "[U]  Thunderclap stuns her"
+msgstr "[U]  صاعقة الرعد تصعقها"
+
+msgid "[Q]  Swap to Momoras: Thunderclap stuns her"
+msgstr "[Q]  بدّل إلى موموراس: صاعقة الرعد تصعقها"
+
+msgid "You’re holding that drawing very tightly."
+msgstr "أنت تمسك تلك الرسمة بقوة شديدة."
+
+msgid "It might be windy."
+msgstr "قد تكون هناك ريح."
+
+msgid "It isn’t windy."
+msgstr "لا توجد ريح."
+
+msgid "It might be."
+msgstr "قد تكون."
+
+msgid "If I go grey, finish my homework."
+msgstr "إن صرت رماديًا، فأكمل واجباتي."
+
+msgid "You didn’t start your homework."
+msgstr "أنت لم تبدأ واجباتك أصلًا."
+
+msgid "Then it’ll be quick."
+msgstr "إذًا سينتهي الأمر بسرعة."
+
+msgid "Marrow had dirt on his hands the whole time."
+msgstr "كان التراب على يدي مارو طوال الوقت."
+
+msgid "He was a farmer."
+msgstr "كان مزارعًا."
+
+msgid "I know. I only just noticed."
+msgstr "أعرف. لم ألاحظ ذلك إلا الآن."
+
+msgid "Me too."
+msgstr "وأنا أيضًا."
+
+msgid "There’s a teacup in that field the size of our kitchen."
+msgstr "في ذلك الحقل فنجان شاي بحجم مطبخنا."
+
+msgid "Don’t tell Mum. She’ll ask who’s washing it."
+msgstr "لا تخبر أمي. ستسأل من سيغسله."
+
+msgid "The Witch didn’t hesitate. I would have made a list."
+msgstr "الساحرة لم تتردد. أنا كنت سأكتب قائمة."
+
+msgid "You’d have made it fast."
+msgstr "كنت ستكتبها بسرعة."
+
+msgid "Listen."
+msgstr "أصغِ."
+
+msgid "I can’t hear anything."
+msgstr "لا أسمع شيئًا."
+
+msgid "That’s what I mean. No birds."
+msgstr "هذا ما أقصده. لا طيور."
+
+msgid "There’s still a cup on that table."
+msgstr "ما زال هناك كوب على تلك الطاولة."
+
+msgid "Leave it. They might come back."
+msgstr "اتركه. قد يعودون."
+
+msgid "They might."
+msgstr "قد يعودون فعلًا."
+
+msgid "If it goes badly up there..."
+msgstr "إن ساءت الأمور في الأعلى..."
+
+msgid "Stay where I can see you."
+msgstr "ابقَ حيث أستطيع أن أراك."
+
+msgid "That isn’t a plan."
+msgstr "هذه ليست خطة."
+
+msgid "It’s the only one I’ve ever had."
+msgstr "إنها الخطة الوحيدة التي كانت لديّ يومًا."
+
+msgid "You came back. People don’t, usually."
+msgstr "لقد عدتما. الناس لا يعودون عادةً."
+
+msgid "We forgot to say goodbye."
+msgstr "نسينا أن نودّعك."
+
+msgid "Then don’t say it. Go on. Get there."
+msgstr "إذًا لا تودّعاني. هيا. اذهبا وصِلا."
+
+msgid "The gate’s open. I’m watching it anyway."
+msgstr "البوابة مفتوحة. لكنني أحرسها على أي حال."
+
+msgid "Why?"
+msgstr "لماذا؟"
+
+msgid "Somebody should be here when Pip wakes up."
+msgstr "يجب أن يكون أحد هنا عندما يستيقظ بيب."
+
+msgid "Hello, Pip. We’ve still got your sun."
+msgstr "مرحبًا يا بيب. ما زالت شمسك معنا."
+
+msgid "He can’t hear you."
+msgstr "لا يستطيع أن يسمعك."
+
+msgid "You don’t know that."
+msgstr "أنت لا تعرف ذلك."
+
+msgid "I am not asleep. I am guarding with my eyes closed."
+msgstr "لست نائمًا. أنا أحرس وعيناي مغمضتان."
+
+msgid "Guarding what?"
+msgstr "تحرس ماذا؟"
+
+msgid "The farmer’s garden. Quietly."
+msgstr "حديقة المزارع. بهدوء."
+
+msgid "Something’s coming up."
+msgstr "شيء ما ينبت."
+
+msgid "He’d have known what it was."
+msgstr "كان سيعرف ما هو."
+
+msgid "My cup’s still here. I checked."
+msgstr "ما زال فنجاني هنا. لقد تأكدت."
+
+msgid "Do you want to stay?"
+msgstr "هل تريد أن تبقى؟"
+
+msgid "No. I just like knowing where it is."
+msgstr "لا. أحب فقط أن أعرف أين هو."
+
+msgid "The ground’s still warm here."
+msgstr "ما زالت الأرض دافئة هنا."
+
+msgid "I know. I’m standing on it."
+msgstr "أعرف. أنا واقف عليها."
+
+msgid "Auntie? We’re all right. We’re going up."
+msgstr "يا عمة؟ نحن بخير. نحن صاعدان."
+
+msgid "She’d say we’re late."
+msgstr "كانت ستقول إننا تأخرنا."
+
+msgid "We are."
+msgstr "لقد تأخرنا."
+
+msgid "Take the road north"
+msgstr "اسلك الطريق شمالًا"
+
+msgid "Take the road back"
+msgstr "اسلك طريق العودة"
+
+msgid "Map"
+msgstr "الخريطة"
+
+msgid "D-pad down"
+msgstr "D-pad ↓"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Beyond Dreams"
+msgstr "ما وراء الأحلام"
+
+msgid "Walk the road north"
+msgstr "امشِ في الطريق شمالًا"
+
+msgid "Characters: speak their lines"
+msgstr "الشخصيات: تنطق حوارها"
+
+msgid "Characters: mumble"
+msgstr "الشخصيات: تتمتم"
+
+msgid "Gone"
+msgstr "غون"
+
+msgid "The Sunflower Road"
+msgstr "طريق دوّار الشمس"
+
+msgid "The Saucer Road"
+msgstr "طريق الصحون"
+
+msgid "The Quiet Road"
+msgstr "الطريق الهادئ"
+
+msgid "Pick a place to go there at once, or close the map and walk."
+msgstr "اختر مكانًا لتذهب إليه فورًا، أو أغلق الخريطة وامشِ."
+
+msgid "Finish what you came here for. Then the roads are open again."
+msgstr "أنهِ ما جئت من أجله هنا، ثم تُفتح الطرق من جديد."
+
+msgid "Stand with Pip"
+msgstr "قف مع بيب"
+
+msgid "Look at Marrow's garden"
+msgstr "انظر إلى حديقة مارو"
+
+msgid "Where the Lantern-Witch fell"
+msgstr "حيث سقطت ساحرة الفوانيس"
+
+msgid "Knock on the door"
+msgstr "اطرق الباب"

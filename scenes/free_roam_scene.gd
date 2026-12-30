@@ -131,6 +131,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			interact(nearest)
 
 
+## The optional card holds translated text, so it is written again when the language changes.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and has_method("_refresh_optional"):
+		call("_refresh_optional")
+
+
 ## Call every frame: finds the closest thing to interact with and shows the prompt.
 func update_prompt() -> void:
 	if Pad.coop() and player.who == "Momoras" and not amoras_body.is_out():
@@ -147,10 +153,10 @@ func update_prompt() -> void:
 				nearest = id
 	prompt_panel.visible = nearest != ""
 	if nearest != "":
-		prompt.text = Pad.text("[E]  " + _prompt(nearest))
+		prompt.text = Pad.text("[E]  " + Lang.t(_prompt(nearest)))
 	if visiting >= 0:
 		optional_box.hide()
-	coin_box.text = "Sparks  %d" % GameState.coins
+	coin_box.text = Lang.t("Sparks  %d") % GameState.coins
 	coin_box.visible = free_roam and not touring and not DialogueManager.is_active()
 
 

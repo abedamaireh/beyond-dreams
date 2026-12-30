@@ -25,6 +25,8 @@ Acts 4 and 6. A watchdog fails it after 1000 s. After adding a `class_name`, run
 - Play: open `project.godot` in Godot, press F5.
 
 ## Current state
+**Languages:** English / Arabic (`ui/lang.gd`, `data/ar.po`; button on the title and in Settings). The English string is the
+translation key: any new or edited line needs its entry in ar.po, and text joined or formatted in code goes through `Lang.t()`.
 **Input, title, saves (session 22):** `ui/pad.gd` (`Pad`, all static) owns devices: move actions, which device was used last,
 `Pad.text("[E]  Talk")` (every prompt goes through it), rumble, `p2` (player 2's pad, -1 = solo). Fight buttons are
 `Pad.DEFAULTS`. In co-op Momoras keeps `controlled = false`: ask `is_human()` for "a person plays him". Never connect
@@ -491,3 +493,5 @@ Tallow Laura, Napsalot George, Marrow Chris, Drowseman Brian, flowers Sarah.
   map text are Claude's (edit freely). Fixed: endless invulnerability by mashing swap, a crash risk in the intro timer,
   walking during the arrival fade, an empty sparks badge in the Spire, a stuck rebinding page. Not tested: hand play,
   the voices by ear, a physical controller.
+- **2026-12-30 (session 24b, merged after 24):** Arabic added with a language switch (Noto Naskh Arabic UI, OFL). Translation by Claude, not
+  reviewed by a person. Arabic mirrors the interface. No Arabic voices. Not tested: hand play, web export.

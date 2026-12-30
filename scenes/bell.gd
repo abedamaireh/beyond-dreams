@@ -290,7 +290,7 @@ func _on_dialogue_finished(_id: String) -> void:
 func _refresh_optional() -> void:
 	var f := GameState.flags
 	var want: bool = not f.get("bell_rung", false) and not f.get("keeper_seen", false)
-	var line := "· Ring the garrison warning bell" if want else ""
+	var line := Lang.t("· Ring the garrison warning bell") if want else ""
 	var changed := optional_label.text != line
 	optional_label.text = line
 	optional_box.visible = want

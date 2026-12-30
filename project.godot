@@ -35,6 +35,10 @@ window/stretch/aspect="expand"
 common/show_focus_state_on_pointer_event=2
 theme/custom_font="res://fonts/Inter-Regular.otf"
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://data/ar.po")
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

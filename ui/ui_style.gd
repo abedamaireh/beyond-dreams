@@ -6,6 +6,7 @@ static var INK := VisualSpec.color("ui.panel_bg", Color(0.11, 0.085, 0.12, 0.9))
 static var CREAM := VisualSpec.color("ui.text", Color("fff3e2"))
 static var GOLD := VisualSpec.color("ui.accent", Color("ffcf8a"))
 static var _theme: Theme
+static var _title: FontVariation
 
 
 ## Dark or cream text, whichever can be read on `back` (name badges, lit buttons).
@@ -55,10 +56,11 @@ static func pill() -> StyleBoxFlat:
 
 ## Titles: the display serif, spaced out. Everything else uses Inter (project setting gui/theme/custom_font).
 static func title_font() -> FontVariation:
-	var f := FontVariation.new()
-	f.base_font = load("res://fonts/DroidSerif-Bold.ttf")
-	f.spacing_glyph = 5
-	return f
+	if _title == null:
+		_title = FontVariation.new()
+		_title.base_font = load("res://fonts/DroidSerif-Bold.ttf")
+		_title.spacing_glyph = 5
+	return _title
 
 
 ## The speaker's name badge: filled with their colour.
@@ -124,12 +126,10 @@ static func card(heading: String, accent: Color, font_size: int) -> PanelContain
 	return box
 
 
-## Slides a card in from the left. Its resting x is remembered the first time.
+## Slides a card in from the side it rests on, 36 px in from the edge (the right edge in Arabic).
 static func slide_in(c: Control) -> void:
-	if not c.has_meta("rest_x"):
-		c.set_meta("rest_x", c.position.x)
-	var x: float = c.get_meta("rest_x")
 	c.reset_size()  # shrink back if the new text is shorter
+	var x := c.get_viewport_rect().size.x - 36.0 - c.size.x if Lang.arabic() else 36.0
 	c.position.x = x - 70.0
 	c.modulate.a = 0.0
 	var t := c.create_tween().set_parallel()

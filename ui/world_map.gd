@@ -13,6 +13,7 @@ var here := {}        # {"place": i} or {"road": i}
 
 func _init() -> void:
 	custom_minimum_size = SIZE
+	layout_direction = Control.LAYOUT_DIRECTION_LTR  # a map is not mirrored in Arabic, and neither is what is drawn on it
 	size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 
 

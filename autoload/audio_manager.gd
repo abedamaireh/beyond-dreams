@@ -246,7 +246,7 @@ func play_voice(clip_path: String) -> float:
 
 ## A line with no recording, read out by the system. False when that is off or there is no voice for it.
 func read_line(who: String, line: String) -> bool:
-	if not read_aloud or who == "" or line == "" or DialogueManager.skipping or volume["Voice"] <= 0.0:
+	if Lang.arabic() or not read_aloud or who == "" or line == "" or DialogueManager.skipping or volume["Voice"] <= 0.0:
 		return false
 	var how: Array = TALK.get(who, ["m", 1.0, 1.0])
 	var id := _system_voice(how[0])
@@ -259,7 +259,7 @@ func read_line(who: String, line: String) -> bool:
 	return true
 
 
-## Asked for every line: a browser only knows its voices a moment after the page has loaded.
+## Asked for every line (never in Arabic: the voices picked here read English): a browser only knows its voices a moment after the page has loaded.
 func _system_voice(kind: String) -> String:
 	if not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
 		return ""

@@ -461,7 +461,7 @@ func pay_out() -> void:
 	var at := global_position + Vector3(0, 1.2, 0)
 	Fx.burst(get_parent(), at, Color("ffd166"), 2.5)
 	Fx.sfx("coin", -5.0)
-	Combat.float_text(get_parent(), at, "+%d sparks" % pay, Color("ffd166"))
+	Combat.float_text(get_parent(), at, Lang.t("+%d sparks") % pay, Color("ffd166"))
 
 
 func has_guard() -> bool:

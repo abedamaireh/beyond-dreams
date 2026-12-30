@@ -283,7 +283,7 @@ func _on_dialogue_finished(_id: String) -> void:
 func _refresh_optional() -> void:
 	var f := GameState.flags
 	var show_chip: bool = f.get("juniper_met", false) and not f.get("chip_joined", false) and not f.get("queen_seen", false)
-	var text := "· Find a Chipped that hasn't gone grey" if show_chip else ""
+	var text := Lang.t("· Find a Chipped that hasn't gone grey") if show_chip else ""
 	var changed := optional_label.text != text
 	optional_label.text = text
 	optional_box.visible = show_chip

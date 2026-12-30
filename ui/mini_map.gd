@@ -13,6 +13,7 @@ func _init(of: Node) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	offset_left = -36 - RADIUS * 2
+	offset_right = -36
 	offset_top = 78
 
 

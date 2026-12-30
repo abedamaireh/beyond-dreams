@@ -114,7 +114,7 @@ func too_weak(pos: Vector3, text := "Too weak") -> void:
 ## A few words that rise and fade. As our child they go when the fight does.
 static func float_text(parent: Node, pos: Vector3, text: String, color := Color.WHITE) -> void:
 	var l := Label3D.new()
-	l.text = text
+	l.text = Lang.t(text)
 	l.modulate = color
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	l.no_depth_test = true
@@ -136,7 +136,7 @@ func _process(_delta: float) -> void:
 		bars[f][0].value = f.hp
 		bars[f][2].value = f.shield
 		bars[f][0].modulate = Color(1.3, 1.45, 1.3) if f.mending and Time.get_ticks_msec() % 600 < 300 else Color.WHITE
-		bars[f][1].text = (("P1  " if f.controlled else "P2  ") if Pad.coop() else "▶ " if f.controlled else "   ") + f.who
+		bars[f][1].text = (("P1  " if f.controlled else "P2  ") if Pad.coop() else "▶ " if f.controlled else "   ") + Lang.t(f.who)
 		if f.controlled:
 			you = f
 	if boss and is_instance_valid(boss):
@@ -148,7 +148,7 @@ func _process(_delta: float) -> void:
 		var lines := _controls_for(you, Pad.names())
 		if Pad.coop():
 			lines += "\n" + _controls_for(you.partner, Pad.names(Pad.p2))
-		controls.text = lines + "\n" + LEGEND % ["red", "yellow", "blue"].map(func(k): return Enemy.telegraph(k)[1].to_html(false))
+		controls.text = lines + "\n" + Lang.t(LEGEND) % ["red", "yellow", "blue"].map(func(k): return Enemy.telegraph(k)[1].to_html(false))
 	if you and you.state == Brother.S.LATCHED:
 		hint_label.text = "Mash any fight key to shake it off!"
 	elif hint != "":
@@ -161,13 +161,13 @@ func _process(_delta: float) -> void:
 
 
 func _controls_for(b: Brother, names: Dictionary) -> String:
-	var line: String = CONTROLS[b.who] + ("" if Pad.coop() else "   {swap} swap")
+	var line: String = Lang.t(CONTROLS[b.who]) + ("" if Pad.coop() else "   {swap} " + Lang.t("swap"))
 	if b.awakened:
-		line += "   [color=#ffd166]{surge} %s[/color]" % Brother.MOVES[b.who]["surge"]["name"]
+		line += "   [color=#ffd166]{surge} %s[/color]" % Lang.t(Brother.MOVES[b.who]["surge"]["name"])
 	if get_node("/root/GameState").flags.get("dreamflower", false):
-		line += "   [color=#%s]{heal} Dreamflower[/color]" % VisualSpec.color("ui.success", Color("a8f0c6")).to_html(false)
+		line += "   [color=#%s]{heal} %s[/color]" % [VisualSpec.color("ui.success", Color("a8f0c6")).to_html(false), Lang.t("Dreamflower")]
 	elif get_node("/root/GameState").tea > 0:
-		line += "   [color=#ffcf8a]{heal} tea x%d[/color]" % get_node("/root/GameState").tea
+		line += "   [color=#ffcf8a]{heal} %s[/color]" % (Lang.t("tea x%d") % get_node("/root/GameState").tea)
 	return line.format(names)
 
 

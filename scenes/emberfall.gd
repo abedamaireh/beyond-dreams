@@ -397,8 +397,8 @@ func _refresh_optional() -> void:
 		lines.append("· Bring Auntie her kettle" if f.get("kettle_carried", false) else "· Find Auntie's kettle (behind the tower)")
 	if f.get("kettle_asked", false) and not f.get("kettle_carried", false):
 		kettle.show()
-	var changed := optional_label.text != "\n".join(lines)
-	optional_label.text = "\n".join(lines)
+	var changed := optional_label.text != "\n".join(lines.map(Lang.t))
+	optional_label.text = "\n".join(lines.map(Lang.t))
 	# Pip appears in CS-S06; no hints before that, and none once the Greywether is here.
 	optional_box.visible = not lines.is_empty() and pip.visible and not f.get("greywether_seen", false)
 	if changed and optional_box.visible:
