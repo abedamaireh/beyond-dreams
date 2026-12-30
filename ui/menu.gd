@@ -53,6 +53,7 @@ func _ready() -> void:
 		var worn := str(file.get_value("look", "outfit", ""))
 		if CharacterLooks.OUTFITS.has(worn):
 			CharacterLooks.outfit = worn
+	Lang.apply(str(file.get_value("language", "locale", "en")))
 
 
 ## Shows the title menu and waits for a game to be picked.
@@ -214,7 +215,7 @@ func _outfits() -> void:
 	for data in BROTHERS:
 		pair.add_child(_portrait(data, true))
 	for id in CharacterLooks.OUTFITS:
-		var b := _button(list, CharacterLooks.OUTFITS[id]["name"] + ("   (worn)" if id == CharacterLooks.outfit else ""), func():
+		var b := _button(list, Lang.t(CharacterLooks.OUTFITS[id]["name"]) + ("   " + Lang.t("(worn)") if id == CharacterLooks.outfit else ""), func():
 			CharacterLooks.outfit = id
 			_save_settings()
 			var scene: Node = get_parent().get("current")
@@ -243,7 +244,7 @@ func shop(from_pause := false, focus := "mend") -> void:
 	if not from_pause:
 		page.set_meta("root", true)  # B leaves, it doesn't go to the pause menu
 	column.add_child(_label("The kettle is on", 44, UiStyle.GOLD, true))
-	column.add_child(_label("You have %d sparks. Beaten enemies give back the light they held." % GameState.coins, 18, UiStyle.CREAM))
+	column.add_child(_label(Lang.t("You have %d sparks. Beaten enemies give back the light they held.") % GameState.coins, 18, UiStyle.CREAM))
 	for id in GameState.SHOP:
 		var item: Array = GameState.SHOP[id]
 		var row := HBoxContainer.new()
@@ -253,17 +254,17 @@ func shop(from_pause := false, focus := "mend") -> void:
 		words.custom_minimum_size.x = 460
 		words.add_theme_constant_override("separation", 0)
 		var have: int = GameState.tea if id == "tea" else GameState.upgrades.get(id, 0)
-		words.add_child(_label(item[0] + ("" if id == "mend" else "   %d / 3" % have), 21, UiStyle.GOLD, false, HORIZONTAL_ALIGNMENT_LEFT))
+		words.add_child(_label(Lang.t(item[0]) + ("" if id == "mend" else "   %d / 3" % have), 21, UiStyle.GOLD, false, HORIZONTAL_ALIGNMENT_LEFT))
 		words.add_child(_label(Pad.text(item[1]), 15, UiStyle.CREAM, false, HORIZONTAL_ALIGNMENT_LEFT))
 		row.add_child(words)
 		column.add_child(row)
 		var cost: int = GameState.price(id)
-		var b := _button(row, "%d sparks" % cost if cost >= 0 else "Sold out", func():
+		var b := _button(row, Lang.t("%d sparks") % cost if cost >= 0 else "Sold out", func():
 			Fx.sfx("buy" if GameState.buy(id) else "block", -4.0)
 			shop(from_pause, id))
 		b.custom_minimum_size.x = 150
 		if cost > GameState.coins:
-			b.text = "%d sparks" % cost
+			b.text = Lang.t("%d sparks") % cost
 			b.modulate.a = 0.55  # still focusable, so a controller can walk past it
 		if id == focus:
 			b.grab_focus.call_deferred()
@@ -281,6 +282,7 @@ func _title_page() -> void:
 	fall.gradient = Gradient.new()
 	fall.gradient.colors = PackedColorArray([Color(0.1, 0.05, 0.1, 0.82), Color(0.1, 0.05, 0.1, 0.0)])
 	shade.texture = fall
+	shade.flip_h = Lang.arabic()  # the words sit on the right then
 	shade.stretch_mode = TextureRect.STRETCH_SCALE
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(shade)
@@ -298,9 +300,12 @@ func _title_page() -> void:
 	var fresh := _title_button(column, "New game", func(): picked.emit({"index": 0}))
 	(first if first else fresh).grab_focus.call_deferred()
 	_title_button(column, "Chapters", _chapters)
-	var two := _coop_button(column)
-	two.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	two.custom_minimum_size.y = 40
+	var pair := HBoxContainer.new()  # two to a row: one more line would push Quit off a 648 px window
+	pair.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	pair.add_theme_constant_override("separation", 8)
+	column.add_child(pair)
+	for b in [_coop_button(pair), _language_button(pair, _title_page)]:
+		b.custom_minimum_size = Vector2(146, 40)
 	_title_button(column, "Controls", _controls)
 	_title_button(column, "Settings", _settings)
 	_title_button(column, "Outfits", _outfits)
@@ -402,11 +407,22 @@ func _settings() -> void:
 		func(): Pad.invert_y = not Pad.invert_y)
 	_toggle(column, func() -> String: return "Controller rumble: " + ("on" if Pad.rumble_on else "off"),
 		func(): Pad.rumble_on = not Pad.rumble_on)
+	_language_button(column, _settings)
 	_button(column, "Change the buttons", _controls)
 	_button(column, "Full screen on / off", func():
 		var full := get_window().mode == Window.MODE_FULLSCREEN
 		get_window().mode = Window.MODE_WINDOWED if full else Window.MODE_FULLSCREEN)
 	_button(column, "Back", _pause_page)
+
+
+## Shows the other language's own name; the page is rebuilt in it.
+func _language_button(column: Control, again: Callable) -> Button:
+	var b := _button(column, "English" if Lang.arabic() else "العربية", func():
+		Lang.apply("en" if Lang.arabic() else "ar")
+		_save_settings()
+		again.call())
+	b.custom_minimum_size.y = 40
+	return b
 
 
 func _slider_row(words: String, low: float, high: float, value: float, changed: Callable) -> HBoxContainer:
@@ -445,6 +461,7 @@ func _save_settings() -> void:
 	file.set_value("controller", "invert_y", Pad.invert_y)
 	file.set_value("controller", "binds", Pad.binds)
 	file.set_value("look", "outfit", CharacterLooks.outfit)
+	file.set_value("language", "locale", TranslationServer.get_locale())
 	file.save(Pad.settings_path)
 
 

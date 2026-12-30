@@ -184,7 +184,7 @@ func _pick_up(delta: float) -> void:
 
 func _hint() -> String:
 	if phase == 2:
-		return "Stand between him and the flower" if aiming >= 0.0 else "Protect the flower (%d)" % flower_hp
+		return "Stand between him and the flower" if aiming >= 0.0 else Lang.t("Protect the flower (%d)") % flower_hp
 	var you: Brother = town.player
 	if boss.state != Enemy.S.OPEN and boss.stun_rest <= 0.0 and you.who == "Momoras" and you.surge_wait <= 0.0:
 		return "[U]  Thunderclap stuns him"

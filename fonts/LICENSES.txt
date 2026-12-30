@@ -1,2 +1,5 @@
 Inter (Regular, SemiBold): SIL Open Font License 1.1, Copyright The Inter Project Authors, https://github.com/rsms/inter
 Droid Serif (Bold, Italic): Apache License 2.0, Copyright Google / Ascender Corporation
+
+NotoNaskhArabicUI-Regular.ttf - Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic).
+SIL Open Font License 1.1 (https://scripts.sil.org/OFL).

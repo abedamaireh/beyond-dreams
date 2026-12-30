@@ -197,7 +197,7 @@ func _mastery() -> void:
 			done.merge(e.struck)
 		var want := "Amoras" if not done.has("Amoras") else "Momoras"
 		var move_name: String = Brother.MOVES[want]["surge"]["name"]
-		fight.hint = ("[U]  " + move_name) if player.who == want else "[Q]  Swap to %s for %s" % [want, move_name]
+		fight.hint = ("[U]  " + Lang.t(move_name)) if player.who == want else Lang.t("[Q]  Swap to %s for %s") % [Lang.t(want), Lang.t(move_name)]
 	fight.finish(true)
 	fight = null
 	GameState.flags["surge_mastered"] = true
@@ -244,8 +244,8 @@ func _refresh_optional() -> void:
 			lines.append("· Find the silent sunflower")
 		if not f.get("marrow_garden_done", false) and not f.get("marrow_dead", false):
 			lines.append("· Plant Marrow's dream-seed")
-	var changed := optional_label.text != "\n".join(lines)
-	optional_label.text = "\n".join(lines)
+	var changed := optional_label.text != "\n".join(lines.map(Lang.t))
+	optional_label.text = "\n".join(lines.map(Lang.t))
 	optional_box.visible = not lines.is_empty()
 	if changed and optional_box.visible:
 		UiStyle.slide_in(optional_box)

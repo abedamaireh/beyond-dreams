@@ -258,7 +258,7 @@ func _dress() -> void:
 	var choices: Array = current.get("choices", [])
 	for i in choices.size():
 		var b := Button.new()
-		b.text = choices[i]["text"] if screen_panel.visible else "%d. %s" % [i + 1, choices[i]["text"]]
+		b.text = choices[i]["text"] if screen_panel.visible else "%d. %s" % [i + 1, Lang.t(choices[i]["text"])]
 		if screen_panel.visible:  # on the TV the choices are part of the screen
 			b.custom_minimum_size.y = 50
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -266,7 +266,7 @@ func _dress() -> void:
 		UiStyle.style_button(b)
 		if choices[i].has("locked"):  # seen but not to be had, with the reason under it
 			b.disabled = true
-			b.text += "\n" + choices[i]["locked"]
+			b.text = Lang.t(b.text) + "\n" + Lang.t(choices[i]["locked"])
 		if b.text.length() > 30:
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.pressed.connect(choose.bind(i))
@@ -365,7 +365,7 @@ func _on_pad_changed(device: int, connected: bool) -> void:
 
 func _input(event: InputEvent) -> void:
 	Pad.note(event)
-	hint.text = "%s  >" % (Pad.names()["interact"] if Pad.using else "E / click")
+	hint.text = "%s  >" % Pad.names()["interact"] if Pad.using else "E / click  >"
 	skip_tip.text = "[Hold Back: Skip Scene]" if Pad.using else "[Tab: Skip Scene]"
 
 

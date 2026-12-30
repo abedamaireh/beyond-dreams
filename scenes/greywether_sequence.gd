@@ -84,7 +84,7 @@ func _survive() -> void:
 		var delta := get_physics_process_delta_time()
 		left -= delta
 		var shown := ceili(left)
-		fight.hint = "Survive   %d:%02d" % [floori(shown / 60.0), shown % 60]
+		fight.hint = Lang.t("Survive   %d:%02d") % [floori(shown / 60.0), shown % 60]
 		for b in bros:
 			if not b.is_out():
 				down[b] = 0.0
@@ -227,7 +227,7 @@ func _awakening() -> void:
 	fight.hold_attacks = true
 	var before := foe.hp
 	while foe.hp > before - 10.0:  # only an awakened move takes this much
-		fight.hint = "[U]  " + Brother.MOVES[town.player.who]["surge"]["name"]
+		fight.hint = "[U]  " + Lang.t(Brother.MOVES[town.player.who]["surge"]["name"])
 		await get_tree().physics_frame
 	foe.open(9999.0)
 	var grabbed := [false]

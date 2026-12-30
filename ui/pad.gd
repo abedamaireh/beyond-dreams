@@ -291,8 +291,9 @@ static func key_names() -> Dictionary:
 
 ## A hint written with keyboard keys, for the device in use.
 static func text(hint: String) -> String:
+	hint = Lang.t(hint)
 	if coop():
-		hint = hint.replace("[Q]  Swap to ", "")  # both brothers have a player: it's their job
+		hint = hint.replace("[Q]  Swap to ", "").replace("[Q]  بدّل إلى ", "")  # both brothers have a player: it's their job
 	var n := names()
 	for key in HINT_KEYS:  # two passes: after a swap of U and I the second would undo the first
 		hint = hint.replace(key, "[<%s>]" % HINT_KEYS[key])
