@@ -26,13 +26,27 @@ Acts 4 and 6. A watchdog fails it after 1000 s. After adding a `class_name`, run
 
 ## Current state
 **Input, title, saves (session 22):** `ui/pad.gd` (`Pad`, all static) owns devices: move actions, which device was used last,
-`Pad.text("[E]  Talk")` (every prompt goes through it), rumble, `p2` (player 2's pad, -1 = solo). Fight buttons are `PADS` /
-`TRIGGERS` in brother.gd. In co-op Momoras keeps `controlled = false`: ask `is_human()` for "a person plays him". Never connect
+`Pad.text("[E]  Talk")` (every prompt goes through it), rumble, `p2` (player 2's pad, -1 = solo). Fight buttons are
+`Pad.DEFAULTS`. In co-op Momoras keeps `controlled = false`: ask `is_human()` for "a person plays him". Never connect
 a lambda from a static function to an engine singleton: it crashes the game on quit. Walking is relative to the camera
 (right stick / mouse drag); it looks north again after every dialogue. Presses during a move are buffered (0.28 s).
 main.gd shows `scenes/title_scene.gd` + `ui/menu.gd` first (`skip_title` for tests). `GameState.save()` writes user://save.json
 at the start of each set; tests use their own `save_path`. A new set or flag that later acts need goes in `STORY_SO_FAR` and
 `CHAPTERS`. `Vista.path()` marks its material `path` (cobbles, frayed edges), so never share it with the ground.
+**Upgrade pass (session 23):**
+- Sound: `AudioManager.AREAS` gives each area its ambience bed, start/objective sting, detail noises and music (`enter_area`,
+  `area_music`). `Combat` plays `fight_theme` and hands back to the area music. `babble_line()` speaks lines with no clip
+  (`SPEECH` per speaker); `hush()` stops it. Files come from `tests/make_sounds.py` and `tests/make_music.py`.
+- Fighters: `shield` / `max_shield` on Brother and `armor` / `max_armor` on Enemy soak half of each hit (`drain()` ignores
+  them). `ui/fighter_bars.gd` draws the bars over heads; bosses also get the big bar in combat.gd (it replaced the list of
+  enemies on the right). The Hollow Keeper and `no_bar` have no overhead bar: that would give the mirrors away.
+  `_mend()` heals after `CALM_SECONDS`.
+- Sparks: `Enemy.KINDS[..].pay` -> `GameState.coins`; `SHOP`, `buy()`, `upgrades`, `tea` are saved. `stall(at)` places a kettle.
+- Arrivals and respawns end with `_walk_in(entry)`, for walkable areas only; the Spire is staged and has none.
+- Fight bindings live in `Pad` (`DEFAULTS`, `rebind`), no longer in brother.gd. `Pad.zoom` is the camera distance.
+- `main.restart_area()` restores `GameState.entry` (snapshot at the area's start) and reloads the main scene.
+- Brothers: `CharacterLooks.OUTFITS` + `outfit` (saved in settings.cfg), `_hoodie()` builds both. `SIZES[..].big` scales the
+  head joint. Hats, capes and crowns are `dream_parts`; `PrologueScene.redress()` swaps the rigs live.
 Game flow (main.tscn → main.gd): College → Bedroom → Midnight → white flash → Arrival Field (CS-S04 + CS-S05)
 → fade → Emberfall (CS-S06 on arrival, then free roam) → Tallow: Talk, or Fight (real spar; win or lose, no game over)
 → gate opens → sunflower meadow → CS-S11 Pallid ambush (scripted latch on Momoras) → far edge of the meadow: CS-S12
@@ -319,9 +333,13 @@ M1 — Prologue scenes + Yes/No UI + boring escalation. **Done (session 3), need
 - [ ] Note on how AI was used (competition rule); include the ElevenLabs credit line (free plan: check its terms)
 - [x] Git, so both teammates share the project (github.com/abedamaireh/beyond-dreams, public)
 
-## Audio status (2026-12-29)
-Generated: **1 of 225 voice clips** (SNZ_FLOWER_TEACUP, pilot), **0 of 32 SFX files** (code-made sounds play),
-**5 of 5 music loops** (`python tests/make_music.py` writes them into audio/music/).
+### Upgrade pass (12 items + the outfit picture). **Done (session 23), needs a hand playtest with sound on.**
+- [x] Speech, SFX, area and fight music; shields, bars, mending, sparks; swap, zoom, walk-ins; rebinding; restart; outfits
+
+## Audio status (2026-12-30)
+Generated: **1 of 225 voice clips** (SNZ_FLOWER_TEACUP, pilot), **0 of 32 recorded SFX files** (code-made
+sounds play; `audio/sfx/` holds the 15 generated area sounds),
+**all music loops** (`python tests/make_music.py` writes them into audio/music/).
 ElevenLabs is on the free plan (10,000 credits, 9,978 left): all voices (~10,200) + SFX (~100 each, ~3,200) don't fit.
 Waiting on the user: what to voice, or upgrade. The connected ElevenLabs connector can't make music.
 Premade voice picks (not yet heard or approved): Amoras Liam, Momoras Will, Collector Bill, Auntie Matilda, Pip Jessica,
@@ -446,3 +464,9 @@ Tallow Laura, Napsalot George, Marrow Chris, Drowseman Brian, flowers Sarah.
   art is still built in code. The Collector's room is lined with
   jars. All five smoke parts pass; web build checked in the browser with a faked gamepad (Emberfall ~9 ms a frame).
   Godot binds no pad button to ui_accept: `Pad.setup()` adds A. Not tested: a physical controller, hand play, sound by ear.
+- **2026-12-30 (session 23):** Upgrade pass from the user's 12-item brief, plus the brothers rebuilt after a picture they sent
+  (big heads, hoodies, sneakers) with five more outfits in the menu. The old coat looks are gone, replaced by `_hoodie()`;
+  some other villagers got slightly bigger heads. Shop, restart and outfit page text is Claude's. An outfit picked mid-fight or mid-dialogue is put on
+  when the brothers are idle. The Spire keeps its staged opening (no walk-in). From the picture, the hand flames, glowing
+  cyan sword and the Dreamers' cloud are not built. Web build: 9.5 ms a frame in Emberfall. Not tested: hand play, balance
+  with shields, sound by ear, a physical controller. docs/screenshots still shows the old looks.

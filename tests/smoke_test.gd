@@ -24,6 +24,7 @@ func _initialize() -> void:
 	create_timer(1000.0, true, false, true).timeout.connect(func():  # a stuck await fails the test instead of hanging it
 		printerr("FAIL: smoke test timed out after: ", last_check)
 		quit(1))
+	Pad.settings_path = "user://smoke_settings_%d.cfg" % OS.get_process_id()  # never the player's own
 	dm = root.get_node("DialogueManager")
 	gs = root.get_node("GameState")
 	for id in ["CS-S01", "CS-S02", "CS-S03", "CS-S04", "CS-S05", "CS-S06", "CS-S07", "CS-S08", "CS-S08_RETURN", "CS-S09",
@@ -53,6 +54,8 @@ func _initialize() -> void:
 		await _test_title()
 		await _test_pad()
 		await _test_mechanics()
+		await _test_upgrades()
+		await _test_restart()
 		print("SMOKE FAILED" if failed else "SMOKE OK")
 		quit(1 if failed else 0)
 		return
@@ -240,6 +243,8 @@ func _initialize() -> void:
 	await _test_title()
 	await _test_pad()
 	await _test_mechanics()
+	await _test_upgrades()
+	await _test_restart()
 	await _test_losing()
 	await _test_snooze_losing()
 	await _porcelain_bridge()
@@ -913,6 +918,21 @@ func _check_audio() -> void:
 	_check(audio.play_voice("res://audio/voices/nope.mp3") == 0.0, "a missing clip is silent")
 	audio.play_music("no_such_track")
 	audio.stop_music(0.1)
+	for id in dm.data:  # a line without a recording is never silent
+		for node in dm.data[id].get("nodes", {}).values():
+			if node.get("speaker", "") != "":
+				_check(audio.speech_of(node["speaker"])[0] > 0, "a voice for " + node["speaker"])
+	audio.babble_line("Amoras", "Where are we?", 1.0)
+	_check(audio.saying != "", "a missing clip becomes speech sounds")
+	_check(audio._syllable(audio.speech_of("Pip"), 750.0).data != audio._syllable(audio.speech_of("Marrow"), 750.0).data, "speakers differ")
+	audio.stop_voice()
+	_check(audio.saying == "", "advancing stops them")
+	for key in audio.AREAS:
+		for part in ["bed", "sting", "detail"]:
+			if audio.AREAS[key].has(part):
+				var sound: String = audio.AREAS[key][part]
+				_check(audio.SOUNDS.has(sound) or audio.FILES.has(sound), "%s has its %s" % [key, part])
+		_check(ResourceLoader.exists("res://audio/music/%s.wav" % audio.AREAS[key]["music"]), "music for " + key)
 
 
 func _check(ok: bool, what: String) -> void:
@@ -1061,6 +1081,7 @@ func _test_mechanics() -> void:
 	_check(a.max_hp == 120.0 and m.max_hp == 80.0, "health: Amoras 120, Momoras 80")
 
 	a.body.rotation.y = 0.0  # facing +Z, at Tallow
+	t.armor = 0.0  # her shield is checked in _test_upgrades
 	a.do_action("light")
 	await _frames(20)
 	_check(is_equal_approx(t.hp, t.max_hp - 7.0), "Amoras jab hits Tallow for 7 (hp %s)" % t.hp)
@@ -1144,6 +1165,167 @@ func _test_mechanics() -> void:
 	m.do_action("swap")
 	_check(a.controlled and not m.controlled, "and back")
 	arena.free()
+
+
+## Shields, mending, sparks, the shop, the swap's safe moment, zoom and changed buttons.
+func _test_upgrades() -> void:
+	gs.reset()
+	var arena := Node3D.new()
+	root.add_child(arena)
+	var floor_body := StaticBody3D.new()
+	var floor_shape := CollisionShape3D.new()
+	floor_shape.shape = WorldBoundaryShape3D.new()
+	floor_body.add_child(floor_shape)
+	arena.add_child(floor_body)
+	var a := _brother(arena, "Amoras", Vector3.ZERO)
+	var m := _brother(arena, "Momoras", Vector3(3, 0, 0))
+	a.partner = m
+	m.partner = a
+	m.controlled = false
+	var audio := root.get_node("AudioManager")
+	audio.area = "porcelain"
+	audio.area_music(0.1)
+	var p := _enemy(arena, "Pallid", Vector3(0, 0, 9))
+	var q := _enemy(arena, "Hollow Keeper", Vector3(6, 0, 12))
+	var fight := Combat.new([a, m], [p, q])
+	arena.add_child(fight)
+	await physics_frame
+	for e in [p, q]:
+		e.cooldown = 9999.0
+	m.ai_cooldown = 9999.0
+	_check(audio.music_name == "fight_theme", "a fight has its own music: " + audio.music_name)
+	_check(fight.boss == q and fight.boss_bar.size() == 4, "a boss gets the big bar")
+
+	a.hurt(20.0)
+	_check(is_equal_approx(a.hp, 110.0) and is_equal_approx(a.shield, 30.0), "the shield takes half (hp %s, shield %s)" % [a.hp, a.shield])
+	a.shield = 2.0
+	a.hurt(20.0)
+	_check(is_equal_approx(a.hp, 92.0) and a.shield == 0.0, "and no more than it has (hp %s)" % a.hp)
+	p.take_hit(m, {"dmg": 10.0, "knock": 0.0})
+	_check(is_equal_approx(p.hp, p.max_hp - 5.0) and is_equal_approx(p.armor, 3.0), "enemies' shields too")
+	await _frames(60)
+	_check(a.hp == 92.0 and not a.mending, "no mending right after a hit")
+	a.calm = 10.0
+	await _frames(30)
+	_check(a.mending and a.hp > 92.0 and a.shield > 0.0, "left in peace he mends")
+	var mended := a.hp
+	a.drain(1.0)
+	await _frames(5)
+	_check(a.hp < mended and not a.mending, "a hit stops it")
+
+	_check(gs.coins == 0 and not gs.buy("mend"), "nothing is free")
+	p.take_hit(m, {"dmg": 99.0})
+	_check(p.is_out() and gs.coins == 5, "a beaten Pallid pays 5 (%d)" % gs.coins)
+	p.pay_out()
+	_check(gs.coins == 5, "once")
+	gs.coins = 42
+	_check(gs.buy("health") and gs.coins == 12 and a.max_hp == 130.0 and m.max_hp == 90.0, "bigger hearts, for both")
+	_check(not gs.buy("health") and gs.coins == 12, "the next one costs more")
+	_check(gs.buy("tea") and gs.tea == 1 and gs.coins == 0, "tea")
+	a.hp = 10.0
+	a.do_action("heal")
+	_check(is_equal_approx(a.hp, 75.0) and gs.tea == 0, "tea gives half the health back (%s)" % a.hp)
+
+	a.do_action("swap")
+	_check(m.controlled and m.safe_for > 0.0 and m.take_hit(q, {"dmg": 10.0}) == "dodged", "nothing hits you in the middle of a swap")
+	await _frames(50)
+	_check(m.can_move() and m.take_hit(q, {"dmg": 10.0}) == "hit", "it wears off and leaves you in control")
+
+	var far: float = m.arm.spring_length
+	for i in 40:
+		Pad.zoom_by(0.12)
+	await _frames(60)
+	_check(Pad.zoom == 1.7 and m.arm.spring_length > far + 2.0, "zooming out has an end")
+	Pad.zoom = 1.0
+	fight.finish(true)
+	await process_frame
+	_check(gs.coins == 50, "a boss that never falls still pays (%d)" % gs.coins)
+	_check(audio.music_name == "porcelain_theme", "the area's music comes back: " + audio.music_name)
+	var kept: Dictionary = JSON.parse_string(JSON.stringify(gs.snapshot(6)))
+	gs.reset()
+	_check(gs.coins == 0 and gs.upgrades["health"] == 0, "a new game starts with nothing")
+	gs.restore(kept)
+	_check(gs.coins == 50 and gs.upgrades["health"] == 1, "sparks and upgrades survive the save file")
+	arena.free()
+
+	Pad.using = false
+	Pad.rebind("keys", "surge", "key:%d" % KEY_L)
+	var press := InputEventKey.new()
+	press.physical_keycode = KEY_L
+	press.pressed = true
+	_check(press.is_action_pressed("fight_surge") and not press.is_action_pressed("fight_special"), "a changed key does the new move")
+	_check(Pad.text("[U]  Special, [L]") == "[L]  Special, [U]", "prompts follow, and the two traded places: " + Pad.text("[U]  Special, [L]"))
+	Pad.load_binds({"keys": {"light": "key:%d" % KEY_K, "nonsense": 4}})
+	_check(Pad.binds["keys"].is_empty(), "a damaged file can't put two moves on one key")
+	Pad.load_binds({})
+	Pad.invert_y = true
+	_check(Pad.turned(Vector2(1, 1)).y < 0.0, "inverted camera")
+	Pad.invert_y = false
+	gs.reset()
+
+
+## Restart area, and changing a button through the real Controls page.
+func _test_restart() -> void:
+	var main := _main_at("porcelain")
+	gs.flags["from_before"] = true
+	gs.coins = 20
+	await _until(func(): return not gs.entry.is_empty() and main.index == 6 and dm.is_active(), 900)
+	_check(main.current.interactables.has("stall"), "a kettle to rest at")
+	_check(main.current.amoras_body.global_position.distance_to(main.current.START) < 1.0, "the walk in ends at the start")
+	gs.entry["flags"]["from_before"] = true
+	gs.entry["coins"] = 20
+	gs.flags["squeaked"] = true
+	gs.coins = 3
+	main.menu._pause_page()
+	main.menu._restart_page()
+	_check(paused and not gs.flags.is_empty(), "it asks first")
+	main.menu.close()
+	main.restart_area()
+	main.free()
+	await process_frame
+	main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await _until(func(): return main.index == 6 and dm.is_active(), 900)
+	_check(gs.flags.get("from_before") == true and not gs.flags.has("squeaked") and gs.coins == 20, "restart: this area undone, the rest kept")
+	_check(main.index == 6 and gs.pending.is_empty() and not main.menu.is_open(), "straight back in, no title")
+	dm.stop()
+
+	main.menu._controls()
+	main.menu._controls("pad", "dodge")
+	await _frames(3)
+	await _pad_tap(0, JOY_BUTTON_A)
+	_check(main.menu.capturing.size() == 3, "A on a binding waits for the new button")
+	await _pad_tap(0, JOY_BUTTON_X)
+	_check(main.menu.capturing.is_empty() and Pad.bound("pad", "dodge") == ["joy:2"] and Pad.bound("pad", "light") == ["joy:1"], "dodge is on X now, light on B")
+	Pad.load_binds({})
+	main.menu._settings()
+	main.menu.shop()
+	var mid_move: CharacterRig = main.current.amoras_body.visual
+	mid_move.pose("guard")
+	main.current.redress()
+	await _frames(3)
+	_check(main.current.amoras_body.visual == mid_move, "no change of clothes in the middle of a move")
+	mid_move.relax()
+	await _until(func(): return main.current.amoras_body.visual != mid_move, 60)
+	_check(main.current.amoras_body.visual != mid_move and main.current.amoras_body.visual.posed == "", "changed once he is idle again")
+	for id in CharacterLooks.OUTFITS:
+		CharacterLooks.outfit = id
+		var old_sword: Node3D = main.current.amoras_body.visual.weapon
+		main.current.redress()
+		var rig: CharacterRig = main.current.amoras_body.visual
+		_check(rig.is_inside_tree() and rig == main.current.rig_of(main.current.brothers["Amoras"]) and rig.weapon != old_sword and rig.weapon != null, "wears " + id)
+	main.menu._outfits()
+	main.menu._save_settings()
+	CharacterLooks.outfit = "adventurers"
+	main.menu._ready()
+	_check(CharacterLooks.outfit == "legends", "the outfit is remembered")
+	CharacterLooks.outfit = "adventurers"
+	main.menu.close()
+	main.free()
+	dm.stop()
+	await process_frame
+	DirAccess.remove_absolute(Pad.settings_path)
+	gs.reset()
 
 
 ## The title menu: chapters, the save file and Continue. Uses its own save file, never the player's.

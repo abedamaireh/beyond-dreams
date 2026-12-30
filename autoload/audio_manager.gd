@@ -14,6 +14,16 @@ const REPEAT_MS := 35   # the same sound twice this close together is just loude
 const SOUNDS := {
 	"click": {"len": 0.06, "noise": 0.25, "cut": [2500, 900], "tone": 0.3, "hz": [420, 300], "attack": 0.05, "curve": 3.0},
 	"chime": {"len": 1.1, "noise": 0.0, "cut": [800, 800], "tone": 0.22, "hz": [523, 523], "also": [1.5, 2.0, 3.01], "attack": 0.02, "curve": 3.5},
+	"hover": {"len": 0.05, "noise": 0.1, "cut": [3000, 1500], "tone": 0.22, "hz": [620, 700], "attack": 0.1, "curve": 3.0},
+	"confirm": {"len": 0.28, "noise": 0.05, "cut": [2500, 900], "tone": 0.35, "hz": [523, 784], "also": [2.0], "attack": 0.03, "curve": 2.5},
+	"jump": {"len": 0.2, "noise": 0.4, "cut": [500, 1500], "tone": 0.25, "hz": [170, 330], "attack": 0.1, "curve": 2.2},
+	"coin": {"len": 0.5, "noise": 0.0, "cut": [800, 800], "tone": 0.3, "hz": [1175, 1180], "also": [1.5, 2.0], "attack": 0.01, "curve": 4.0},
+	"buy": {"len": 0.7, "noise": 0.0, "cut": [800, 800], "tone": 0.35, "hz": [523, 1047], "also": [1.25, 1.5], "attack": 0.02, "curve": 2.5},
+	"heal": {"len": 0.9, "noise": 0.12, "cut": [900, 2400], "tone": 0.3, "hz": [392, 587], "also": [1.5], "attack": 0.3, "curve": 1.8},
+	"swap": {"len": 0.35, "noise": 0.6, "cut": [700, 4200], "tone": 0.25, "hz": [260, 620], "attack": 0.25, "curve": 2.0, "crackle": 0.3},
+	"down": {"len": 0.9, "noise": 0.45, "cut": [900, 90], "tone": 0.6, "hz": [190, 45], "attack": 0.01, "curve": 2.0},
+	"shield_break": {"len": 0.45, "noise": 0.6, "cut": [6000, 900], "tone": 0.3, "hz": [980, 420], "also": [1.41, 2.7], "attack": 0.005, "curve": 3.5},
+	"clang": {"len": 0.8, "noise": 0.4, "cut": [2600, 500], "tone": 0.5, "hz": [147, 140], "also": [2.4, 3.0], "attack": 0.01, "curve": 3.0},
 	"footstep": {"len": 0.11, "noise": 0.5, "cut": [900, 250], "tone": 0.18, "hz": [95, 60], "attack": 0.05, "curve": 3.0},
 	"whoosh": {"len": 0.24, "noise": 0.75, "cut": [500, 1700], "tone": 0.0, "hz": [100, 100], "attack": 0.45, "curve": 1.6},
 	"sword": {"len": 0.28, "noise": 0.75, "cut": [1200, 3600], "tone": 0.03, "hz": [1900, 1500], "attack": 0.35, "curve": 2.0},
@@ -41,10 +51,37 @@ const FILES := {
 	"thunderclap": ["thunderclap"], "static": ["static_burst"], "latch": ["latch_jump"], "latch_throw": ["latch_throw"],
 	"drain": ["greyout_drain"], "awaken": ["awakening_burst"], "wind": ["ambient_dream_wind"],
 	"kettle": ["ambient_kettle"], "bell": ["bell_hum"], "scythe": ["boss_scythe"], "gas": ["boss_sleep_gas"],
+	"bed_emberfall": ["bed_emberfall"], "bed_snooze": ["bed_snooze"], "bed_porcelain": ["bed_porcelain"], "bed_bell": ["bed_bell"], "bed_spire": ["bed_spire"],
+	"sting_emberfall": ["sting_emberfall"], "sting_snooze": ["sting_snooze"], "sting_porcelain": ["sting_porcelain"], "sting_bell": ["sting_bell"], "sting_spire": ["sting_spire"],
+	"detail_emberfall": ["detail_emberfall"], "detail_snooze": ["detail_snooze"], "detail_porcelain": ["detail_porcelain"], "detail_bell": ["detail_bell"], "detail_spire": ["detail_spire"],
 }
-const FALLBACK := {"confirm": "click", "sword_hit": "hit", "spear_hit": "hit", "latch_throw": "whoosh",
-	"ignite": "awaken", "hum": "static", "scythe": "sword", "gas": "drain"}  # "hover", "kettle", "bell": silent
-const LOOPED := ["wind", "room"]
+const FALLBACK := {"sword_hit": "hit", "spear_hit": "hit", "latch_throw": "whoosh",
+	"ignite": "awaken", "hum": "static", "scythe": "sword", "gas": "drain", "kettle": "detail_emberfall", "bell": "detail_bell",
+	"bed_emberfall": "wind", "bed_snooze": "wind", "bed_porcelain": "wind", "bed_bell": "wind", "bed_spire": "wind",
+	"sting_emberfall": "chime", "sting_snooze": "chime", "sting_porcelain": "chime", "sting_bell": "chime", "sting_spire": "chime"}
+const LOOPED := ["wind", "room", "bed_emberfall", "bed_snooze", "bed_porcelain", "bed_bell", "bed_spire"]
+## Each set's sound: the bed under it, its music, the sting (arriving, new objective), and a detail heard now and then.
+const AREAS := {
+	"real": {"bed": "room", "music": "prologue_real_world_theme"},
+	"dream": {"bed": "wind", "music": "beyond_dreams_theme"},
+	"emberfall": {"bed": "bed_emberfall", "music": "emberfall_snooze_theme", "sting": "sting_emberfall", "detail": "detail_emberfall"},
+	"snooze_fields": {"bed": "bed_snooze", "music": "snooze_theme", "sting": "sting_snooze", "detail": "detail_snooze"},
+	"porcelain": {"bed": "bed_porcelain", "music": "porcelain_theme", "sting": "sting_porcelain", "detail": "detail_porcelain"},
+	"bell": {"bed": "bed_bell", "music": "bell_theme", "sting": "sting_bell", "detail": "detail_bell"},
+	"spire": {"bed": "bed_spire", "music": "spire_theme", "sting": "sting_spire", "detail": "detail_spire"},
+	"ending": {"bed": "room", "music": "finale_theme"},
+}
+## No file for a track: play this one instead. If that is missing too, a drone made in code.
+const MUSIC_FALLBACK := {"fight_theme": "boss_theme", "boss_theme": "fight_theme", "snooze_theme": "emberfall_snooze_theme",
+	"porcelain_theme": "emberfall_snooze_theme", "bell_theme": "emberfall_snooze_theme", "spire_theme": "beyond_dreams_theme"}
+const DRONE := {"len": 4.0, "noise": 0.08, "cut": [200, 200], "tone": 0.4, "hz": [110, 110], "also": [1.5, 2.0], "loop": true}
+## How people sound when a line has no recording: pitch (Hz), seconds per syllable, breath, crackle.
+const SPEECH := {
+	"Amoras": [172, 0.075, 0.05], "Momoras": [118, 0.105, 0.03], "The Collector": [92, 0.165, 0.35], "Pip": [335, 0.07, 0.05],
+	"Auntie Antenna": [214, 0.09, 0.08, 0.25], "Tallow": [262, 0.075, 0.04], "Sir Napsalot": [80, 0.15, 0.2], "Marrow": [106, 0.125, 0.12],
+	"Drowseman": [62, 0.2, 0.4], "Juniper": [236, 0.085, 0.1, 0.6], "Chip": [430, 0.065, 0.02], "Lantern-Witch": [186, 0.125, 0.3],
+	"Porcelain Queen": [248, 0.115, 0.1], "Hollow Keeper": [55, 0.22, 0.3], "Old Kettler": [97, 0.13, 0.18], "Wren": [203, 0.09, 0.06],
+}
 const MUSIC_DB := -12.0
 const DUCK_DB := -22.0  # music while somebody is talking
 
@@ -60,6 +97,15 @@ var next_voice := 0
 var last_played := {}
 var bed: AudioStreamPlayer   # the ambience under everything
 var bed_name := ""
+var area := ""
+var detail_in := 20.0        # seconds until the area's detail is heard again
+var babble: AudioStreamPlayer   # speech made in code
+var syllables := {}          # speaker -> [three vowels]
+var saying := ""             # the line being babbled
+var saying_who := ""
+var said := 0.0              # seconds into it
+var saying_for := 0.0        # how long it takes to type
+var next_syllable := 0.0
 
 
 func _ready() -> void:
@@ -83,6 +129,10 @@ func _ready() -> void:
 	voice.bus = "Voice"
 	voice.finished.connect(_duck.bind(false))
 	add_child(voice)
+	babble = AudioStreamPlayer.new()
+	babble.bus = "Voice"
+	babble.volume_db = -11.0
+	add_child(babble)
 	var names := SOUNDS.keys()
 	names.append_array(FILES.keys().filter(func(n): return not SOUNDS.has(n)))
 	for sound in names:  # one per frame, so the game's first frame isn't held up
@@ -112,12 +162,46 @@ func play_sfx(sound: String, volume_db := 0.0, pitch := 1.0) -> void:
 	v.play()
 
 
+func _process(delta: float) -> void:
+	if get_tree().paused:
+		return
+	_speak(delta)
+	detail_in -= delta
+	if detail_in <= 0.0:
+		detail_in = randf_range(14.0, 30.0)
+		if not DialogueManager.is_active() and AREAS.get(area, {}).has("detail"):
+			play_sfx(AREAS[area]["detail"], -13.0, randf_range(0.94, 1.06))
+
+
+## Entering a set: its bed, its music and its sting.
+func enter_area(key: String) -> void:
+	area = key
+	detail_in = randf_range(8.0, 16.0)
+	ambience(AREAS[key]["bed"])
+	play_music(AREAS[key]["music"])
+	if AREAS[key].has("sting"):
+		play_sfx(AREAS[key]["sting"], -5.0)
+
+
+## A new objective, in the area's own voice.
+func objective_sting() -> void:
+	play_sfx(AREAS.get(area, {}).get("sting", "chime"), -11.0)
+
+
+## Back to exploring, after a fight.
+func area_music(fade_time := 3.0) -> void:
+	if AREAS.has(area):
+		play_music(AREAS[area]["music"], fade_time)
+
+
 ## The quiet loop under a scene: "wind" in the dream, "room" in the real world.
 func ambience(sound: String) -> void:
 	if sound == bed_name:
 		return
 	bed_name = sound
 	bed.stop()
+	if not streams.has(sound):
+		sound = FALLBACK.get(sound, "")
 	if streams.has(sound):
 		bed.stream = streams[sound][0]
 		bed.play()
@@ -134,7 +218,86 @@ func play_voice(clip_path: String) -> float:
 	return voice.stream.get_length()
 
 
+## A line with no recording: soft syllables in the speaker's own pitch for as long as it takes to type.
+func babble_line(who: String, line: String, seconds: float) -> void:
+	hush()
+	if who == "" or line == "" or DialogueManager.skipping:
+		return
+	saying_who = who
+	saying = line
+	said = 0.0
+	saying_for = maxf(seconds, 0.01)
+	next_syllable = 0.0
+	_duck(true)
+
+
+## The line is fully on screen: the made-up voice stops (a recording plays on).
+func hush() -> void:
+	if saying != "":
+		saying = ""
+		_duck(false)
+
+
+func _speak(delta: float) -> void:
+	if saying == "":
+		return
+	said += delta
+	if said >= saying_for:
+		hush()
+		return
+	if said < next_syllable:
+		return
+	var how := speech_of(saying_who)
+	next_syllable = said + float(how[1])
+	var letter := saying[mini(int(said / saying_for * saying.length()), saying.length() - 1)].to_lower()
+	if letter in " .,!?-:;\"'()[]":
+		return  # a breath between words
+	if not syllables.has(saying_who):
+		syllables[saying_who] = [_syllable(how, 750.0), _syllable(how, 480.0), _syllable(how, 1150.0)]
+	babble.stream = syllables[saying_who][letter.unicode_at(0) % 3]
+	babble.pitch_scale = 0.93 + 0.022 * (letter.unicode_at(0) % 7) + (0.12 if saying.ends_with("?") and said > saying_for * 0.75 else 0.0)
+	babble.play()
+
+
+## Anyone not in the list still gets a voice of their own, from their name.
+func speech_of(who: String) -> Array:
+	return SPEECH.get(who, [130 + absi(who.hash()) % 190, 0.09, 0.08])
+
+
+## One vowel: a soft buzz whose overtones are loudest round `formant` Hz.
+func _syllable(how: Array, formant: float) -> AudioStreamWAV:
+	var hz: float = how[0]
+	var n := int(clampf(float(how[1]) * 1.15, 0.08, 0.2) * RATE)
+	var amps: Array[float] = []
+	var total := 0.0
+	for p in range(1, 9):
+		amps.append((1.0 / p) * (0.35 + 2.0 * exp(-pow((p * hz - formant) / 320.0, 2.0))))
+		total += amps[-1]
+	var bytes := PackedByteArray()
+	bytes.resize(n * 2)
+	var phase := 0.0
+	var breath := 0.0
+	var gate := 1.0
+	for i in n:
+		var t := float(i) / n
+		phase += TAU * hz * (1.04 - 0.09 * t) / RATE
+		var s := 0.0
+		for p in amps.size():
+			s += sin(phase * (p + 1)) * amps[p]
+		breath += (randf_range(-1.0, 1.0) - breath) * 0.3
+		if how.size() > 3 and i % 70 == 0:
+			gate = 0.25 if randf() < how[3] else 1.0
+		s = (s / total * 1.5 + breath * float(how[2])) * gate * minf(t * 7.0, 1.0) * pow(1.0 - t, 1.2)
+		bytes.encode_s16(i * 2, int(clampf(s, -1.0, 1.0) * 26000.0))
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = RATE
+	wav.data = bytes
+	return wav
+
+
 func stop_voice() -> void:
+	hush()
 	if voice.playing:
 		voice.stop()
 		_duck(false)
@@ -152,10 +315,13 @@ func play_music(track: String, fade_time := 1.5) -> void:
 	music_name = track
 	var path := _find("res://audio/music/" + track)
 	if path == "":
+		path = _find("res://audio/music/" + MUSIC_FALLBACK.get(track, track))
+	var made := path == "" and MUSIC_FALLBACK.has(track)
+	if path == "" and not made:
 		return
 	music = AudioStreamPlayer.new()
 	music.bus = "Music"
-	music.stream = _looped(load(path))
+	music.stream = _make(DRONE) if made else _looped(load(path))
 	music.volume_db = -40.0
 	add_child(music)
 	music.play()

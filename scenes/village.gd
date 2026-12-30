@@ -114,7 +114,7 @@ static func _props(town: PrologueScene) -> void:
 		for x in [-0.7, 0.7]:
 			k.box(Vector3(0.1, 0.45, 0.44), at + b * Vector3(x, 0.22, 0), wood.darkened(0.2), Vector3(0, bench[1], 0))
 	# Strings of little lights across the roads.
-	for span in [[Vector3(-4, 3.6, 22), Vector3(5, 3.6, 22)], [Vector3(14, 3.6, 6), Vector3(14, 3.6, 14)], [Vector3(-14, 3.6, -6), Vector3(-12, 3.6, 2)]]:
+	for span in [[Vector3(-4, 6.0, 22), Vector3(5, 6.0, 22)], [Vector3(14, 3.6, 6), Vector3(14, 3.6, 14)], [Vector3(-14, 3.6, -6), Vector3(-12, 3.6, 2)]]:
 		var a: Vector3 = span[0]
 		var z: Vector3 = span[1]
 		for end in [a, z]:

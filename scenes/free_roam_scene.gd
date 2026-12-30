@@ -3,6 +3,9 @@ extends PrologueScene
 ## A set you walk around in as the brothers: both fighters, the [E] prompt, the dialogue camera, the respawn
 ## fader, the OPTIONAL card and the fight ring. Scenes override prompt_for(id) and interact(id).
 
+signal shop_wanted  # someone sat down at the kettle
+
+const FighterBars := preload("res://ui/fighter_bars.gd")
 const TALK_RANGE := 2.8
 
 var player: Brother      # whichever brother you control right now
@@ -28,12 +31,14 @@ var prompt: Label
 var optional_box: PanelContainer
 var optional_label: Label
 var arena_ring: StaticBody3D  # invisible ring that keeps a fight in its clearing
+var coin_box: Label
 var retry_id := ""  # the line said after a lost fight
 
 
 ## A slow wide look over the land on arrival. E / Space / click skips it.
 func vista_pan(from: Vector3, from_look: Vector3, to: Vector3, to_look: Vector3, seconds := 5.0) -> void:
 	touring = true
+	Pad.zoom = 1.0
 	letterbox.emit(true)
 	amoras_body.frozen = true
 	momoras_body.frozen = true
@@ -50,9 +55,31 @@ func vista_pan(from: Vector3, from_look: Vector3, to: Vector3, to_look: Vector3,
 		camera_tween.kill()
 	move_camera(to, to_look, 0.0)
 	camera.fov = 50
-	touring = false
+	await _walk_in(Vector3(0, 0, 5.5))
 	_skip = false
 	DialogueManager.cutscene(false)
+
+
+## The brothers walk up to where they stand now from `entry` away, seen from behind. Nobody can be left half way:
+## the walk is a tween, and skipping it puts them at its end.
+func _walk_in(entry: Vector3, seconds := 2.2) -> void:
+	touring = true
+	var walk := create_tween().set_parallel()
+	for b in [amoras_body, momoras_body]:
+		var to: Vector3 = b.global_position
+		b.frozen = true
+		b.body.rotation.y = atan2(-entry.x, -entry.z)
+		b.global_position = to + entry
+		walk.tween_property(b, "global_position:x", to.x, seconds)
+		walk.tween_property(b, "global_position:z", to.z, seconds)
+	var goal: Vector3 = amoras_body.global_position - entry
+	shot(goal + entry * 1.5 + Vector3(1.9, 2.3, 0), goal + Vector3(0.6, 1.1, 0) - entry * 0.4, 1.6, seconds)
+	while walk.is_valid() and walk.is_running():
+		if _skip or DialogueManager.skipping:
+			walk.custom_step(60.0)
+		await get_tree().process_frame
+	hold_shot = false
+	touring = false
 
 
 ## What the [E] prompt says for an interactable right now, or "" if there's nothing to do there.
@@ -67,7 +94,7 @@ func interact(_id: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if touring:
 		if (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_E, KEY_SPACE, KEY_ENTER]) \
-				or (event is InputEventMouseButton and event.pressed) or Pad.pressed(event, JOY_BUTTON_A):
+				or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or Pad.pressed(event, JOY_BUTTON_A):
 			_skip = true
 			get_viewport().set_input_as_handled()
 		return
@@ -76,7 +103,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if asked and nearest != "" and not DialogueManager.is_active():
 		get_viewport().set_input_as_handled()  # so the same press doesn't also skip the first line
 		player.thawed_at = Time.get_ticks_msec()  # the same button jumps
-		interact(nearest)
+		if nearest == "stall":
+			Fx.sfx("kettle", -8.0)
+			shop_wanted.emit()
+		else:
+			interact(nearest)
 
 
 ## Call every frame: finds the closest thing to interact with and shows the prompt.
@@ -87,7 +118,7 @@ func update_prompt() -> void:
 	if not DialogueManager.is_active() and fight == null and free_roam and not touring:
 		var best := TALK_RANGE
 		for id in interactables:
-			if prompt_for(id) == "":
+			if _prompt(id) == "":
 				continue
 			var d := _flat_distance(player.global_position, interactables[id].global_position)
 			if d < best:
@@ -95,7 +126,52 @@ func update_prompt() -> void:
 				nearest = id
 	prompt_panel.visible = nearest != ""
 	if nearest != "":
-		prompt.text = Pad.text("[E]  " + prompt_for(nearest))
+		prompt.text = Pad.text("[E]  " + _prompt(nearest))
+	coin_box.text = "Sparks  %d" % GameState.coins
+	coin_box.visible = free_roam and not touring and not DialogueManager.is_active()
+
+
+func _prompt(id: String) -> String:
+	return "Warm up at the kettle" if id == "stall" else prompt_for(id)
+
+
+## A kettle over a small fire with a bench beside it: where sparks are spent (ui/menu.gd shows the shop).
+func stall(at: Vector3) -> void:
+	var root := Node3D.new()
+	root.position = at
+	add_child(root)
+	var k := MeshKit.new()
+	var wood := Color("7a5238")
+	var copper := Color("c9743f")
+	for i in 7:
+		var a := TAU * i / 7.0
+		k.ball(Vector3(0.13, 0.09, 0.13), Vector3(sin(a) * 0.42, 0.06, cos(a) * 0.42), Color("8d8790"), Vector3(0, i * 40, 0), 0.0, 7)
+	for i in 3:
+		var a := TAU * i / 3.0
+		var foot := Vector3(sin(a) * 0.62, 0, cos(a) * 0.62)
+		k.limb(foot, Vector3(0, 1.55, 0), 0.035, 0.03, wood)
+		k.limb(Vector3(sin(a + 0.5) * 0.3, 0.05, cos(a + 0.5) * 0.3), Vector3(-sin(a + 0.5) * 0.1, 0.16, -cos(a + 0.5) * 0.1), 0.05, 0.045, wood.darkened(0.2))
+	k.cone(Vector3(0, 0.1, 0), Vector3(0, 0.55, 0), 0.17, Color("ff9a3d"), 0.8)
+	k.cone(Vector3(0.08, 0.1, 0.04), Vector3(0.12, 0.38, 0.06), 0.1, Color("ffd27a"), 0.9)
+	k.limb(Vector3(0, 1.5, 0), Vector3(0, 1.12, 0), 0.012, 0.012, Color("3a2c30"))
+	k.ball(Vector3(0.24, 0.19, 0.24), Vector3(0, 0.86, 0), copper)
+	k.ball(Vector3(0.12, 0.05, 0.12), Vector3(0, 1.03, 0), copper.lightened(0.2))
+	k.limb(Vector3(0.18, 0.84, 0), Vector3(0.38, 1.0, 0), 0.05, 0.025, copper)
+	k.box(Vector3(0.42, 0.09, 1.2), Vector3(1.15, 0.42, 0), wood.lightened(0.1))  # the bench, a mug on it
+	for z in [-0.45, 0.45]:
+		k.box(Vector3(0.34, 0.4, 0.1), Vector3(1.15, 0.2, z), wood)
+	k.tube(0.06, 0.05, 0.12, Vector3(1.15, 0.53, 0.25), Color("e9dcc4"))
+	k.build(MeshKit.toon(), root)
+	var glow := OmniLight3D.new()
+	glow.light_color = Color("ffb066")
+	glow.light_energy = 0.9
+	glow.omni_range = 4.5
+	glow.position.y = 0.6
+	root.add_child(glow)
+	var block := CylinderShape3D.new()
+	block.radius = 0.6
+	solid(block, at + Vector3(0, 1, 0))
+	interactables["stall"] = root
 
 
 func build_brothers(amoras_at: Vector3, momoras_at: Vector3) -> void:
@@ -114,6 +190,17 @@ func _build_ui() -> void:
 	var ui := CanvasLayer.new()
 	ui.layer = 6
 	add_child(ui)
+	ui.add_child(FighterBars.new(self))
+	coin_box = Label.new()
+	coin_box.add_theme_stylebox_override("normal", UiStyle.pill())
+	coin_box.add_theme_font_size_override("font_size", 18)
+	coin_box.add_theme_color_override("font_color", UiStyle.GOLD)
+	coin_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(coin_box)
+	coin_box.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	coin_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	coin_box.offset_right = -36
+	coin_box.offset_top = 24
 	prompt_panel = PanelContainer.new()
 	prompt_panel.add_theme_stylebox_override("panel", UiStyle.pill())
 	prompt_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -250,22 +337,32 @@ func latch_hint() -> String:
 	return ""
 
 
-## No game over: fade out, `clear` the fight away, both brothers back up at `at`, fade in.
-func respawn(at: Vector3, clear: Callable) -> void:
+## No game over: fade out, `clear` the fight away, both brothers back on their feet and walking up to `at` from
+## `entry` away while it fades back in.
+func respawn(at: Vector3, clear: Callable, entry := Vector3(0, 0, 4.5)) -> void:
+	DialogueManager.cutscene(true)
+	letterbox.emit(true)
 	await create_tween().tween_property(fader, "color:a", 1.0, 0.8).finished
 	clear.call()
 	GameState.retries += 1
 	_place(amoras_body, at, at + Vector3(0, 0, -4))
 	_place(momoras_body, at + Vector3(1.6, 0, 0.6), at + Vector3(0, 0, -4))
+	await DialogueManager.beat(0.4)
+	create_tween().tween_property(fader, "color:a", 0.0, 0.8)
+	await _walk_in(entry)
+	for b in [amoras_body, momoras_body]:
+		b.frozen = false
 	player.cam.make_current()
-	await get_tree().create_timer(0.4, false).timeout
-	await create_tween().tween_property(fader, "color:a", 0.0, 0.8).finished
+	_skip = false
+	DialogueManager.cutscene(false)
 	await _say(retry_id)
 
 
 ## On: letterbox, nobody moves, any fight waits, scene camera. Off: back to the player.
 func cutscene(on: bool) -> void:
 	free_roam = not on
+	if on:
+		Pad.zoom = 1.0
 	letterbox.emit(on)
 	amoras_body.frozen = on
 	momoras_body.frozen = on

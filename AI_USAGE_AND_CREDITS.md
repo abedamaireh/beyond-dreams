@@ -17,7 +17,7 @@ game should be and what to change.
 ### Text written by Claude rather than the team
 Disclosed so it is not mistaken for the team's writing: **most of Act 4 (The Bell)**, built from the team's story outline;
 a few retry lines, choice prompts, item cards and objectives in Acts 2, 3 and 6; the store screen text; and all interface
-text. `CLAUDE.md` lists them by act.
+text (including the kettle shop, the restart page and the outfit page). `CLAUDE.md` lists them by act.
 
 ## The prompt-to-play workflow
 1. The team designs a story beat (with DeepSeek) and writes the brief.
@@ -26,8 +26,9 @@ text. `CLAUDE.md` lists them by act.
 4. The next brief goes in. `CLAUDE.md` is the running record of every session, including what was not tested.
 
 ## Sound, art and fonts
-- Sound effects are synthesised in code (`autoload/audio_manager.gd`). Music is synthesised by `tests/make_music.py`.
+- Sound effects are synthesised in code (`autoload/audio_manager.gd`, and `tests/make_sounds.py` for each area's ambience). Music is synthesised by `tests/make_music.py`.
 - Characters, scenery and effects are built from primitives in code: no imported 3D models.
+- The brothers' six outfits follow a reference picture the team supplied; the models themselves are built in code.
 - Fonts: Inter and Droid Serif (licences in `fonts/LICENSES.txt`).
 
 ## Originality

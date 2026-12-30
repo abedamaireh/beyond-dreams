@@ -28,18 +28,17 @@ const MOVES := {
 		"surge": {"name": "Thunderclap", "pose": "thrust", "blade": true, "dmg": 35.0, "reach": 6.0, "arc": 70.0, "windup": 0.2, "recover": 0.4, "lunge": 16.0, "knock": 8.0, "break_guard": true, "thrust": true, "awakened": Color("9fd0ff")},
 	},
 }
-## Fight keys (InputMap actions, added at runtime). Mouse: left = light, right = heavy.
-const KEYS := {"light": [KEY_J], "heavy": [KEY_K], "special": [KEY_L], "grab": [KEY_I], "guard": [KEY_SHIFT],
-	"dodge": [KEY_O], "surge": [KEY_U], "heal": [KEY_H], "swap": [KEY_Q, KEY_TAB]}
-const PADS := {"light": JOY_BUTTON_X, "heavy": JOY_BUTTON_Y, "special": JOY_BUTTON_RIGHT_SHOULDER, "grab": JOY_BUTTON_A,
-	"dodge": JOY_BUTTON_B, "heal": JOY_BUTTON_DPAD_UP, "swap": JOY_BUTTON_LEFT_SHOULDER}
-const TRIGGERS := {"guard": JOY_AXIS_TRIGGER_LEFT, "surge": JOY_AXIS_TRIGGER_RIGHT}
 const BUFFER := 0.28       # a press this close to the end of the current move still counts
 const ALLY_DAMAGE := 0.7   # the AI brother hits softer, so the player's hits matter
 const LATCH_DPS := 4.0     # what a latched enemy does per second
 const PARRY_WINDOW := 0.25
 const DODGE_IFRAMES := 0.3
 const SURGE_COOLDOWN := 3.0
+const SHIELD := {"Amoras": 40.0, "Momoras": 30.0}
+const SHIELD_SHARE := 0.5   # of each hit the shield takes while there is any
+const CALM_SECONDS := 4.5   # without hitting or being hit before a brother starts to mend
+const MEND_SECONDS := 9.0   # from nothing to full
+const SWAP_SAFE := 0.6      # nothing can hit the brother you just swapped to
 
 var who := "Amoras"
 var partner: Brother
@@ -50,7 +49,16 @@ var combat: Node:          # the running Combat, or null outside a fight
 			visual.stance = "fight" if value else "idle"
 			visual.relax()
 var max_hp := 120.0
-var hp := 120.0
+var hp := 120.0:
+	set(value):
+		if value < hp:
+			calm = 0.0
+		hp = value
+var max_shield := 40.0
+var shield := 40.0
+var calm := 0.0            # seconds since the last blow, given or taken
+var mending := false
+var safe_for := 0.0        # after a swap
 var state := S.FREE
 var state_time := 0.0
 var stagger_time := 0.0
@@ -79,39 +87,21 @@ var in_air := false
 
 func _ready() -> void:
 	super()
-	add_actions()
-	max_hp = HP[who]
-	hp = max_hp
+	apply_upgrades(true)
+	get_node("/root/GameState").stats_changed.connect(apply_upgrades)
 	mash_rate = 0.45 if who == "Amoras" else 0.12
 	visual = body.get_node("Body")
 
 
-static func add_actions() -> void:
-	if InputMap.has_action("fight_light"):
-		return
-	for a in KEYS:
-		var action: String = "fight_" + a
-		InputMap.add_action(action)
-		for k in KEYS[a]:
-			var e := InputEventKey.new()
-			e.physical_keycode = k
-			InputMap.action_add_event(action, e)
-	for pair in [["fight_light", MOUSE_BUTTON_LEFT], ["fight_heavy", MOUSE_BUTTON_RIGHT]]:
-		var m := InputEventMouseButton.new()
-		m.button_index = pair[1]
-		InputMap.action_add_event(pair[0], m)
-	for a in PADS:
-		var b := InputEventJoypadButton.new()
-		b.device = -1  # any controller
-		b.button_index = PADS[a]
-		InputMap.action_add_event("fight_" + a, b)
-	for a in TRIGGERS:
-		var t := InputEventJoypadMotion.new()
-		t.device = -1
-		t.axis = TRIGGERS[a]
-		t.axis_value = 1.0
-		InputMap.action_add_event("fight_" + a, t)
-		InputMap.action_set_deadzone("fight_" + a, 0.4)
+## Maximum health and shield with what the kettle sold. `mend`: and full of both.
+func apply_upgrades(mend := false) -> void:
+	var bought: Dictionary = get_node("/root/GameState").upgrades
+	var more_hp: float = HP[who] + 10.0 * bought["health"] - max_hp
+	var more_shield: float = SHIELD[who] + 10.0 * bought["shield"] - max_shield
+	max_hp += more_hp
+	max_shield += more_shield
+	hp = max_hp if mend else minf(hp + maxf(more_hp, 0.0), max_hp)
+	shield = max_shield if mend else minf(shield + maxf(more_shield, 0.0), max_shield)
 
 
 ## In co-op Momoras is played on the second controller. He stays `controlled = false`: camera and prompts are player 1's.
@@ -141,11 +131,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE \
 			or (combat == null and event.button_mask & MOUSE_BUTTON_MASK_RIGHT)):
-		look(event.relative * 0.006)
+		look(Pad.turned(event.relative * 0.006))
 		return
-	for a in KEYS:
+	for z in [["zoom_in", -0.12], ["zoom_out", 0.12]]:
+		if event.is_action_pressed(z[0]) and controlled:
+			Pad.zoom_by(z[1])
+			get_viewport().set_input_as_handled()
+			return
+	for a in Pad.DEFAULTS["keys"]:
 		if event.is_action_pressed("fight_" + a):
-			if event is InputEventJoypadMotion and _trigger_held(event, a):
+			if event is InputEventJoypadMotion and _trigger_held(event):
 				return
 			if a == "swap" or combat != null:
 				get_viewport().set_input_as_handled()
@@ -155,8 +150,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## A trigger sends an event for every small movement: only the first one past the threshold is a press.
 static var _pulled := {}
-static func _trigger_held(event: InputEventJoypadMotion, a: String) -> bool:
-	var key := "%d %s" % [event.device, a]
+static func _trigger_held(event: InputEventJoypadMotion) -> bool:
+	var key := "%d %d" % [event.device, event.axis]
 	if _pulled.get(key, false):
 		return true
 	_pulled[key] = true
@@ -165,9 +160,7 @@ static func _trigger_held(event: InputEventJoypadMotion, a: String) -> bool:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadMotion and event.axis_value < 0.35:
-		for a in TRIGGERS:
-			if TRIGGERS[a] == event.axis:
-				_pulled.erase("%d %s" % [event.device, a])
+		_pulled.erase("%d %d" % [event.device, event.axis])
 
 
 func _physics_process(delta: float) -> void:
@@ -186,7 +179,7 @@ func _frame_fight(delta: float) -> void:
 		middle = ((partner.global_position - global_position) * 0.5).limit_length(5.0)
 	middle.y = 0.0
 	arm.position = arm.position.lerp(Vector3(0, 1.6, 0) + middle, minf(delta * 4.0, 1.0))
-	arm.spring_length = lerpf(arm.spring_length, cam_distance + middle.length() * 0.9, minf(delta * 4.0, 1.0))
+	arm.spring_length = lerpf(arm.spring_length, cam_distance * Pad.zoom + middle.length() * 0.9, minf(delta * 4.0, 1.0))
 	if combat == null or frozen or combat.paused() or Time.get_ticks_msec() - looked_at < 1500:
 		return
 	var foe := nearest_enemy(14.0)
@@ -245,6 +238,7 @@ func do_action(a: String) -> void:
 			return
 		if partner and not partner.is_out():
 			give_control_to(partner)
+			_tag(partner)
 		return
 	if combat == null:
 		return  # fight keys do nothing outside a fight
@@ -279,10 +273,49 @@ func do_action(a: String) -> void:
 			_dodge()
 
 
+## The swap you asked for: a streak from one brother to the other, his element flares, the camera punches in, and for
+## a moment nothing can hit him. (Control also changes hands without this: a latch, a knockout, player 2 leaving.)
+func _tag(to: Brother) -> void:
+	var color := Color("ff8a2a") if to.who == "Amoras" else Color("7fa8ff")
+	var world := get_parent()
+	var chest := Vector3(0, 1.0, 0)
+	to.safe_for = SWAP_SAFE
+	Fx.sfx("swap", -5.0, 0.9 if to.who == "Amoras" else 1.15)
+	Fx.afterimage(world, visual, Color(color, 0.45))
+	var gap := to.global_position - global_position
+	if gap.length() > 0.8:
+		Fx.pierce(world, global_position + chest, gap.normalized(), gap.length(), Color(color, 0.7), 0.07)
+	Fx.ring(world, to.global_position, color, 1.7, 0.35, to.who == "Momoras")
+	Fx.burst(world, to.global_position + chest, color, 1.6)
+	Fx.pop(world, to.global_position + chest, color, 2.5, 5.0, 0.3)
+	to.visual.flash()
+	if to.state == S.FREE:
+		to.visual.play([["dash", 0.2, 34.0]])
+		if to.combat:
+			to.push = to.forward() * 4.0
+	to.arm.spring_length = to.cam_distance * Pad.zoom * 0.74  # _frame_fight eases it back out
+	Pad.rumble(false, 0.2, 0.2, 0.08)
+
+
+## A flask from the kettle: half the health back, for whoever is standing.
+func _drink_tea() -> void:
+	var state_of_things: Node = get_node("/root/GameState")
+	if state_of_things.tea <= 0 or (hp >= max_hp and partner.hp >= partner.max_hp):
+		return
+	state_of_things.tea -= 1
+	for b in [self, partner]:
+		if not b.is_out():
+			b.hp = minf(b.hp + b.max_hp * 0.5, b.max_hp)
+			Fx.burst(get_parent(), b.global_position + Vector3(0, 1.0, 0), Color("ffcf8a"), 2.5)
+			Fx.ring(get_parent(), b.global_position, Color("ffcf8a"), 1.5, 0.6)
+	Fx.sfx("heal", -4.0)
+
+
 ## Marrow's Healing Dreamflower: one use, both brothers back to full.
 func _use_dreamflower() -> void:
 	var flags: Dictionary = get_node("/root/GameState").flags
 	if not flags.get("dreamflower", false):
+		_drink_tea()
 		return
 	flags["dreamflower"] = false
 	flags["dreamflower_used"] = true
@@ -311,6 +344,7 @@ func give_control_to(to: Brother) -> void:
 
 func _attack(key: String) -> void:
 	move = MOVES[who][key]
+	calm = 0.0
 	move_hit = false
 	go(S.ATTACK)
 	if key == "light" and MOVES[who].has("light2"):
@@ -442,7 +476,7 @@ func _dash() -> void:
 func take_hit(attacker: Node3D, hit: Dictionary) -> String:
 	if state == S.KO:
 		return "miss"
-	if state == S.DODGE and state_time < DODGE_IFRAMES:
+	if safe_for > 0.0 or (state == S.DODGE and state_time < DODGE_IFRAMES):
 		_spark(VisualSpec.color("combat.hit_spark", Color.WHITE))
 		return "dodged"
 	if state == S.PARRY and state_time < PARRY_WINDOW:
@@ -470,6 +504,14 @@ func take_hit(attacker: Node3D, hit: Dictionary) -> String:
 func hurt(dmg: float) -> void:
 	# No hard walls: every lost try in this area takes 15% off what hits you, down to 55%.
 	dmg *= 1.0 - 0.15 * mini(get_node("/root/GameState").retries, 3)
+	var taken := minf(shield, dmg * SHIELD_SHARE)
+	if taken > 0.0:
+		shield -= taken
+		dmg -= taken
+		_spark(Color("6fc8ff"))
+		if shield <= 0.0:
+			Fx.sfx("shield_break", -5.0)
+			Fx.ring(get_parent(), global_position, Color("6fc8ff"), 1.4, 0.3)
 	hp = maxf(hp - dmg, 0.0)
 	_squash()
 	visual.flash()
@@ -493,7 +535,7 @@ func drain(dmg: float) -> void:
 
 ## A Pallid landing on our back. False if we dodged it or can't be latched.
 func latch_on(enemy: Node3D) -> bool:
-	if state == S.KO or state == S.LATCHED or (state == S.DODGE and state_time < DODGE_IFRAMES):
+	if state == S.KO or state == S.LATCHED or safe_for > 0.0 or (state == S.DODGE and state_time < DODGE_IFRAMES):
 		return false
 	latcher = enemy
 	mash = 0.0
@@ -522,6 +564,8 @@ func release() -> void:
 
 func revive() -> void:
 	hp = max_hp
+	shield = max_shield
+	safe_for = 0.0
 	latcher = null
 	go(S.FREE)
 	visual.relax()
@@ -532,6 +576,7 @@ func revive() -> void:
 
 func _knock_out() -> void:
 	go(S.KO)
+	Fx.sfx("down", -3.0, 0.9)
 	if latcher:
 		latcher.thrown_off(null, 0.0)
 	visual.pose("down", 12.0)
@@ -553,6 +598,8 @@ func _tick(delta: float) -> void:
 	state_time += delta
 	combo_time -= delta
 	surge_wait -= delta
+	safe_for -= delta
+	_mend(delta)
 	drowsy -= delta
 	if combo_time <= 0.0:
 		next_light = "light"
@@ -604,6 +651,19 @@ func _tick(delta: float) -> void:
 					mash += mash_rate * delta
 					if mash >= 1.0:
 						break_free()
+
+
+## Left in peace, he gets his breath back.
+func _mend(delta: float) -> void:
+	calm += delta
+	var was := mending
+	mending = calm >= CALM_SECONDS and state not in [S.KO, S.LATCHED] and (hp < max_hp or shield < max_shield)
+	if not mending:
+		return
+	if not was and controlled:
+		Fx.sfx("heal", -14.0)
+	hp = minf(hp + max_hp / MEND_SECONDS * delta, max_hp)
+	shield = minf(shield + max_shield / MEND_SECONDS * delta, max_shield)
 
 
 func go(s: S) -> void:

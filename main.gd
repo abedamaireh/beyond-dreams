@@ -86,6 +86,9 @@ func _ready() -> void:
 	top_layer.add_child(fade)
 	_build_end_card(top_layer)
 	add_child(menu)
+	menu.restart.connect(func():
+		restart_area()
+		get_tree().reload_current_scene())
 
 	GameState.objective_changed.connect(_on_objective_changed)
 	DialogueManager.started.connect(func(_id): _letterbox(true))
@@ -96,7 +99,13 @@ func _ready() -> void:
 		var at := SCENES.find("res://scenes/%s.tscn" % from)
 		if at >= 0:
 			index = at - 1
-	if index == -1 and not skip_title:
+	if not GameState.pending.is_empty():  # Restart area
+		var from := GameState.pending
+		GameState.pending = {}
+		GameState.restore(from)
+		index = from["index"] - 1
+		saving = from["saving"]
+	elif index == -1 and not skip_title:
 		await _title()
 	_play_next()
 
@@ -106,26 +115,32 @@ func _title() -> void:
 	current = load("res://scenes/title_scene.gd").new()
 	add_child(current)
 	_letterbox(false)
-	AudioManager.ambience("wind")
-	AudioManager.play_music("beyond_dreams_theme")
+	AudioManager.enter_area("dream")
 	_fade_to(Color(fade.color, 0.0))
 	var pick: Dictionary = await menu.title(CHAPTERS, GameState.saved())
 	await _fade_to(Color.BLACK)
-	GameState.reset()
-	GameState.flags = pick.get("flags", {})
-	GameState.road_points = pick.get("road_points", 0)
+	GameState.restore(pick)
 	if not pick.has("flags"):
+		GameState.coins = maxi(pick["index"] - 4, 0) * 35  # about what the earlier fights pay
 		for at in STORY_SO_FAR:
 			if at <= pick["index"]:
 				GameState.flags.merge(STORY_SO_FAR[at])
-	GameState.set_objective(str(pick.get("objective", "")))
 	index = clampi(pick["index"], 0, SCENES.size() - 1) - 1
 	saving = true
+
+
+## The next main scene starts at the entrance of this area, as things stood when it was entered. The whole scene is
+## rebuilt: the old one is still waiting inside its own play() and must not go on.
+func restart_area() -> void:
+	DialogueManager.stop()
+	GameState.pending = GameState.entry
 
 
 func _play_next() -> void:
 	index += 1
 	GameState.retries = 0
+	GameState.entry = GameState.snapshot(index)
+	GameState.entry["saving"] = saving
 	if saving:
 		GameState.save(index)
 	if current:
@@ -135,11 +150,11 @@ func _play_next() -> void:
 	add_child(current)
 	if current is PrologueScene:
 		current.letterbox.connect(_letterbox)
+	if current is FreeRoamScene:
+		current.shop_wanted.connect(menu.shop)
 	_letterbox(not current.free_roam)
-	AudioManager.ambience("wind" if current.dream else "room")
-	AudioManager.play_music("finale_theme" if SCENES[index].ends_with("ending.gd")
-		else "prologue_real_world_theme" if not current.dream
-		else "emberfall_snooze_theme" if current is FreeRoamScene else "beyond_dreams_theme")
+	var key: String = SCENES[index].get_file().get_basename()
+	AudioManager.enter_area(key if AudioManager.AREAS.has(key) else "dream" if current.dream else "real")
 	await _fade_to(Color(fade.color, 0.0))  # keeps the colour, so after the white flash we fade in from white
 	if SCENES[index].ends_with("arrival_field.tscn"):
 		await menu.intro()  # who the brothers are, before they wake
@@ -259,7 +274,7 @@ func _on_objective_changed(text: String) -> void:
 	objective_box.visible = text != ""
 	if text != "":  # slide in from the left so the change gets noticed
 		UiStyle.slide_in(objective_box)
-		Fx.sfx("chime", -14.0)
+		AudioManager.objective_sting()
 
 
 func _unhandled_input(event: InputEvent) -> void:

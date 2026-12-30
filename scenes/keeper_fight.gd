@@ -70,7 +70,7 @@ func run() -> bool:
 	town.ring_arena(false, town.ARENA)
 	_retire()
 	if result[0]:
-		AudioManager.play_music("emberfall_snooze_theme", 3.0)
+		AudioManager.area_music()
 		await get_tree().create_timer(1.4, false).timeout
 	return result[0]
 

@@ -296,7 +296,7 @@ func _the_pull() -> void:
 
 func _aftermath() -> void:
 	stage = "after"
-	AudioManager.play_music("emberfall_snooze_theme", 3.0)
+	AudioManager.area_music()
 	create_tween().tween_property(self, "power", 0.3, 3.0)  # the powers settle to a faint glow
 	create_tween().tween_property(self, "power_blue", 0.3, 3.0)
 	for who in [town.amoras_body, town.momoras_body]:

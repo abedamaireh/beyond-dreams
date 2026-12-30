@@ -42,6 +42,7 @@ func build() -> void:
 	_build_garrison()
 	_build_people()
 	build_brothers(START, START + Vector3(1.6, 0, 0.9))
+	stall(Vector3(4.8, 0, 8.5))
 	arm_awakened()
 	_build_ui()
 	keeper_fight = KeeperFight.new()

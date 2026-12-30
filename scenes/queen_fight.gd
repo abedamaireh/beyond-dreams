@@ -98,7 +98,7 @@ func run() -> bool:
 	_clear_saucers()
 	shield_dome.hide()
 	if result[0]:
-		AudioManager.play_music("emberfall_snooze_theme", 3.0)
+		AudioManager.area_music()
 		await get_tree().create_timer(2.0, false).timeout
 	return result[0]
 

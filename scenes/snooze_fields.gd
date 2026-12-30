@@ -272,20 +272,13 @@ func _boss() -> void:
 
 
 func _respawn() -> void:
-	await create_tween().tween_property(fader, "color:a", 1.0, 0.8).finished
-	boss_fight.clear()
-	amoras_body.global_position = RESPAWN
-	momoras_body.global_position = RESPAWN + Vector3(1.6, 0, 0.6)
-	amoras_body.revive()
-	momoras_body.revive()
-	if not GameState.flags.get("marrow_dead", false):  # he walks home, garden still open
-		marrow.position = MARROW_POS
-		marrow.rotation_degrees.y = 115
-	await get_tree().create_timer(0.4, false).timeout
-	await create_tween().tween_property(fader, "color:a", 0.0, 0.8).finished
-	GameState.retries += 1
-	DialogueManager.start("SNZ_RETRY")
-	await DialogueManager.finished
+	retry_id = "SNZ_RETRY"
+	var clear := func():
+		boss_fight.clear()
+		if not GameState.flags.get("marrow_dead", false):  # he walks home, garden still open
+			marrow.position = MARROW_POS
+			marrow.rotation_degrees.y = 115
+	await respawn(RESPAWN, clear, Vector3(0, 0, 7))
 
 
 ## The Drowseman is down: colour comes back, Napsalot comes over, the road goes to Porcelain.
@@ -492,6 +485,7 @@ func _build_npcs() -> void:
 
 func _build_brothers() -> void:
 	build_brothers(START, START + Vector3(1.6, 0, 0.9))
+	stall(Vector3(4.6, 0, 10.0))
 	for b in [amoras_body, momoras_body]:
 		b.awakened = true
 	# What they carried out of Emberfall: their weapons, still faintly lit.

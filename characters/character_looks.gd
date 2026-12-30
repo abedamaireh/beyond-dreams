@@ -3,24 +3,25 @@ extends RefCounted
 ## What each character is made of: proportions and shapes. CharacterRig.make() calls dress().
 ## Each joint has its own MeshKit in rig.kits (limbs hang down along -Y, torso and head grow up along +Y).
 
+## "big": how much larger than life the head is drawn ("head" already counts it).
 const SIZES := {
-	"Amoras": {"leg": 0.72, "torso": 0.46, "neck": 0.07, "head": 0.19, "shoulder": 0.225, "arm": 0.6, "hip": 0.1},
-	"Momoras": {"leg": 0.96, "torso": 0.54, "neck": 0.09, "head": 0.18, "shoulder": 0.2, "arm": 0.78, "hip": 0.08},
-	"Pip": {"leg": 0.32, "torso": 0.34, "neck": 0.03, "head": 0.2, "shoulder": 0.15, "arm": 0.36, "hip": 0.07},
-	"Auntie Antenna": {"leg": 0.74, "torso": 0.62, "neck": 0.09, "head": 0.2, "shoulder": 0.25, "arm": 0.66, "hip": 0.12},
-	"Tallow": {"leg": 0.44, "torso": 0.36, "neck": 0.04, "head": 0.18, "shoulder": 0.16, "arm": 0.42, "hip": 0.08},
+	"Amoras": {"leg": 0.5, "torso": 0.4, "neck": 0.03, "head": 0.3, "shoulder": 0.19, "arm": 0.46, "hip": 0.095, "big": 1.58},
+	"Momoras": {"leg": 0.6, "torso": 0.44, "neck": 0.03, "head": 0.29, "shoulder": 0.185, "arm": 0.52, "hip": 0.09, "big": 1.55},
+	"Pip": {"leg": 0.32, "torso": 0.34, "neck": 0.03, "head": 0.24, "shoulder": 0.15, "arm": 0.36, "hip": 0.07, "big": 1.2},
+	"Auntie Antenna": {"leg": 0.74, "torso": 0.62, "neck": 0.09, "head": 0.25, "shoulder": 0.25, "arm": 0.66, "hip": 0.12, "big": 1.25},
+	"Tallow": {"leg": 0.44, "torso": 0.36, "neck": 0.04, "head": 0.234, "shoulder": 0.16, "arm": 0.42, "hip": 0.08, "big": 1.3},
 	"The Collector": {"leg": 1.02, "torso": 0.66, "neck": 0.1, "head": 0.2, "shoulder": 0.24, "arm": 0.86, "hip": 0.1},
 	"Pallid": {"leg": 0.64, "torso": 0.46, "neck": 0.05, "head": 0.2, "shoulder": 0.2, "arm": 0.72, "hip": 0.09},
 	"Sir Napsalot": {"leg": 1.05, "torso": 0.92, "neck": 0.08, "head": 0.34, "shoulder": 0.46, "arm": 1.05, "hip": 0.2},
-	"Marrow": {"leg": 0.66, "torso": 0.5, "neck": 0.05, "head": 0.21, "shoulder": 0.25, "arm": 0.58, "hip": 0.11},
+	"Marrow": {"leg": 0.66, "torso": 0.5, "neck": 0.05, "head": 0.263, "shoulder": 0.25, "arm": 0.58, "hip": 0.11, "big": 1.25},
 	"Drowseman": {"leg": 1.45, "torso": 1.05, "neck": 0.1, "head": 0.3, "shoulder": 0.48, "arm": 1.3, "hip": 0.2},
 	"Dummy": {"leg": 0.6, "torso": 0.52, "neck": 0.05, "head": 0.2, "shoulder": 0.26, "arm": 0.55, "hip": 0.1},
-	"Juniper": {"leg": 0.46, "torso": 0.4, "neck": 0.04, "head": 0.22, "shoulder": 0.17, "arm": 0.46, "hip": 0.08},
+	"Juniper": {"leg": 0.46, "torso": 0.4, "neck": 0.04, "head": 0.264, "shoulder": 0.17, "arm": 0.46, "hip": 0.08, "big": 1.2},
 	"Chipped": {"leg": 0.3, "torso": 0.3, "neck": 0.02, "head": 0.2, "shoulder": 0.16, "arm": 0.36, "hip": 0.09},
-	"Lantern-Witch": {"leg": 0.66, "torso": 0.56, "neck": 0.08, "head": 0.2, "shoulder": 0.23, "arm": 0.64, "hip": 0.11},
+	"Lantern-Witch": {"leg": 0.66, "torso": 0.56, "neck": 0.08, "head": 0.25, "shoulder": 0.23, "arm": 0.64, "hip": 0.11, "big": 1.25},
 	"Porcelain Queen": {"leg": 1.5, "torso": 0.95, "neck": 0.16, "head": 0.28, "shoulder": 0.34, "arm": 1.15, "hip": 0.18},
-	"Old Kettler": {"leg": 0.56, "torso": 0.5, "neck": 0.04, "head": 0.2, "shoulder": 0.22, "arm": 0.56, "hip": 0.1},
-	"Wren": {"leg": 0.7, "torso": 0.46, "neck": 0.02, "head": 0.18, "shoulder": 0.18, "arm": 0.6, "hip": 0.09},
+	"Old Kettler": {"leg": 0.56, "torso": 0.5, "neck": 0.04, "head": 0.25, "shoulder": 0.22, "arm": 0.56, "hip": 0.1, "big": 1.25},
+	"Wren": {"leg": 0.7, "torso": 0.46, "neck": 0.02, "head": 0.234, "shoulder": 0.18, "arm": 0.6, "hip": 0.09, "big": 1.3},
 	"Hollow Keeper": {"leg": 1.35, "torso": 0.9, "neck": 0.08, "head": 0.3, "shoulder": 0.38, "arm": 1.2, "hip": 0.16},
 	"Greywether": {"leg": 1.28, "torso": 0.9, "neck": 0.12, "head": 0.27, "shoulder": 0.38, "arm": 1.15, "hip": 0.16},
 }
@@ -54,40 +55,38 @@ static func dress(r: CharacterRig) -> void:
 
 # --- the brothers ---------------------------------------------------------------------------------------
 
-static func _amoras(r: CharacterRig) -> void:
-	var jacket := VisualSpec.tint(r.kind, "primary", Color("6b6a39"))  # olive khaki
-	var warm := VisualSpec.tint(r.kind, "accent", Color("ff7a2e"))
-	var hair := VisualSpec.tint(r.kind, "secondary", Color("2a1c18"))
-	_legs(r, Color("3d3a45"), Color("4a3226"), 0.085, 0.06)
-	_arms(r, jacket, Color("d8c6a6"), SKIN, 0.07, 0.052)   # wrapped forearms
-	for s in ["l", "r"]:
-		for i in 4:  # the wraps
-			r.kits["fore_" + s].torus(0.046, 0.06, Vector3(0, -0.06 - i * 0.055, 0), Color("b59f7c"), Vector3(8, 0, 6))
-	var t: MeshKit = r.kits["torso"]
-	t.ball(Vector3(0.18, 0.12, 0.13), Vector3(0, 0.02, 0), Color("3d3a45"))
-	t.tube(0.215, 0.185, 0.36, Vector3(0, 0.2, 0), jacket)
-	t.ball(Vector3(0.235, 0.1, 0.15), Vector3(0, 0.38, 0), jacket)
-	t.box(Vector3(0.1, 0.36, 0.05), Vector3(0, 0.22, 0.175), Color("e9dcc4"))           # shirt showing
-	for side in [-1, 1]:
-		t.box(Vector3(0.045, 0.38, 0.03), Vector3(side * 0.07, 0.21, 0.2), warm, Vector3(0, side * 10, 0))  # lapels
-		t.box(Vector3(0.09, 0.1, 0.02), Vector3(side * 0.135, 0.12, 0.168), jacket.darkened(0.3), Vector3(0, side * 34, 0))
-	t.box(Vector3(0.1, 0.09, 0.02), Vector3(0.15, 0.29, 0.155), warm, Vector3(0, 38, 12))     # patches
-	t.box(Vector3(0.12, 0.1, 0.02), Vector3(-0.06, 0.24, -0.2), Color("c9a24a"), Vector3(0, 0, -10))
-	t.box(Vector3(0.09, 0.08, 0.02), Vector3(0.1, 0.12, -0.185), Color("5f7a6a"), Vector3(0, -14, 14))
-	t.torus(0.08, 0.15, Vector3(0, 0.44, 0), warm, Vector3(8, 0, 0))                           # scarf
-	t.box(Vector3(0.07, 0.2, 0.03), Vector3(-0.07, 0.36, -0.19), warm, Vector3(14, 0, 10))
-	t.torus(0.165, 0.21, Vector3(0, 0.03, 0), Color("4a3226"))                                  # belt
-	t.box(Vector3(0.06, 0.05, 0.03), Vector3(0, 0.03, 0.2), Color("c9a24a"))
-	_skirt(r, 0.18, 0.235, 0.2, [jacket, jacket, jacket.darkened(0.12)], 10, true)
+## What the brothers wear, picked in the menu (looks only). Capes, hats, crowns and visors belong to the dream: in the
+## real world they are two boys in hoodies.
+## hood, trim, shirt (open over it, or none), pants, shoe; optional cape, hair, robe (a long skirt), stars, hat, crown,
+## visor, cap, chains.
+const OUTFITS := {
+	"adventurers": {"name": "The Adventurers",
+		"Amoras": {"hood": "3f8a45", "trim": "2c6233", "shirt": "a9adb3", "pants": "6b4a34", "shoe": "3f8a45", "cape": "23593a"},
+		"Momoras": {"hood": "c2333a", "trim": "8c1f2b", "shirt": "", "pants": "2b2a33", "shoe": "c2333a", "cape": "a8232f"}},
+	"mages": {"name": "The Mages",
+		"Amoras": {"hood": "2a2430", "trim": "d23c8c", "shirt": "", "pants": "2a2430", "shoe": "7a5238", "robe": "2a2430", "cape": "8f2866"},
+		"Momoras": {"hood": "1f6f78", "trim": "e0b04a", "shirt": "", "pants": "23435a", "shoe": "7a5238", "robe": "1f6f78", "hat": "1b4a63"}},
+	"hackers": {"name": "The Hackers",
+		"Amoras": {"hood": "26222a", "trim": "e23b4a", "shirt": "c9303f", "pants": "201d24", "shoe": "c9303f", "visor": "ff4d5e", "chains": true},
+		"Momoras": {"hood": "1d2a48", "trim": "3fb8ff", "shirt": "", "pants": "1b2136", "shoe": "2f7fd6", "visor": "4fc8ff", "chains": true}},
+	"elements": {"name": "The Elemental Brothers",
+		"Amoras": {"hood": "c9382c", "trim": "ff9a3d", "shirt": "", "pants": "26232b", "shoe": "e0562e", "cape": "e8702e"},
+		"Momoras": {"hood": "1f5c7d", "trim": "8fe0ff", "shirt": "", "pants": "1f3a55", "shoe": "2f8fc0", "cape": "7fcdf0"}},
+	"dreamers": {"name": "The Dreamers",
+		"Amoras": {"hood": "4a78d6", "trim": "ffe08a", "shirt": "", "pants": "4a78d6", "shoe": "e9eefc", "cape": "2f55b0", "hair": "6b4aa8", "cap": "7a55c8", "stars": true},
+		"Momoras": {"hood": "7d5cc9", "trim": "ffe08a", "shirt": "", "pants": "7d5cc9", "shoe": "e9eefc", "hair": "cfc4ee", "stars": true}},
+	"legends": {"name": "The Legends",
+		"Amoras": {"hood": "3f8a45", "trim": "e8b83f", "shirt": "", "pants": "5a4030", "shoe": "e8b83f", "cape": "2a7040", "crown": true},
+		"Momoras": {"hood": "c2333a", "trim": "e8b83f", "shirt": "", "pants": "2b2a33", "shoe": "e8b83f", "cape": "a8232f", "crown": true}},
+}
+static var outfit := "adventurers"
 
+
+static func _amoras(r: CharacterRig) -> void:
+	var hair := _hoodie(r, SKIN, Color("35211b"))
 	var h: MeshKit = r.kits["head"]
-	h.tube(0.06, 0.07, 0.1, Vector3(0, 0.0, 0), SKIN)
-	h.ball(Vector3(0.18, 0.2, 0.18), Vector3(0, 0.19, 0), SKIN)
-	for side in [-1, 1]:
-		h.ball(Vector3(0.03, 0.045, 0.03), Vector3(side * 0.18, 0.18, 0), SKIN)
-	h.ball(Vector3(0.022, 0.026, 0.028), Vector3(0, 0.165, 0.18), SKIN.darkened(0.08))
-	# messy hair: a cap and a lot of spikes going their own way
-	h.ball(Vector3(0.198, 0.165, 0.198), Vector3(0, 0.255, -0.022), hair)
+	h.ball(Vector3(0.196, 0.165, 0.196), Vector3(0, 0.25, -0.024), hair)
+	h.ball(Vector3(0.172, 0.15, 0.1), Vector3(0, 0.17, -0.1), hair)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	for i in 46:  # curly: clumps of little balls, not spikes
@@ -96,68 +95,54 @@ static func _amoras(r: CharacterRig) -> void:
 		var out := Vector3(sin(a) * sqrt(1.0 - up * up), up, cos(a) * sqrt(1.0 - up * up))
 		if out.z > 0.55 and up < 0.6:
 			continue  # keep the face free
-		var root := Vector3(0, 0.26, -0.02) + out * Vector3(0.195, 0.165, 0.195)
-		h.ball(Vector3.ONE * rng.randf_range(0.045, 0.072), root, hair.lightened(0.07 * (i % 3)))
+		var root := Vector3(0, 0.25, -0.02) + out * Vector3(0.195, 0.165, 0.195)
+		h.ball(Vector3.ONE * rng.randf_range(0.045, 0.072), root, hair.lightened(0.07 * (i % 3)), Vector3.ZERO, 0.0, 9)
 	for x in [-0.1, -0.03, 0.05, 0.12]:
-		h.ball(Vector3.ONE * 0.046, Vector3(x, 0.335, 0.145), hair)
-		h.ball(Vector3.ONE * 0.032, Vector3(x + 0.035, 0.295, 0.168), hair.lightened(0.07))
-	_face(r, 0.072, 0.195, 0.168, 0.036, Color("5a3018"), hair, 0.11)
+		h.ball(Vector3.ONE * 0.046, Vector3(x, 0.325, 0.145), hair)
+		h.ball(Vector3.ONE * 0.032, Vector3(x + 0.035, 0.292, 0.168), hair.lightened(0.07))
+	_face(r, 0.076, 0.168, 0.168, 0.044, Color("5a3018"), hair, 0.092)
 
 	# Hip lantern: the lamplighter's.
 	var lamp := MeshKit.new()
 	lamp.tube(0.005, 0.045, 0.03, Vector3(0, 0.0, 0), Color("6b5330"))
 	lamp.tube(0.038, 0.038, 0.075, Vector3(0, -0.055, 0), Color("ffb04a"), Vector3.ZERO, 0.75)
 	lamp.tube(0.048, 0.048, 0.015, Vector3(0, -0.1, 0), Color("6b5330"))
-	for i in 4:
-		lamp.box(Vector3(0.007, 0.09, 0.007), Vector3(sin(i * PI / 2) * 0.042, -0.055, cos(i * PI / 2) * 0.042), Color("6b5330"))
-	_dream_part(r, lamp, r.j["hips"], Vector3(0.23, -0.02, 0.06))
+	_dream_part(r, lamp, r.j["hips"], Vector3(0.23, 0.0, 0.06))
 
 
 static func _momoras(r: CharacterRig) -> void:
-	var coat := VisualSpec.tint(r.kind, "primary", Color("34456b"))  # dark blue-grey
-	var dark := VisualSpec.tint(r.kind, "secondary", Color("222c47"))
-	var hair := VisualSpec.tint(r.kind, "accent", Color("3b3a63"))
-	var plum := Color("8e2f5c")
-	_legs(r, Color("2c3342"), Color("23262f"), 0.07, 0.05)
-	_arms(r, coat, coat, SKIN_PALE, 0.058, 0.048)
-	for s in ["l", "r"]:
-		r.kits["fore_" + s].tube(0.058, 0.066, 0.07, Vector3(0, -0.3, 0), dark)  # cuffs
-	var t: MeshKit = r.kits["torso"]
-	t.ball(Vector3(0.15, 0.1, 0.11), Vector3(0, 0.0, 0), dark)
-	t.tube(0.185, 0.15, 0.46, Vector3(0, 0.24, 0), coat)
-	t.ball(Vector3(0.205, 0.085, 0.125), Vector3(0, 0.46, 0), coat)
-	t.box(Vector3(0.035, 0.46, 0.02), Vector3(0.02, 0.23, 0.172), dark)
-	for i in 4:
-		t.ball(Vector3.ONE * 0.014, Vector3(0.055, 0.08 + i * 0.11, 0.178), Color("b8c8dc"))
-	t.torus(0.145, 0.178, Vector3(0, 0.06, 0), dark)
-	t.tube(0.135, 0.1, 0.15, Vector3(0, 0.55, -0.015), dark)                                     # high collar
-	t.torus(0.085, 0.17, Vector3(0, 0.5, 0), plum, Vector3(6, 0, 0))                             # scarf
-	t.ball(Vector3(0.14, 0.11, 0.08), Vector3(0, 0.44, -0.14), plum.darkened(0.15))              # hood, down
-	t.box(Vector3(0.07, 0.3, 0.025), Vector3(0.08, 0.34, 0.17), plum, Vector3(-6, 0, -8))
-	_skirt(r, 0.15, 0.3, 0.66, [coat, coat.darkened(0.06), coat.lightened(0.04)], 14, true)
-
+	var hair := _hoodie(r, SKIN_PALE, Color("201f2b"))
 	var h: MeshKit = r.kits["head"]
-	h.tube(0.05, 0.055, 0.14, Vector3(0, 0.0, 0), SKIN_PALE)
-	h.ball(Vector3(0.152, 0.2, 0.162), Vector3(0, 0.2, 0), SKIN_PALE)
-	h.ball(Vector3(0.018, 0.03, 0.025), Vector3(0, 0.175, 0.16), SKIN_PALE.darkened(0.06))
-	h.ball(Vector3(0.168, 0.15, 0.178), Vector3(0, 0.28, -0.022), hair)
-	h.ball(Vector3(0.15, 0.17, 0.1), Vector3(0, 0.19, -0.1), hair)
-	for x in [-0.115, -0.06, 0.0, 0.06, 0.115]:  # flat, quiet fringe
-		h.cone(Vector3(x, 0.385 - absf(x) * 0.3, 0.1), Vector3(x * 1.12, 0.24, 0.17), 0.045, hair)
-	_face(r, 0.06, 0.2, 0.146, 0.028, Color("4da6ff"), hair.darkened(0.35), 0.085)
-	for side in [-1, 1]:  # thin dark glasses
-		for bar in [[0.0, 0.026, 0.082, 0.007], [0.0, -0.022, 0.082, 0.005], [0.04, 0.002, 0.005, 0.05], [-0.04, 0.002, 0.005, 0.05]]:
-			h.box(Vector3(bar[2], bar[3], 0.008), Vector3(side * 0.06 + bar[0], 0.2 + bar[1], 0.18), INK)
-		h.box(Vector3(0.008, 0.008, 0.15), Vector3(side * 0.135, 0.21, 0.1), INK, Vector3(0, side * 24, 0))
-	h.box(Vector3(0.034, 0.008, 0.008), Vector3(0, 0.205, 0.182), INK)
+	h.ball(Vector3(0.193, 0.165, 0.193), Vector3(0, 0.255, -0.024), hair)
+	h.ball(Vector3(0.175, 0.17, 0.11), Vector3(0, 0.17, -0.09), hair)
+	for i in 14:  # tousled: soft tufts falling every way
+		var a := i * 2.4
+		var up := 0.35 + 0.6 * fposmod(i * 0.618, 1.0)
+		var out := Vector3(sin(a) * sqrt(1.0 - up * up), up, cos(a) * sqrt(1.0 - up * up))
+		if out.z > 0.5 and up < 0.7:
+			continue
+		var root := Vector3(0, 0.25, -0.02) + out * Vector3(0.17, 0.145, 0.17)
+		h.cone(root, root + out * 0.09 + Vector3(0.03, -0.035, 0.0), 0.06, hair.lightened(0.05 * (i % 3)))
+	for x in [-0.13, -0.075, -0.015, 0.05, 0.11]:  # the fringe, swept to one side
+		h.cone(Vector3(x, 0.385 - absf(x) * 0.35, 0.09), Vector3(x + 0.035, 0.262, 0.182), 0.05, hair.lightened(0.04))
+	_face(r, 0.076, 0.168, 0.164, 0.04, Color("4d8fe0"), hair, 0.088)
+	var visor: bool = _worn(r).has("visor")
+	var g := MeshKit.new() if visor else h
+	for side in [-1, 1]:  # black square glasses
+		for bar in [[0.0, 0.056, 0.128, 0.013], [0.0, -0.056, 0.128, 0.013], [0.06, 0.0, 0.013, 0.12], [-0.06, 0.0, 0.013, 0.12]]:
+			g.box(Vector3(bar[2], bar[3], 0.012), Vector3(side * 0.078 + bar[0], 0.168 + bar[1], 0.208 - absf(side * 0.078 + bar[0]) * 0.12), INK)
+		g.limb(Vector3(side * 0.142, 0.185, 0.188), Vector3(side * 0.19, 0.185, 0.03), 0.007, 0.007, INK, 0.0, 5)
+	g.box(Vector3(0.04, 0.012, 0.012), Vector3(0, 0.182, 0.21), INK)
+	if visor:  # no glasses under it
+		r.real_parts.append(g.build(r.skin, r.j["head"]))
 
 	# Strands that never come down: the static holds them up.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
-	for i in 7:
-		var a := TAU * i / 7.0 + 0.3
+	for i in 5:
+		var a := TAU * i / 5.0 + 0.3
 		var pivot := Node3D.new()
-		pivot.position = Vector3(sin(a) * 0.1, 0.36, -0.03 + cos(a) * 0.1)
+		pivot.position = Vector3(sin(a) * 0.08, 0.385, -0.03 + cos(a) * 0.08)
 		var tilt := Vector3(cos(a) * 34.0, 0, -sin(a) * 34.0)
 		pivot.set_meta("rest", tilt)
 		pivot.rotation_degrees = tilt
@@ -165,13 +150,15 @@ static func _momoras(r: CharacterRig) -> void:
 		var k := MeshKit.new()
 		var p := Vector3.ZERO
 		var bend := rng.randf_range(-0.5, 0.5)
-		for piece in 4:  # a soft curl, not a spike
-			var next := p + Vector3(sin(bend), cos(bend), 0) * rng.randf_range(0.03, 0.05)
-			k.limb(p, next, 0.017 - piece * 0.003, 0.014 - piece * 0.003, hair.lightened(0.05 * piece), 0.0, 5)
+		for piece in 3:  # a soft curl, not a spike
+			var next := p + Vector3(sin(bend), cos(bend), 0) * rng.randf_range(0.025, 0.04)
+			k.limb(p, next, 0.018 - piece * 0.004, 0.014 - piece * 0.004, hair.lightened(0.05 * piece), 0.0, 5)
 			p = next
 			bend += rng.randf_range(0.35, 0.75)
 		r.meshes.append(k.build(r.skin, pivot))
 		r.strands.append(pivot)
+		if _worn(r).has("hat") or _worn(r).has("crown"):
+			r.real_parts.append(pivot)  # nothing sticks out through a hat
 	var crackle := Fx.particles(VisualSpec.color("shaders.hair_static", Color("a8d4ff")), 7, 0.45, 0.035)
 	crackle.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE_SURFACE
 	crackle.emission_sphere_radius = 0.26
@@ -180,9 +167,128 @@ static func _momoras(r: CharacterRig) -> void:
 	r.j["head"].add_child(crackle)
 	r.dream_parts.append(crackle)
 
-	var collar := MeshKit.new()
-	collar.torus(0.118, 0.136, Vector3.ZERO, VisualSpec.color("shaders.static_collar", Color("7c5cff")), Vector3(6, 0, 0), 0.55)
-	_dream_part(r, collar, r.j["torso"], Vector3(0, 0.6, -0.01))
+
+static func _worn(r: CharacterRig) -> Dictionary:
+	return OUTFITS.get(outfit, OUTFITS["adventurers"])[r.kind]
+
+
+## Everything but the hair and the face: a hoodie, trousers and big sneakers, and what the outfit adds in the dream.
+## Returns the hair colour.
+static func _hoodie(r: CharacterRig, skin: Color, own_hair: Color) -> Color:
+	var o := _worn(r)
+	var hood := VisualSpec.tint(r.kind, "primary", Color(o["hood"]))
+	var trim := VisualSpec.tint(r.kind, "accent", Color(o["trim"]))
+	var hair := VisualSpec.tint(r.kind, "secondary", Color(o["hair"]) if o.has("hair") else own_hair)
+	var pants := Color(o["pants"])
+	var shoe := Color(o["shoe"])
+	var white := Color("f1ece2")
+	var tall: float = r.size["torso"] / 0.4
+	var half: float = r.size["leg"] * 0.5
+	for s in [["l", 1], ["r", -1]]:
+		r.kits["leg_" + s[0]].limb(Vector3(0, 0.02, 0), Vector3(0, -half, 0), 0.098, 0.09, pants)
+		var k: MeshKit = r.kits["shin_" + s[0]]
+		k.limb(Vector3.ZERO, Vector3(0, -half * 0.62, 0), 0.09, 0.082, pants)
+		k.torus(0.062, 0.1, Vector3(0, -half * 0.58, 0), pants.darkened(0.22))                        # turn-up
+		k.tube(0.074, 0.08, 0.09, Vector3(0, -half + 0.1, -0.005), shoe)                                 # high-top
+		k.ball(Vector3(0.088, 0.07, 0.115), Vector3(0, -half + 0.062, 0.035), shoe)
+		k.ball(Vector3(0.078, 0.052, 0.062), Vector3(0, -half + 0.05, 0.108), white)                     # toe cap
+		k.ball(Vector3(0.098, 0.026, 0.148), Vector3(0, -half + 0.022, 0.038), white)                    # sole
+		for lace in 2:
+			k.box(Vector3(0.07, 0.012, 0.02), Vector3(0, -half + 0.105 + lace * 0.03, 0.09 - lace * 0.016), white, Vector3(-30, 0, 0))
+		var arm: float = r.size["arm"] * 0.5
+		r.kits["arm_" + s[0]].limb(Vector3.ZERO, Vector3(0, -arm, 0), 0.078, 0.074, hood)
+		var f: MeshKit = r.kits["fore_" + s[0]]
+		f.limb(Vector3.ZERO, Vector3(0, -arm * 0.74, 0), 0.074, 0.07, hood)
+		f.torus(0.05, 0.082, Vector3(0, -arm * 0.74, 0), trim)
+		f.ball(Vector3(0.056, 0.064, 0.06), Vector3(0, -arm * 0.98, 0), skin)
+		f.ball(Vector3(0.022, 0.034, 0.022), Vector3(-s[1] * 0.045, -arm * 0.95, 0.034), skin)
+
+	var t: MeshKit = r.kits["torso"]
+	t.ball(Vector3(0.17, 0.09, 0.135), Vector3(0, 0.0, 0), pants)
+	t.tube(0.165, 0.198, 0.27 * tall, Vector3(0, 0.17 * tall, 0), hood)
+	t.ball(Vector3(0.196, 0.1, 0.15), Vector3(0, 0.32 * tall, 0), hood)
+	t.torus(0.15, 0.206, Vector3(0, 0.045, 0), trim)                                                     # hem
+	if o["shirt"] != "":
+		t.box(Vector3(0.12, 0.29 * tall, 0.05), Vector3(0, 0.2 * tall, 0.166), Color(o["shirt"]), Vector3(-5, 0, 0))
+		for side in [-1, 1]:
+			t.box(Vector3(0.022, 0.3 * tall, 0.03), Vector3(side * 0.066, 0.2 * tall, 0.186), trim, Vector3(-5, 0, 0))
+	else:
+		t.box(Vector3(0.21, 0.085, 0.03), Vector3(0, 0.12, 0.178), hood.darkened(0.16), Vector3(-6, 0, 0))  # front pocket
+	for side in [-1, 1]:  # drawstrings
+		t.limb(Vector3(side * 0.045, 0.35 * tall, 0.15), Vector3(side * 0.05, 0.25 * tall, 0.196), 0.008, 0.008, white, 0.0, 5)
+	t.torus(0.085, 0.165, Vector3(0, 0.385 * tall, -0.012), hood.lightened(0.05), Vector3(10, 0, 0))      # the hood, down
+	t.ball(Vector3(0.15, 0.1, 0.085), Vector3(0, 0.35 * tall, -0.14), hood.darkened(0.08))
+	if o.get("stars", false):
+		for at in [Vector3(-0.1, 0.27, 0.16), Vector3(0.12, 0.2, 0.165), Vector3(-0.12, 0.13, 0.155), Vector3(0.09, 0.3, -0.13), Vector3(-0.08, 0.17, -0.18)]:
+			for turn in [0, 45]:
+				t.box(Vector3(0.036, 0.036, 0.012), at * Vector3(1, tall, 1), trim, Vector3(0, 0, turn), 0.35)
+	if o.get("chains", false):
+		for i in 9:
+			var a := lerpf(-1.1, 1.1, i / 8.0)
+			t.ball(Vector3.ONE * 0.014, Vector3(sin(a) * 0.13, (0.24 + 0.1 * absf(sin(a))) * tall, 0.15 + cos(a) * 0.05), Color("c8ced8"), Vector3.ZERO, 0.0, 6)
+	if o.has("robe"):
+		_skirt(r, 0.175, 0.27, r.size["leg"] * 0.72, [Color(o["robe"]), Color(o["robe"]).lightened(0.05)], 14, true)
+	if o.has("cape"):
+		_cape(r, Color(o["cape"]), trim, tall)
+
+	var h: MeshKit = r.kits["head"]
+	h.tube(0.05, 0.05, 0.08, Vector3(0, 0.0, 0), skin)
+	h.ball(Vector3(0.186, 0.186, 0.182), Vector3(0, 0.18, 0), skin, Vector3.ZERO, 0.0, 20)
+	for side in [-1, 1]:
+		h.ball(Vector3(0.03, 0.042, 0.03), Vector3(side * 0.185, 0.165, 0), skin)
+	h.ball(Vector3(0.018, 0.015, 0.018), Vector3(0, 0.138, 0.182), skin.darkened(0.08))
+	_headgear(r, o, trim)
+	return hair
+
+
+## Five slats from the shoulders that lift as he runs (the rig sways everything in `skirt`; PI = the back).
+static func _cape(r: CharacterRig, cloth: Color, trim: Color, tall: float) -> void:
+	var node := r._joint("cape", r.j["torso"], Vector3(0, 0.37 * tall, -0.12))
+	r.skirt.append([node, PI])
+	r.dream_parts.append(node)
+	var k: MeshKit = r.kits["cape"]
+	var long: float = r.size["torso"] * 0.92 + r.size["leg"] * 0.68
+	for i in 5:
+		var x := (i - 2) / 2.0
+		var turn := Vector3(9.0 - absf(x) * 2.0, -x * 16.0, x * 7.0)
+		var shade := cloth.darkened(0.1) if i % 2 else cloth
+		k.box(Vector3(0.125, long, 0.02), Vector3(x * 0.19, -long * 0.49, -0.085 + absf(x) * 0.035), shade, turn)
+		k.box(Vector3(0.127, 0.035, 0.024), Vector3(x * 0.222, -long * 0.96, -0.155 + absf(x) * 0.04), trim, turn)
+	k.ball(Vector3(0.18, 0.06, 0.07), Vector3(0, -0.01, 0.0), cloth)
+	for side in [-1, 1]:  # over the shoulders, with a clasp
+		k.ball(Vector3(0.085, 0.05, 0.12), Vector3(side * 0.15, -0.005, 0.1), cloth)
+
+
+static func _headgear(r: CharacterRig, o: Dictionary, trim: Color) -> void:
+	var k := MeshKit.new()
+	if o.has("hat"):
+		var felt := Color(o["hat"])
+		k.tube(0.34, 0.35, 0.025, Vector3(0, 0.3, -0.01), felt, Vector3(-6, 0, 0), 0.0)
+		k.tube(0.15, 0.215, 0.2, Vector3(0, 0.4, -0.02), felt, Vector3(-6, 0, 0))
+		k.torus(0.19, 0.228, Vector3(0, 0.325, -0.012), trim, Vector3(-6, 0, 0))
+		k.tube(0.08, 0.15, 0.17, Vector3(0.02, 0.57, -0.05), felt, Vector3(-14, 0, -8))
+		k.cone(Vector3(0.045, 0.63, -0.075), Vector3(0.16, 0.78, -0.16), 0.08, felt)
+	elif o.has("crown"):
+		k.torus(0.15, 0.178, Vector3(0, 0.395, -0.02), trim, Vector3(-6, 0, 0), 0.2)
+		for i in 7:
+			var a := TAU * i / 7.0
+			var foot := Vector3(sin(a) * 0.164, 0.395, -0.02 + cos(a) * 0.164)
+			k.cone(foot, foot + Vector3(sin(a) * 0.03, 0.11, cos(a) * 0.03), 0.045, trim, 0.2)
+			k.ball(Vector3.ONE * 0.016, foot + Vector3(sin(a) * 0.032, 0.115, cos(a) * 0.032), Color("fff2c0"), Vector3.ZERO, 0.5, 6)
+	elif o.has("visor"):
+		for i in 9:
+			var a := lerpf(-1.25, 1.25, i / 8.0)
+			k.box(Vector3(0.072, 0.085, 0.018), Vector3(sin(a) * 0.207, 0.172, cos(a) * 0.207), Color(o["visor"]), Vector3(0, rad_to_deg(a), 0), 0.45)
+			k.box(Vector3(0.074, 0.014, 0.024), Vector3(sin(a) * 0.207, 0.219, cos(a) * 0.207), INK, Vector3(0, rad_to_deg(a), 0))
+	elif o.has("cap"):  # a nightcap, its tip hanging to one side
+		var wool := Color(o["cap"])
+		k.torus(0.16, 0.222, Vector3(0, 0.335, -0.03), wool.lightened(0.35), Vector3(-8, 0, 0))
+		k.tube(0.12, 0.2, 0.17, Vector3(0, 0.41, -0.05), wool, Vector3(-10, 0, 0))
+		k.limb(Vector3(0, 0.48, -0.06), Vector3(0.2, 0.48, -0.12), 0.115, 0.06, wool)
+		k.limb(Vector3(0.2, 0.48, -0.12), Vector3(0.285, 0.32, -0.12), 0.06, 0.03, wool)
+		k.ball(Vector3.ONE * 0.045, Vector3(0.292, 0.28, -0.12), Color("fff2c0"))
+	if not k.is_empty():
+		_dream_part(r, k, r.j["head"], Vector3.ZERO)
 
 
 static func sword() -> MeshKit:

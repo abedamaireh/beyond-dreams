@@ -418,13 +418,45 @@ func character(who: String, pos: Vector3, facing_deg: float, parent: Node = self
 	root.position = pos
 	root.rotation_degrees.y = facing_deg
 	var rig := CharacterRig.make(who)
-	for bit in rig.dream_parts:
-		bit.visible = dream
+	rig.in_dream(dream)
 	root.add_child(rig)
 	parent.add_child(root)
 	if who not in ["Pallid", "Greywether", "Dummy", "Chipped"]:  # they never speak
 		brothers[who] = root
 	return root
+
+
+var redressing := false
+
+
+func _can_change() -> bool:
+	if DialogueManager.is_active() or DialogueManager.in_cutscene or is_instance_valid(get("fight")) or get("busy") == true or get("touring") == true:
+		return false
+	return ["Amoras", "Momoras"].all(func(who: String) -> bool:
+		var rig := rig_of(brothers[who]) if brothers.get(who) else null
+		return rig == null or (rig.posed == "" and rig.queue.is_empty()))
+
+
+## The outfit was changed in the menu: put it on as soon as nobody is in the middle of something.
+func redress() -> void:
+	if redressing:
+		return
+	redressing = true
+	while not _can_change():
+		await get_tree().process_frame
+	redressing = false
+	for who in ["Amoras", "Momoras"]:
+		var root: Node3D = brothers.get(who)
+		if root == null:
+			continue
+		var old := rig_of(root)
+		var rig := old.redressed()
+		rig.in_dream(dream)
+		root.remove_child(old)
+		old.queue_free()
+		root.add_child(rig)
+		if root.get_parent() is Brother:
+			(root.get_parent() as Brother).visual = rig
 
 
 static func rig_of(root: Node3D) -> CharacterRig:

@@ -30,6 +30,7 @@ var brows: Node3D
 var mouth: Node3D
 var strands: Array[Node3D] = []  # Momoras's floating hair
 var skirt: Array = []            # coat panels: [joint, angle around the body]
+var real_parts: Array[Node3D] = []   # hidden under a hat in the dream
 var dream_parts: Array[Node3D] = []  # the glowing bits they only have in the dream
 var talk_time := 0.0
 var look_node: Node3D
@@ -56,7 +57,7 @@ func _build() -> void:
 	var leg: float = size["leg"]
 	_joint("hips", self, Vector3(0, leg, 0))
 	_joint("torso", j["hips"], Vector3.ZERO)
-	_joint("head", j["torso"], Vector3(0, size["torso"] + size["neck"], 0))
+	_joint("head", j["torso"], Vector3(0, size["torso"] + size["neck"], 0)).scale = Vector3.ONE * size.get("big", 1.0)
 	for side in [["l", 1.0], ["r", -1.0]]:
 		_joint("arm_" + side[0], j["torso"], Vector3(side[1] * size["shoulder"], size["torso"] * 0.87, 0))
 		_joint("fore_" + side[0], j["arm_" + side[0]], Vector3(0, -size["arm"] * 0.5, 0))
@@ -66,6 +67,7 @@ func _build() -> void:
 	grip.position.y = -size["arm"] * 0.5
 	j["fore_l"].add_child(grip)
 	CharacterLooks.dress(self)
+	in_dream(true)
 	var spec := VisualSpec.character_spec(kind)
 	for mesh in find_children("*", "MeshInstance3D", true, false):  # skin, lamps, collars, jars
 		var mat := mesh.material_override as ShaderMaterial
@@ -88,6 +90,34 @@ func _build() -> void:
 	for n in JOINTS:
 		angles[n] = CharacterPoses.of(self, stance).get(n, Vector3.ZERO)
 	aim = CharacterPoses.of(self, stance).get("aim", aim)
+
+
+## Awake they lose the glow, the cape and the hat.
+func in_dream(on: bool) -> void:
+	for part in dream_parts:
+		part.visible = on
+	for part in real_parts:
+		part.visible = not on
+
+
+## The same person in the outfit picked now: a fresh rig that takes over the stance, the weapon and its glow.
+func redressed() -> CharacterRig:
+	var rig := CharacterRig.make(kind)
+	rig.transform = transform
+	rig.stance = stance
+	rig.look_node = look_node
+	if weapon:
+		if kind == "Amoras":
+			rig.give_weapon(CharacterLooks.sword(), 0.15, 1.0)
+		else:
+			rig.give_weapon(CharacterLooks.spear(), 0.9, 1.6)
+		for part in ["glow", "glow_tint", "glow_color"]:
+			var value: Variant = weapon_mat.get_shader_parameter(part)
+			if value != null:
+				rig.weapon_mat.set_shader_parameter(part, value)
+	for held in grip.get_children():
+		held.reparent(rig.grip, false)
+	return rig
 
 
 func _joint(joint_name: String, parent: Node3D, pos: Vector3) -> Node3D:

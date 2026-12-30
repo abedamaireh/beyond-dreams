@@ -518,6 +518,7 @@ func _give_memory() -> void:
 
 func _build_brothers() -> void:
 	build_brothers(START, START + Vector3(1.6, 0, 0.9))
+	stall(Vector3(4.6, 0, 8.0))
 	arm_awakened()
 
 

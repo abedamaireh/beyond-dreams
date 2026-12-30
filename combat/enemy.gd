@@ -21,33 +21,36 @@ extends CharacterBody3D
 enum S { IDLE, APPROACH, WINDUP, STRIKE, RECOVER, STAGGER, OPEN, DOWN, LEAP, LATCHED, OUT }
 
 const KINDS := {
-	"Tallow": {"hp": 90.0, "speed": 3.4, "guard": 0.3, "height": 1.3, "attacks": [
+	"Tallow": {"hp": 90.0, "speed": 3.4, "guard": 0.3, "height": 1.3, "armor": 20.0, "pay": 15, "attacks": [
 		{"color": "red", "dmg": 10.0, "reach": 2.3, "windup": 0.8},
 		{"color": "yellow", "dmg": 12.0, "reach": 2.3, "windup": 0.55, "real": 1.2}]},
-	"Pallid": {"hp": 32.0, "speed": 3.0, "guard": 0.0, "height": 1.45, "attacks": [
+	"Pallid": {"hp": 32.0, "speed": 3.0, "guard": 0.0, "height": 1.45, "armor": 8.0, "pay": 5, "attacks": [
 		{"color": "red", "dmg": 8.0, "reach": 1.7, "windup": 0.7},
 		{"color": "blue", "dmg": 0.0, "reach": 5.0, "windup": 0.85, "latch": true}]},
-	"Greywether": {"hp": 1000.0, "speed": 2.6, "guard": 0.0, "height": 3.0, "unbeatable": true, "attacks": [
+	"Greywether": {"hp": 1000.0, "speed": 2.6, "guard": 0.0, "height": 3.0, "unbeatable": true, "pay": 25, "attacks": [
 		{"color": "red", "dmg": 16.0, "reach": 3.4, "windup": 0.95},
 		{"color": "yellow", "dmg": 18.0, "reach": 3.4, "windup": 0.6, "real": 1.3}]},
-	"Drowseman": {"hp": 420.0, "speed": 2.2, "guard": 0.0, "height": 3.4, "boss": true, "attacks": [
+	"Drowseman": {"hp": 420.0, "speed": 2.2, "guard": 0.0, "height": 3.4, "boss": true, "pay": 40, "phases": [0.5], "attacks": [
 		{"color": "red", "dmg": 17.0, "reach": 3.5, "windup": 1.0},
 		{"color": "yellow", "dmg": 15.0, "reach": 3.5, "windup": 0.6, "real": 1.35}]},
 	"Dummy": {"hp": 500.0, "speed": 0.0, "guard": 0.0, "height": 1.9, "attacks": []},
-	"Chipped": {"hp": 24.0, "speed": 3.6, "guard": 0.0, "height": 1.0, "attacks": [
+	"Chipped": {"hp": 24.0, "speed": 3.6, "guard": 0.0, "height": 1.0, "armor": 6.0, "pay": 4, "attacks": [
 		{"color": "red", "dmg": 6.0, "reach": 1.5, "windup": 0.65},
 		{"color": "blue", "dmg": 0.0, "reach": 4.5, "windup": 0.85, "latch": true}]},
-	"Porcelain Queen": {"hp": 480.0, "speed": 1.9, "height": 4.8, "guard": 0.0, "boss": true, "attacks": [
+	"Porcelain Queen": {"hp": 480.0, "speed": 1.9, "height": 4.8, "guard": 0.0, "boss": true, "pay": 50, "phases": [0.66, 0.33], "attacks": [
 		{"color": "red", "dmg": 15.0, "reach": 3.6, "windup": 1.0},
 		{"color": "yellow", "dmg": 14.0, "reach": 3.6, "windup": 0.6, "real": 1.35}]},
-	"Hollow Keeper": {"hp": 520.0, "speed": 2.0, "guard": 0.0, "height": 3.6, "boss": true, "attacks": [
+	"Hollow Keeper": {"hp": 520.0, "speed": 2.0, "guard": 0.0, "height": 3.6, "boss": true, "armor": 40.0, "pay": 50, "phases": [0.66, 0.33], "attacks": [
 		{"color": "red", "dmg": 15.0, "reach": 3.6, "windup": 1.0},
 		{"color": "yellow", "dmg": 14.0, "reach": 3.6, "windup": 0.6, "real": 1.35}]},
-	"The Collector": {"hp": 560.0, "speed": 2.6, "guard": 0.0, "height": 2.4, "boss": true, "attacks": [
+	"The Collector": {"hp": 560.0, "speed": 2.6, "guard": 0.0, "height": 2.4, "boss": true, "armor": 50.0, "pay": 60, "phases": [0.66, 0.33], "attacks": [
 		{"color": "red", "dmg": 14.0, "reach": 2.6, "windup": 0.9},
 		{"color": "yellow", "dmg": 13.0, "reach": 2.6, "windup": 0.55, "real": 1.25}]},
 	"Mirror": {"hp": 20.0, "speed": 2.0, "guard": 0.0, "height": 3.6, "attacks": []},
 }
+const ARMOR_SHARE := 0.5     # of each hit the armour takes while there is any
+## What a blow of theirs sounds like (the rest: "whoosh").
+const STRIKES := {"Drowseman": "scythe", "Hollow Keeper": "clang", "Porcelain Queen": "shield_break", "The Collector": "static"}
 const GUARDED := 0.25       # share of damage that gets through the boss's guard
 const BROKEN_SECONDS := 6.0  # how long Hearth Surge keeps the guard down
 const STUN_SECONDS := 3.0
@@ -73,6 +76,9 @@ var combat: Node:
 			visual.look_toward(null)
 var max_hp := 30.0
 var hp := 30.0
+var max_armor := 0.0   # their shield: soaks part of each hit until it is gone
+var armor := 0.0
+var paid := false      # their sparks have been handed over
 var speed := 3.0
 var guard_chance := 0.0  # Tallow blocks some hits (heavies break it)
 var state := S.IDLE
@@ -103,6 +109,8 @@ func _ready() -> void:
 	collision_mask = 1 | 2 | 4
 	max_hp = k["hp"]
 	hp = max_hp
+	max_armor = k.get("armor", 0.0)
+	armor = max_armor
 	speed = k["speed"]
 	guard_chance = k["guard"]
 	shape = CollisionShape3D.new()
@@ -222,7 +230,7 @@ func _strike() -> void:
 	icon.hide()
 	push = _dir_to(target) * 4.0
 	visual.play([[_swing(), 0.35, 45.0]])
-	Fx.sfx("scythe" if kind == "Drowseman" else "whoosh", -5.0, 0.7 if kind == "Greywether" else 0.95)
+	Fx.sfx(STRIKES.get(kind, "whoosh"), -5.0, 0.7 if kind == "Greywether" else 0.95)
 	if visual.trail:
 		visual.trail.active = true
 		create_tween().tween_callback(func(): visual.trail.active = false).set_delay(0.2)
@@ -416,6 +424,13 @@ func _hit_sound(attacker: Node3D) -> String:
 
 
 func _hurt(dmg: float, sound := "hit") -> void:
+	var soaked := minf(armor, dmg * ARMOR_SHARE)
+	if soaked > 0.0:
+		armor -= soaked
+		dmg -= soaked
+		if armor <= 0.0:
+			Fx.sfx("shield_break", -7.0, 1.2)
+			Fx.burst(get_parent(), global_position + Vector3(0, 1.0, 0), Color("6fc8ff"), 1.5)
 	hp = maxf(hp - dmg, hp_floor)
 	if combat:
 		combat.spark(global_position + Vector3(0, 1, 0), VisualSpec.color("combat.hit_spark", Color("fff1c4")))
@@ -426,6 +441,8 @@ func _hurt(dmg: float, sound := "hit") -> void:
 	t.tween_property(visual, "scale", Vector3.ONE, 0.12)
 	if hp <= 0.0:
 		go(S.OUT)
+		Fx.sfx("down", -7.0, 1.25)
+		pay_out()
 		shape.disabled = true
 		if kind in ["Pallid", "Drowseman", "Chipped"]:  # they don't die so much as finally rest: sink and fade
 			Fx.burst(get_parent(), global_position + Vector3(0, 0.8, 0), Color("c9d0dc"), 2.5)
@@ -434,9 +451,36 @@ func _hurt(dmg: float, sound := "hit") -> void:
 			f.tween_callback(body.hide)
 
 
+## The light it was holding on to goes to the brothers, once. A summon has none of its own.
+func pay_out() -> void:
+	var pay: int = KINDS[kind].get("pay", 0)
+	if paid or pay == 0 or has_meta("reserve"):
+		return
+	paid = true
+	get_node("/root/GameState").coins += pay
+	var at := global_position + Vector3(0, 1.2, 0)
+	Fx.burst(get_parent(), at, Color("ffd166"), 2.5)
+	Fx.sfx("coin", -5.0)
+	Combat.float_text(get_parent(), at, "+%d sparks" % pay, Color("ffd166"))
+
+
+func has_guard() -> bool:
+	return max_armor > 0.0 or kind in ["Porcelain Queen", "Drowseman"]
+
+
+## How much of its shield or guard is up (0 to 1), and what to say about it.
+func guard_state() -> Array:
+	if kind == "Porcelain Queen":
+		return [1.0, "SHIELDED: only Hearth Surge breaks it"] if shield else [0.0, ""]
+	if kind == "Drowseman":
+		return [1.0, "GUARDED: Hearth Surge breaks it"] if broken <= 0.0 else [1.0 - broken / BROKEN_SECONDS, "Guard broken!"]
+	return [armor / max_armor if max_armor > 0.0 else 0.0, ""]
+
+
 ## Back to standing and full health, out of the fight (Tallow after the spar).
 func reset() -> void:
 	hp = max_hp
+	armor = max_armor
 	push = Vector3.ZERO
 	shape.disabled = false
 	body.position = Vector3.ZERO

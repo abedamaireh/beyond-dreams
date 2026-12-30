@@ -80,7 +80,7 @@ func run() -> bool:
 	town.ring_arena(false, town.ARENA)
 	_clear_hazards()
 	if result[0]:  # on a loss the boss theme carries into the retry
-		AudioManager.play_music("emberfall_snooze_theme", 3.0)
+		AudioManager.area_music()
 		await get_tree().create_timer(2.0, false).timeout
 	return result[0]
 

@@ -85,6 +85,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= gravity * delta
 	elif wants_jump() and can_move() and Time.get_ticks_msec() - thawed_at > 250:
 		velocity.y = JUMP_VELOCITY
+		Fx.sfx("jump", -9.0, randf_range(0.95, 1.08))
 
 	var dir := move_dir().limit_length(1.0) if can_move() else Vector3.ZERO
 	velocity.x = dir.x * SPEED * speed_scale() + push.x
@@ -94,7 +95,7 @@ func _physics_process(delta: float) -> void:
 		body.rotation.y = lerp_angle(body.rotation.y, atan2(dir.x, dir.z), 0.25)
 	move_and_slide()
 	if controlled and not frozen:
-		var turn := Pad.look() * Pad.LOOK_SPEED * delta
+		var turn := Pad.turned(Pad.look()) * Pad.LOOK_SPEED * delta
 		if turn:
 			look(turn)
 

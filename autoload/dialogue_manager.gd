@@ -287,6 +287,8 @@ func _dress() -> void:
 	var typing := text.text.length() / CHARS_PER_SEC
 	if spoken > 0.0:
 		typing = minf(typing, spoken * 0.9)
+	else:
+		AudioManager.babble_line(who, text.text, typing)
 	tween = create_tween()
 	tween.tween_property(text, "visible_ratio", 1.0, max(typing, 0.01))
 	tween.finished.connect(_ready_for_input)
@@ -294,6 +296,7 @@ func _dress() -> void:
 
 
 func _ready_for_input() -> void:
+	AudioManager.hush()
 	if current.has("choices"):
 		choice_box.visible = not screen_panel.visible
 		_choices().show()

@@ -260,6 +260,7 @@ func _give_weapons() -> void:
 
 func _build_player() -> void:
 	build_brothers(START, START + Vector3(1.6, 0, 0.9))
+	stall(Vector3(3.6, 0, 11.8))
 
 
 func _build_npcs() -> void:
@@ -545,16 +546,9 @@ func _on_freed() -> void:
 ## Both brothers down in the ambush: fade out, wake up by the bell tower, Pallid reset. No game over.
 func _respawn() -> void:
 	momoras_body.mash_rate = 0.12
-	await create_tween().tween_property(fader, "color:a", 1.0, 0.8).finished
-	for e in pallid:
-		e.queue_free()
-	pallid.clear()
-	amoras_body.global_position = RESPAWN
-	momoras_body.global_position = RESPAWN + Vector3(1.6, 0, 0.6)
-	amoras_body.revive()
-	momoras_body.revive()
-	await get_tree().create_timer(0.4, false).timeout
-	await create_tween().tween_property(fader, "color:a", 0.0, 0.8).finished
-	GameState.retries += 1
-	DialogueManager.start("CS-S11_RETRY")
-	await DialogueManager.finished
+	retry_id = "CS-S11_RETRY"
+	var clear := func():
+		for e in pallid:
+			e.queue_free()
+		pallid.clear()
+	await respawn(RESPAWN, clear, Vector3(0, 0, 7))  # in from the village entrance

@@ -32,9 +32,12 @@ The game works with keyboard and mouse or with a controller. Prompts switch to t
 | Dodge | O | B / Circle |
 | Special, once awakened | U | RT / R2 |
 | Swap brother (in a fight) | Q or Tab | LB / L1 |
-| Healing Dreamflower | H | D-pad up |
+| Dreamflower, or a flask of tea | H | D-pad up |
+| Zoom | Mouse wheel, or + and - | D-pad left / right |
 | Pause | Esc | Start / Options |
 | Play again, on the end card | R | A / Cross |
+
+The fight buttons can be changed under Controls, for keyboard and controller. Settings has camera speed, inverted camera and rumble.
 
 **Two players on one screen:** choose "Two players" on the title or pause menu with a controller connected. Player 1 is
 Amoras and player 2 is Momoras. With one controller, player 1 uses the keyboard.
@@ -48,6 +51,14 @@ Telegraphs: red `!` attack (block, parry or dodge), yellow `?` feint (do not blo
   **Judges short on time:** Chapters lets you start at any act.
 - Two playable brothers, alone with an AI partner or with a friend on the same screen. A latched Momoras can only be freed by Amoras.
 - Boss fights with their own rules: Greywether (survive), Drowseman, Porcelain Queen, Hollow Keeper, the Collector.
+- Every fighter has a health bar and a shield. A shield soaks half of each hit; 4.5 seconds without fighting and both
+  come back slowly.
+- Beaten enemies give sparks. Spend them at the kettle (in each village, or from the pause menu) on healing, tea to carry,
+  more health or a thicker shield.
+- "Restart area" in the pause menu starts the current area again and keeps everything decided before it.
+- Six outfits for the brothers, on the title and pause menus.
+- Every area has its own music, background sound and small noises; fights and bosses have their own music. Lines without a
+  recorded voice get a short babble in that character's pitch.
 - No game over. Losing a fight puts you back, and each retry in an area makes incoming hits a little softer.
 - Three endings, chosen at the Three Roads: **Wake**, **Keep** and **Pour**.
   Pour is only open if you woke Sir Napsalot gently, told Juniper the truth, let Momoras choose his courage, and spoke
@@ -59,7 +70,7 @@ Telegraphs: red `!` attack (block, parry or dodge), yellow `?` feint (do not blo
 - Controller support was tested with simulated controllers (also in the browser), not yet with a physical one.
 - After replacing the web build, reload the page with Ctrl+F5: browsers keep the old game file.
 - Saves are per area: Continue puts you at the start of the area you were in.
-- Voice acting is not done: only a pilot clip exists; dialogue is text.
+- Voice acting is not done: only a pilot clip exists; the other lines are text with a babble sound.
 - Sir Napsalot and Juniper "join" in the story only; they do not fight beside you.
 - Boss balance and the feel of the controls have had limited playtesting by hand.
 

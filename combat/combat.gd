@@ -7,6 +7,7 @@ extends Node
 
 signal ended(won: bool)
 
+const SHIELD_COLOR := Color("6fc8ff")
 const LEGEND := "[color=#%s]![/color] attack: block / parry / dodge    [color=#%s]?[/color] feint: don't block early    [color=#%s]!![/color] grab: dodge or hit it"
 const CONTROLS := {
 	"Amoras": "[b]Amoras[/b]  {light} jab-cross   {heavy} elbow (breaks guard)   {special} round kick   {grab} clinch & throw   {guard} block   {dodge} lean",
@@ -22,7 +23,10 @@ var no_loss := false       # both brothers down doesn't end the fight (the scene
 var weak_at := 0           # when "Too weak" last popped up (ms)
 var hold_attacks := false  # true: enemies circle but don't attack (a scripted beat is coming)
 var ui: CanvasLayer
-var bars := {}             # fighter -> [ProgressBar, Label]
+var bars := {}             # brother -> [health bar, label, shield bar]
+var boss: Enemy            # gets the big bar at the top (everyone else's is over their head: ui/fighter_bars.gd)
+var boss_bar: Array = []   # [health bar, name, shield bar, what the guard is doing]
+var audio: Node
 var controls: RichTextLabel
 var hint_box: PanelContainer
 var hint_label: Label
@@ -41,6 +45,9 @@ func _ready() -> void:
 	for e in enemies:
 		e.combat = self
 	_build_ui()
+	audio = get_node("/root/AudioManager")
+	if audio.music_name != "boss_theme" and enemies.any(func(e): return e.kind != "Dummy"):
+		audio.play_music("fight_theme", 0.6)
 
 
 func paused() -> bool:
@@ -77,6 +84,10 @@ func finish(won: bool) -> void:
 		b.combat = null
 	for e in enemies:
 		e.combat = null
+		if won:
+			e.pay_out()  # a boss that is worn down but never falls
+	if audio.music_name == "fight_theme":
+		audio.area_music()
 	ended.emit(won)
 	queue_free()
 
@@ -92,14 +103,20 @@ func too_weak(pos: Vector3, text := "Too weak") -> void:
 	if Time.get_ticks_msec() - weak_at < 700:
 		return  # one at a time, or a combo turns into a wall of text
 	weak_at = Time.get_ticks_msec()
+	float_text(self, pos + Vector3(1.4, 0, 0), text)  # beside him, not over his face
+
+
+## A few words that rise and fade. As our child they go when the fight does.
+static func float_text(parent: Node, pos: Vector3, text: String, color := Color.WHITE) -> void:
 	var l := Label3D.new()
 	l.text = text
+	l.modulate = color
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	l.no_depth_test = true
 	l.font_size = 80
 	l.outline_size = 24
-	l.position = pos + Vector3(1.4, 0, 0)  # beside him, not over his face
-	add_child(l)  # ours, so it goes when the fight does
+	l.position = pos
+	parent.add_child(l)
 	var t := l.create_tween().set_parallel()
 	t.tween_property(l, "position:y", pos.y + 0.9, 0.9)
 	t.tween_property(l, "modulate:a", 0.0, 0.9).set_ease(Tween.EASE_IN)
@@ -112,12 +129,16 @@ func _process(_delta: float) -> void:
 	var you: Node = null
 	for f in bars:
 		bars[f][0].value = f.hp
-		if f.has_meta("reserve"):  # a summon that isn't on the field has no bar
-			bars[f][0].get_parent().visible = not f.is_out()
-		if f in brothers:
-			bars[f][1].text = (("P1  " if f.controlled else "P2  ") if Pad.coop() else "▶ " if f.controlled else "   ") + f.who
-			if f.controlled:
-				you = f
+		bars[f][2].value = f.shield
+		bars[f][0].modulate = Color(1.3, 1.45, 1.3) if f.mending and Time.get_ticks_msec() % 600 < 300 else Color.WHITE
+		bars[f][1].text = (("P1  " if f.controlled else "P2  ") if Pad.coop() else "▶ " if f.controlled else "   ") + f.who
+		if f.controlled:
+			you = f
+	if boss and is_instance_valid(boss):
+		var guard := boss.guard_state()
+		boss_bar[0].value = boss.hp
+		boss_bar[2].value = guard[0]
+		boss_bar[3].text = guard[1]
 	if you:
 		var lines := _controls_for(you, Pad.names())
 		if Pad.coop():
@@ -140,6 +161,8 @@ func _controls_for(b: Brother, names: Dictionary) -> String:
 		line += "   [color=#ffd166]{surge} %s[/color]" % Brother.MOVES[b.who]["surge"]["name"]
 	if get_node("/root/GameState").flags.get("dreamflower", false):
 		line += "   [color=#%s]{heal} Dreamflower[/color]" % VisualSpec.color("ui.success", Color("a8f0c6")).to_html(false)
+	elif get_node("/root/GameState").tea > 0:
+		line += "   [color=#ffcf8a]{heal} tea x%d[/color]" % get_node("/root/GameState").tea
 	return line.format(names)
 
 
@@ -155,16 +178,10 @@ func _build_ui() -> void:
 	ui.add_child(left)
 	for b in brothers:
 		left.add_child(_bar_row(b, b.who, b.max_hp, VisualSpec.color("combat.health_" + b.who.to_lower(), Color("ff7a2e") if b.who == "Amoras" else Color("7c5cff")), 260))
-	var right := VBoxContainer.new()
-	right.anchor_left = 1.0
-	right.anchor_right = 1.0
-	right.offset_left = -370
-	right.offset_top = 84
-	ui.add_child(right)
 	for e in enemies:
-		if e.has_meta("no_bar"):  # a reflection: a bar would tell which one is real
-			continue
-		right.add_child(_bar_row(e, e.kind, e.max_hp, VisualSpec.color("combat.health_enemy", Color("f3e3c3") if e.kind == "Tallow" else Color("a7a39d")), 200))
+		if Enemy.KINDS[e.kind].get("boss", false) or Enemy.KINDS[e.kind].get("unbeatable", false):
+			boss = e
+			_build_boss_bar()
 
 	controls = RichTextLabel.new()
 	controls.bbcode_enabled = true
@@ -188,7 +205,7 @@ func _build_ui() -> void:
 	hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(hint_box)
 	hint_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	hint_box.offset_top = 24  # above the enemies' telegraphs
+	hint_box.offset_top = 104 if boss else 24  # above the enemies' telegraphs
 	hint_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	hint_label = Label.new()
 	hint_label.add_theme_font_size_override("font_size", 25)
@@ -200,15 +217,68 @@ func _bar_row(f: Node, title: String, max_value: float, color: Color, width: flo
 	var row := HBoxContainer.new()
 	var label := Label.new()
 	label.text = title
-	label.custom_minimum_size.x = 150 if f in enemies else 110  # "Porcelain Queen"
+	label.custom_minimum_size.x = 110
 	label.add_theme_constant_override("outline_size", 6)
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
+	var both := VBoxContainer.new()
+	both.add_theme_constant_override("separation", 5)
+	both.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var guard := _bar(f.max_shield, SHIELD_COLOR, Vector2(width * 0.7, 6))
+	guard.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	both.add_child(guard)
+	var bar := _bar(max_value, color, Vector2(width, 16))
+	both.add_child(bar)
+	row.add_child(label)
+	row.add_child(both)
+	bars[f] = [bar, label, guard]
+	return row
+
+
+## The boss across the top: name, shield, health with a notch at each phase.
+func _build_boss_bar() -> void:
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 4)
+	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(rows)
+	rows.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	rows.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	rows.offset_top = 14
+	var title := Label.new()
+	title.text = boss.kind
+	title.add_theme_font_override("font", UiStyle.title_font())
+	title.add_theme_font_size_override("font_size", 24)
+	var state := Label.new()
+	state.add_theme_font_size_override("font_size", 13)
+	for l in [title, state]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_constant_override("outline_size", 7)
+		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+	state.add_theme_color_override("font_color", SHIELD_COLOR.lightened(0.4))
+	var guard := _bar(1.0, SHIELD_COLOR, Vector2(520, 6))
+	guard.visible = boss.has_guard()
+	var health := _bar(boss.max_hp, VisualSpec.color("combat.health_enemy", Color("d9584a")), Vector2(520, 16))
+	for part in [title, guard, health, state]:
+		rows.add_child(part)
+	for at in Enemy.KINDS[boss.kind].get("phases", []):
+		var notch := ColorRect.new()
+		notch.color = UiStyle.CREAM
+		notch.anchor_left = at
+		notch.anchor_right = at
+		notch.anchor_bottom = 1.0
+		notch.offset_left = -1.5
+		notch.offset_right = 1.5
+		health.add_child(notch)
+	boss_bar = [health, title, guard, state]
+
+
+func _bar(max_value: float, color: Color, size: Vector2) -> ProgressBar:
 	var bar := ProgressBar.new()
 	bar.max_value = max_value
+	bar.step = 0.0
 	bar.value = max_value
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(width, 16)
-	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.custom_minimum_size = size
 	var bg := StyleBoxFlat.new()
 	bg.bg_color = UiStyle.INK
 	bg.set_corner_radius_all(8)
@@ -216,11 +286,8 @@ func _bar_row(f: Node, title: String, max_value: float, color: Color, width: flo
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = color
 	fill.set_corner_radius_all(6)
-	fill.border_width_top = 4  # a lighter edge on top, so the bar looks round
+	fill.border_width_top = 4 if size.y > 10 else 0  # a lighter edge on top, so the bar looks round
 	fill.border_color = color.lightened(0.3)
 	bar.add_theme_stylebox_override("background", bg)
 	bar.add_theme_stylebox_override("fill", fill)
-	row.add_child(label)
-	row.add_child(bar)
-	bars[f] = [bar, label]
-	return row
+	return bar

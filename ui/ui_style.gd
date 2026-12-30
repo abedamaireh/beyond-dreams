@@ -94,8 +94,8 @@ static func style_button(b: Button) -> void:
 	b.mouse_entered.connect(b.grab_focus)  # mouse and keyboard share one highlight
 	b.focus_entered.connect(func():
 		grow.call(1.02)
-		Fx.sfx("click", -14.0, 1.3))
-	b.mouse_entered.connect(Fx.sfx.bind("hover", -10.0))
+		Fx.sfx("hover", -12.0))
+	b.pressed.connect(func(): Fx.sfx("confirm", -11.0))
 	b.focus_exited.connect(grow.bind(1.0))
 	b.button_down.connect(grow.bind(0.97))
 
