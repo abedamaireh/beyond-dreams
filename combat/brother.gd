@@ -31,6 +31,10 @@ const MOVES := {
 ## Fight keys (InputMap actions, added at runtime). Mouse: left = light, right = heavy.
 const KEYS := {"light": [KEY_J], "heavy": [KEY_K], "special": [KEY_L], "grab": [KEY_I], "guard": [KEY_SHIFT],
 	"dodge": [KEY_O], "surge": [KEY_U], "heal": [KEY_H], "swap": [KEY_Q, KEY_TAB]}
+const PADS := {"light": JOY_BUTTON_X, "heavy": JOY_BUTTON_Y, "special": JOY_BUTTON_RIGHT_SHOULDER, "grab": JOY_BUTTON_A,
+	"dodge": JOY_BUTTON_B, "heal": JOY_BUTTON_DPAD_UP, "swap": JOY_BUTTON_LEFT_SHOULDER}
+const TRIGGERS := {"guard": JOY_AXIS_TRIGGER_LEFT, "surge": JOY_AXIS_TRIGGER_RIGHT}
+const BUFFER := 0.28       # a press this close to the end of the current move still counts
 const ALLY_DAMAGE := 0.7   # the AI brother hits softer, so the player's hits matter
 const LATCH_DPS := 4.0     # what a latched enemy does per second
 const PARRY_WINDOW := 0.25
@@ -59,6 +63,8 @@ var drowsy := 0.0          # seconds of sleep gas still on us: half speed
 var trail_color := Color("dfe8f2")  # of the weapon's swing; fire or static once awakened
 var next_light := "light"
 var combo_time := 0.0
+var buffered := ""         # the press waiting for the current move to end
+var buffered_for := 0.0
 var latcher: Node3D        # the enemy on our back
 var mash := 0.0
 var mash_rate := 0.0       # AI only: how fast it shakes a latched enemy off by itself (0 = waits to be freed)
@@ -94,23 +100,102 @@ static func add_actions() -> void:
 		var m := InputEventMouseButton.new()
 		m.button_index = pair[1]
 		InputMap.action_add_event(pair[0], m)
+	for a in PADS:
+		var b := InputEventJoypadButton.new()
+		b.device = -1  # any controller
+		b.button_index = PADS[a]
+		InputMap.action_add_event("fight_" + a, b)
+	for a in TRIGGERS:
+		var t := InputEventJoypadMotion.new()
+		t.device = -1
+		t.axis = TRIGGERS[a]
+		t.axis_value = 1.0
+		InputMap.action_add_event("fight_" + a, t)
+		InputMap.action_set_deadzone("fight_" + a, 0.4)
+
+
+## In co-op Momoras is played on the second controller. He stays `controlled = false`: camera and prompts are player 1's.
+func is_player2() -> bool:
+	return Pad.coop() and who == "Momoras" and not controlled
+
+
+func is_human() -> bool:
+	return controlled or is_player2()
+
+
+func move_dir() -> Vector3:
+	if is_player2() and partner:
+		return from_camera(Pad.walk(true), partner.arm)
+	return super()
+
+
+## In a fight the jump button on a controller is the clinch / dash.
+func wants_jump() -> bool:
+	if combat and Pad.using and not is_player2():
+		return controlled and Input.is_physical_key_pressed(KEY_SPACE)
+	return (Pad.jump_held(true) and combat == null) if is_player2() else super()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not controlled or frozen:
+	if frozen or not (is_player2() if Pad.is_p2(event) else controlled):
+		return
+	if event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE \
+			or (combat == null and event.button_mask & MOUSE_BUTTON_MASK_RIGHT)):
+		look(event.relative * 0.006)
 		return
 	for a in KEYS:
 		if event.is_action_pressed("fight_" + a):
+			if event is InputEventJoypadMotion and _trigger_held(event, a):
+				return
 			if a == "swap" or combat != null:
 				get_viewport().set_input_as_handled()
 			do_action(a)
 			return
 
 
+## A trigger sends an event for every small movement: only the first one past the threshold is a press.
+static var _pulled := {}
+static func _trigger_held(event: InputEventJoypadMotion, a: String) -> bool:
+	var key := "%d %s" % [event.device, a]
+	if _pulled.get(key, false):
+		return true
+	_pulled[key] = true
+	return false
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadMotion and event.axis_value < 0.35:
+		for a in TRIGGERS:
+			if TRIGGERS[a] == event.axis:
+				_pulled.erase("%d %s" % [event.device, a])
+
+
 func _physics_process(delta: float) -> void:
 	if not frozen:
 		_tick(delta)
 	super(delta)
+	if controlled:
+		_frame_fight(delta)
+
+
+## Keeps the fight on screen: turns towards an enemy the camera can't see unless the player is steering it, and in
+## co-op moves to the middle of the brothers and back as they spread out.
+func _frame_fight(delta: float) -> void:
+	var middle := Vector3.ZERO
+	if Pad.coop() and partner and not frozen:
+		middle = ((partner.global_position - global_position) * 0.5).limit_length(5.0)
+	middle.y = 0.0
+	arm.position = arm.position.lerp(Vector3(0, 1.6, 0) + middle, minf(delta * 4.0, 1.0))
+	arm.spring_length = lerpf(arm.spring_length, cam_distance + middle.length() * 0.9, minf(delta * 4.0, 1.0))
+	if combat == null or frozen or combat.paused() or Time.get_ticks_msec() - looked_at < 1500:
+		return
+	var foe := nearest_enemy(14.0)
+	if foe == null or _flat(foe) < 1.2:
+		return
+	var to := _flat_dir(global_position, foe.global_position)
+	var off := wrapf(atan2(-to.x, -to.z) - arm.rotation.y, -PI, PI)
+	if absf(off) > deg_to_rad(50):
+		arm.rotation.y = wrapf(arm.rotation.y + signf(off) * (absf(off) - deg_to_rad(50)) * minf(delta * 2.5, 1.0), -PI, PI)
 
 
 func _process(_delta: float) -> void:
@@ -156,6 +241,8 @@ func do_action(a: String) -> void:
 			break_free()
 		return
 	if a == "swap":
+		if Pad.coop():
+			return
 		if partner and not partner.is_out():
 			give_control_to(partner)
 		return
@@ -167,6 +254,9 @@ func do_action(a: String) -> void:
 	if state == S.GUARD and a == "dodge":
 		go(S.FREE)
 	if state != S.FREE:
+		if is_human() and state in [S.ATTACK, S.DODGE, S.PARRY, S.STAGGER]:
+			buffered = a
+			buffered_for = BUFFER
 		return
 	match a:
 		"light":
@@ -212,6 +302,8 @@ func give_control_to(to: Brother) -> void:
 		go(S.FREE)
 		_pose_guard(false)
 	to.controlled = true
+	if to.arm and arm:
+		to.arm.rotation = arm.rotation
 	to.ai_move = Vector3.ZERO
 	to.cam.make_current()
 	swapped.emit(to)
@@ -241,7 +333,7 @@ func _strike() -> void:
 		_grab()
 		return
 	_strike_fx()
-	var hit := {"dmg": float(move["dmg"]) * (1.0 if controlled else ALLY_DAMAGE), "knock": move["knock"],
+	var hit := {"dmg": float(move["dmg"]) * (1.0 if is_human() else ALLY_DAMAGE), "knock": move["knock"],
 		"knockdown": move.get("knockdown", false), "break_guard": move.get("break_guard", false),
 		"awakened": move.has("awakened")}
 	if charged:
@@ -252,8 +344,11 @@ func _strike() -> void:
 			landed = e.take_hit(self, hit) in ["hit", "out"] or landed
 	if landed and (hit["break_guard"] or hit["knockdown"]):  # heavy: the world stops for a blink
 		Fx.hitstop(0.07 if move.has("awakened") else 0.045)
-		if controlled:
-			_shake(1.0)
+		if is_human():
+			partner_cam_shake(1.0)
+			Pad.rumble(is_player2(), 0.3, 0.5, 0.12)
+	elif landed and is_human():
+		Pad.rumble(is_player2(), 0.25, 0.0, 0.07)
 
 
 ## What a swing looks and sounds like, hit or miss.
@@ -373,13 +468,16 @@ func take_hit(attacker: Node3D, hit: Dictionary) -> String:
 
 
 func hurt(dmg: float) -> void:
+	# No hard walls: every lost try in this area takes 15% off what hits you, down to 55%.
+	dmg *= 1.0 - 0.15 * mini(get_node("/root/GameState").retries, 3)
 	hp = maxf(hp - dmg, 0.0)
 	_squash()
 	visual.flash()
 	_spark(Color("ff8a5c"))
 	Fx.sfx("hit", -2.0, 0.85)
-	if controlled:
-		_shake(0.8)
+	if is_human():
+		partner_cam_shake(0.8)
+		Pad.rumble(is_player2(), 0.4, 0.8, 0.2)
 	if hp <= 0.0:
 		_knock_out()
 
@@ -403,7 +501,7 @@ func latch_on(enemy: Node3D) -> bool:
 	visual.pose("latched", 16.0)
 	Fx.sfx("latch")
 	# Momoras loses control and needs Amoras to pull it off. Amoras stays in your hands: he breaks out himself.
-	if controlled and who == "Momoras" and partner and not partner.is_out():
+	if controlled and who == "Momoras" and partner and not partner.is_out() and not Pad.coop():
 		give_control_to(partner)
 	return true
 
@@ -439,7 +537,7 @@ func _knock_out() -> void:
 	visual.pose("down", 12.0)
 	create_tween().tween_property(visual, "rotation_degrees:x", -85.0, 0.4)
 	Fx.dust(get_parent(), global_position, 2.5)
-	if controlled and partner and not partner.is_out():
+	if controlled and partner and not partner.is_out() and not Pad.coop():
 		give_control_to(partner)
 
 
@@ -458,8 +556,17 @@ func _tick(delta: float) -> void:
 	drowsy -= delta
 	if combo_time <= 0.0:
 		next_light = "light"
-	if not controlled:
+	if not is_human():
 		_ai(delta)
+	elif is_player2() and combat == null and partner and _flat(partner) > 16.0:
+		global_position = partner.global_position + Vector3(1.2, 0, 0.6)  # stay on the shared screen
+	if buffered != "":
+		buffered_for -= delta
+		if state == S.FREE or buffered_for <= 0.0:
+			var a := buffered
+			buffered = ""
+			if state == S.FREE and combat:
+				do_action(a)
 	match state:
 		S.ATTACK:
 			if not move_hit and state_time >= float(move["windup"]):
@@ -468,7 +575,7 @@ func _tick(delta: float) -> void:
 			if state_time >= float(move["windup"]) + float(move["recover"]):
 				go(S.FREE)
 		S.GUARD:
-			var held := Input.is_action_pressed("fight_guard") if controlled else ai_guard > 0.0
+			var held := Pad.guard_held() if controlled else ai_guard > 0.0
 			if not held or combat == null:
 				go(S.FREE)
 				_pose_guard(false)
@@ -493,7 +600,7 @@ func _tick(delta: float) -> void:
 				drain(LATCH_DPS * delta)
 				if state == S.KO:
 					return
-				if not controlled:
+				if not is_human():
 					mash += mash_rate * delta
 					if mash >= 1.0:
 						break_free()
@@ -639,6 +746,11 @@ func _squash() -> void:
 	var t := create_tween()
 	t.tween_property(visual, "scale", Vector3(1.15, 0.85, 1.15), 0.06)
 	t.tween_property(visual, "scale", Vector3.ONE, 0.12)
+
+
+## Player 2 has no camera of his own: his hits shake the shared one.
+func partner_cam_shake(power: float) -> void:
+	(self if controlled else partner)._shake(power)
 
 
 func _shake(power := 1.0) -> void:

@@ -67,7 +67,7 @@ func run() -> bool:
 		DialogueManager.start("PRC_BOSS")
 		await DialogueManager.finished
 	else:
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(1.5, false).timeout
 		GameState.set_objective("Defeat the Porcelain Queen.")
 
 	AudioManager.play_music("boss_theme")
@@ -99,7 +99,7 @@ func run() -> bool:
 	shield_dome.hide()
 	if result[0]:
 		AudioManager.play_music("emberfall_snooze_theme", 3.0)
-		await get_tree().create_timer(2.0).timeout
+		await get_tree().create_timer(2.0, false).timeout
 	return result[0]
 
 
@@ -246,7 +246,7 @@ func _sacrifice() -> void:
 	town.shot(at + Vector3(6.6, 2.6, 4.6), at + Vector3(-0.6, 1.3, -1.4), 0.8, 10.0)
 	DialogueManager.start("PRC_WITCH_SHIELD")
 	await DialogueManager.finished
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8, false).timeout
 	boss.visual.relax(3.0)
 	boss.cooldown = 3.0
 	a.visual.mood("")

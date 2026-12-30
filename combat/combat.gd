@@ -9,8 +9,8 @@ signal ended(won: bool)
 
 const LEGEND := "[color=#%s]![/color] attack: block / parry / dodge    [color=#%s]?[/color] feint: don't block early    [color=#%s]!![/color] grab: dodge or hit it"
 const CONTROLS := {
-	"Amoras": "[b]Amoras[/b]  J / LMB jab-cross   K / RMB elbow (breaks guard)   L round kick   I clinch & throw   Shift block   O lean   Q swap",
-	"Momoras": "[b]Momoras[/b]  J / LMB spear jab   K / RMB charged thrust   L spear sweep   I dash   Shift parry (tap, on the hit)   O phase   Q swap",
+	"Amoras": "[b]Amoras[/b]  {light} jab-cross   {heavy} elbow (breaks guard)   {special} round kick   {grab} clinch & throw   {guard} block   {dodge} lean",
+	"Momoras": "[b]Momoras[/b]  {light} spear jab   {heavy} charged thrust   {special} spear sweep   {grab} dash   {guard} parry (tap, on the hit)   {dodge} phase",
 }
 
 var brothers: Array = []
@@ -44,7 +44,7 @@ func _ready() -> void:
 
 
 func paused() -> bool:
-	return done or suspended or dialogue.is_active()
+	return done or suspended or dialogue.is_active() or get_tree().paused
 
 
 ## One enemy attacks at a time, so every telegraph can be read.
@@ -115,23 +115,32 @@ func _process(_delta: float) -> void:
 		if f.has_meta("reserve"):  # a summon that isn't on the field has no bar
 			bars[f][0].get_parent().visible = not f.is_out()
 		if f in brothers:
-			bars[f][1].text = ("▶ " if f.controlled else "   ") + f.who
+			bars[f][1].text = (("P1  " if f.controlled else "P2  ") if Pad.coop() else "▶ " if f.controlled else "   ") + f.who
 			if f.controlled:
 				you = f
 	if you:
-		var surge: String = "   [color=#ffd166]U %s[/color]" % Brother.MOVES[you.who]["surge"]["name"] if you.awakened else ""
-		if get_node("/root/GameState").flags.get("dreamflower", false):
-			surge += "   [color=#%s]H Dreamflower[/color]" % VisualSpec.color("ui.success", Color("a8f0c6")).to_html(false)
-		controls.text = CONTROLS[you.who] + surge + "\n" + LEGEND % ["red", "yellow", "blue"].map(func(k): return Enemy.telegraph(k)[1].to_html(false))
+		var lines := _controls_for(you, Pad.names())
+		if Pad.coop():
+			lines += "\n" + _controls_for(you.partner, Pad.names(Pad.p2))
+		controls.text = lines + "\n" + LEGEND % ["red", "yellow", "blue"].map(func(k): return Enemy.telegraph(k)[1].to_html(false))
 	if you and you.state == Brother.S.LATCHED:
 		hint_label.text = "Mash any fight key to shake it off!"
 	elif hint != "":
-		hint_label.text = hint
+		hint_label.text = Pad.text(hint)
 	elif brothers.any(func(b): return b.is_out()):
 		hint_label.text = "Your brother is down. Keep going!"
 	else:
 		hint_label.text = ""
 	hint_box.visible = hint_label.text != ""
+
+
+func _controls_for(b: Brother, names: Dictionary) -> String:
+	var line: String = CONTROLS[b.who] + ("" if Pad.coop() else "   {swap} swap")
+	if b.awakened:
+		line += "   [color=#ffd166]{surge} %s[/color]" % Brother.MOVES[b.who]["surge"]["name"]
+	if get_node("/root/GameState").flags.get("dreamflower", false):
+		line += "   [color=#%s]{heal} Dreamflower[/color]" % VisualSpec.color("ui.success", Color("a8f0c6")).to_html(false)
+	return line.format(names)
 
 
 func _build_ui() -> void:
@@ -145,7 +154,7 @@ func _build_ui() -> void:
 	left.offset_top = -190
 	ui.add_child(left)
 	for b in brothers:
-		left.add_child(_bar_row(b, b.who, b.max_hp, VisualSpec.color("combat.health_" + b.who.to_lower(), Color("ff9f5a") if b.who == "Amoras" else Color("6f8fbf")), 260))
+		left.add_child(_bar_row(b, b.who, b.max_hp, VisualSpec.color("combat.health_" + b.who.to_lower(), Color("ff7a2e") if b.who == "Amoras" else Color("7c5cff")), 260))
 	var right := VBoxContainer.new()
 	right.anchor_left = 1.0
 	right.anchor_right = 1.0

@@ -49,6 +49,13 @@ func _initialize() -> void:
 			var keys: Array = gs.flags.keys()
 			keys.sort()
 			print("TRACE ", id, " | ", gs.objective, " | ", keys.map(func(k): return "%s=%s" % [k, gs.flags[k]])))
+	if OS.get_environment("SMOKE_ONLY") == "pad":
+		await _test_title()
+		await _test_pad()
+		await _test_mechanics()
+		print("SMOKE FAILED" if failed else "SMOKE OK")
+		quit(1 if failed else 0)
+		return
 	if OS.get_environment("SMOKE_ONLY") == "porcelain":
 		await _porcelain_both()
 		_check(act3_passes == 2, "both Act 3 passes ran to the end (%d)" % act3_passes)
@@ -78,6 +85,7 @@ func _initialize() -> void:
 		quit(1 if failed else 0)
 		return
 	var main: Node = load("res://main.tscn").instantiate()
+	main.skip_title = true
 	root.add_child(main)
 	var seen: Array[String] = []
 	var screens: Array[String] = []
@@ -153,10 +161,10 @@ func _initialize() -> void:
 	_check(main.fade.color.a == 0.0, "emberfall faded in")
 
 	var start: Vector3 = town.player.global_position
-	Input.action_press("ui_up")
+	Input.action_press("move_up")
 	for i in 60:
 		await physics_frame
-	Input.action_release("ui_up")
+	Input.action_release("move_up")
 	for i in 60:
 		await process_frame
 	_check(town.player.global_position.z < start.z - 2.0, "Amoras walks north (z %.1f -> %.1f)" % [start.z, town.player.global_position.z])
@@ -229,6 +237,8 @@ func _initialize() -> void:
 	main.free()
 	await process_frame
 
+	await _test_title()
+	await _test_pad()
 	await _test_mechanics()
 	await _test_losing()
 	await _test_snooze_losing()
@@ -500,15 +510,16 @@ func _porcelain_bridge() -> void:
 	_check(gs.flags.get("juniper_bridge") == true and not gs.flags.has("juniper_plate_broken"), "juniper_bridge")
 	await _until(func(): return not town.busy, 200)
 	_check(town.fight == null and town.bridge.visible and town.plate.visible, "bridge up, roof intact, no fight")
+	town.player.look_home()
 	town.player.global_position = Vector3(9, 0, -15)
 	town.player.partner.global_position = Vector3(9, 0, -13.5)
 	var top := 0.0
-	Input.action_press("ui_up")
+	Input.action_press("move_up")
 	var end := Time.get_ticks_msec() + 9000
 	while Time.get_ticks_msec() < end and not town.busy:
 		await physics_frame
 		top = maxf(top, town.player.global_position.y)
-	Input.action_release("ui_up")
+	Input.action_release("move_up")
 	_check(town.busy and gs.flags.get("squeaked") == true, "across the bridge, the saucer squeaks (z %.1f)" % town.player.global_position.z)
 	_check(top > 1.2, "walked over the top of the bridge (y %.2f)" % top)
 	await _until(func(): return town.fight != null, 200)
@@ -639,13 +650,14 @@ func _check_in_ring(town: Node, centre: Vector3) -> void:
 
 ## Holds "up" from `from` until past `z` or for three seconds.
 func _walk_north(town: Node, from: Vector3, z: float) -> void:
+	town.player.look_home()  # "up" is where the camera looks, and a fight may have turned it
 	town.player.global_position = from
 	town.player.partner.global_position = from + Vector3(0, 0, 1.6)
-	Input.action_press("ui_up")
+	Input.action_press("move_up")
 	var end := Time.get_ticks_msec() + 3000
 	while Time.get_ticks_msec() < end and town.player.global_position.z > z:
 		await physics_frame
-	Input.action_release("ui_up")
+	Input.action_release("move_up")
 	await _frames(5)
 
 
@@ -806,8 +818,10 @@ func _spire(main: Node, pick: int, lose: bool) -> void:
 	m.global_position = town.ROOM + Vector3(9, 0, 2)
 	a.global_position = at + Vector3(0, 0, -2)  # between him and the flower
 	var hp := a.hp
+	var petals: int = run.flower_hp
+	_check(petals == 3 + mini(gs.retries, 2), "the flower takes 3 hits, more after a loss (%d)" % petals)
 	run._fire(town.ROOM + Vector3(0, 0, -5), at)
-	_check(run.flower_hp == 3 and a.hp < hp, "a brother takes the beam for the flower")
+	_check(run.flower_hp == petals and a.hp < hp, "a brother takes the beam for the flower")
 	await _until(func(): return run.phase == 2, 60)
 	boss.take_hit(a, {"dmg": 999.0})
 	await _through(func(): return run.phase == 3, 0)
@@ -1130,6 +1144,149 @@ func _test_mechanics() -> void:
 	m.do_action("swap")
 	_check(a.controlled and not m.controlled, "and back")
 	arena.free()
+
+
+## The title menu: chapters, the save file and Continue. Uses its own save file, never the player's.
+func _test_title() -> void:
+	gs.save_path = "user://smoke_save_%d.json" % OS.get_process_id()  # runs in parallel share user://
+	gs.forget()
+	var main: Node = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await _frames(5)
+	_check(main.menu.is_open() and main.menu.on_title and not paused, "the game opens on the title menu")
+	_check(gs.saved().is_empty(), "no save yet, so no Continue")
+	await _pad_tap(0, JOY_BUTTON_DPAD_DOWN)
+	await _frames(3)
+	await _pad_tap(0, JOY_BUTTON_A)
+	await _frames(3)
+	_check(main.menu.page.find_children("*", "Button", true, false).size() == main.CHAPTERS.size() + 1, "D-pad and A open Chapters, with a button for each")
+	main.menu.picked.emit({"index": 6})  # Porcelain
+	await _until(func(): return main.index == 6, 400)
+	_check(gs.flags.get("awakened") == true and gs.flags.get("ember_of_warmth") == true and not gs.flags.has("auntie_dead"),
+		"a chapter starts with what came before it, and nothing later")
+	var save: Dictionary = gs.saved()
+	_check(save.get("index") == 6 and save["flags"].get("awakened") == true, "entering a set saves it")
+	await _until(func(): return dm.is_active(), 400)
+	var line: Dictionary = dm.current
+	for i in 2:  # finish the typing, then the next line
+		await _pad_tap(0, JOY_BUTTON_A)
+	_check(not is_same(line, dm.current), "A moves the dialogue on")
+	dm.stop()
+	_check(not dm.is_active() and not dm.panel.visible, "quitting to the title drops the dialogue")
+	main.free()
+	await process_frame
+	gs.reset()
+	main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	await _frames(5)
+	_check(main.menu.saved.get("index") == 6, "the title offers Continue")
+	main.menu.picked.emit(main.menu.saved)
+	await _until(func(): return main.index == 6, 400)
+	_check(gs.flags.get("ember_of_warmth") == true, "Continue brings the flags back")
+	main.free()
+	dm.stop()
+	await process_frame
+	FileAccess.open(gs.save_path, FileAccess.WRITE).store_string("not json {")
+	_check(gs.saved().is_empty(), "a broken save file is ignored")
+	gs.forget()
+	gs.reset()
+
+
+## A pretend controller (0) for player 1 and another (1) for player 2, through the real input path.
+func _test_pad() -> void:
+	gs.reset()
+	Pad.pretend = [0, 1]
+	var arena := Node3D.new()
+	root.add_child(arena)
+	var floor_body := StaticBody3D.new()
+	var floor_shape := CollisionShape3D.new()
+	floor_shape.shape = WorldBoundaryShape3D.new()
+	floor_body.add_child(floor_shape)
+	arena.add_child(floor_body)
+	var a := _brother(arena, "Amoras", Vector3.ZERO)
+	var m := _brother(arena, "Momoras", Vector3(6, 0, 0))
+	a.partner = m
+	m.partner = a
+	a.controlled = true
+	m.controlled = false
+	var t := _enemy(arena, "Tallow", Vector3(0, 0, 9))
+	await physics_frame
+
+	# Outside a fight: stick, camera, prompts.
+	_stick(0, JOY_AXIS_LEFT_Y, -1.0)
+	_check(a.move_dir().z < -0.9, "left stick up walks away from the camera")
+	a.look(Vector2(PI / 2, 0))
+	_check(absf(a.move_dir().x) > 0.9 and absf(a.move_dir().z) < 0.1, "walking follows the camera's direction")
+	_stick(0, JOY_AXIS_LEFT_Y, 0.1)
+	_check(a.move_dir() == Vector3.ZERO, "a drifting stick doesn't walk")
+	_stick(0, JOY_AXIS_LEFT_Y, 0.0)
+	a.look_home()
+	_check(Pad.text("[E]  Talk") == "[A]  Talk", "prompts name the pad's button: " + Pad.text("[E]  Talk"))
+	_key(KEY_F9, true)
+	_key(KEY_F9, false)
+	await process_frame
+	_check(Pad.text("[E]  Talk") == "[E]  Talk", "and the key again after a key press")
+
+	var fight := Combat.new([a, m], [t])
+	arena.add_child(fight)
+	await physics_frame
+	t.cooldown = 9999.0
+	m.ai_cooldown = 9999.0
+	await _pad_tap(0, JOY_BUTTON_X)
+	_check(a.state == Brother.S.ATTACK, "X attacks")
+	await _pad_tap(0, JOY_BUTTON_B)
+	_check(a.buffered == "dodge", "a press during a move is remembered")
+	await _until(func(): return a.buffered == "", 60)
+	await _until(func(): return a.state == Brother.S.FREE, 120)
+	_stick(0, JOY_AXIS_TRIGGER_LEFT, 1.0)
+	await _frames(6)
+	_check(a.state == Brother.S.GUARD, "holding LT blocks")
+	_stick(0, JOY_AXIS_TRIGGER_LEFT, 0.0)
+	await _frames(6)
+	_check(a.state == Brother.S.FREE, "letting go stops blocking")
+	await _pad_tap(0, JOY_BUTTON_LEFT_SHOULDER)
+	_check(m.controlled, "LB swaps brothers")
+	await _pad_tap(0, JOY_BUTTON_LEFT_SHOULDER)
+	_check(a.controlled, "and back")
+
+	# Two players.
+	_check(Pad.toggle_coop() and Pad.p2 == 1, "two players: the last controller is player 2")
+	_check(m.is_human() and not m.controlled, "Momoras is player 2, the camera stays with player 1")
+	await _until(func(): return m.state == Brother.S.FREE, 120)
+	_stick(1, JOY_AXIS_LEFT_X, 1.0)
+	_check(m.move_dir().x > 0.9 and a.move_dir() == Vector3.ZERO, "player 2's stick moves only Momoras")
+	_stick(1, JOY_AXIS_LEFT_X, 0.0)
+	await _pad_tap(1, JOY_BUTTON_X)
+	_check(m.state == Brother.S.ATTACK and a.state == Brother.S.FREE, "player 2's X is Momoras's attack")
+	await _pad_tap(0, JOY_BUTTON_LEFT_SHOULDER)
+	_check(a.controlled, "no swapping with two players")
+	m.hurt(999.0)
+	_check(a.controlled and m.is_out(), "player 2 down: player 1 keeps Amoras")
+	Pad.connection_changed(1, false)
+	_check(not Pad.coop(), "pulling out player 2's controller goes back to one player")
+	arena.free()
+	Pad.pretend = []
+	Pad.using = false
+
+
+func _stick(device: int, axis: int, value: float) -> void:
+	var e := InputEventJoypadMotion.new()
+	e.device = device
+	e.axis = axis
+	e.axis_value = value
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+
+func _pad_tap(device: int, button: int) -> void:
+	for down in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.device = device
+		e.button_index = button
+		e.pressed = down
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+	await physics_frame
 
 
 func _brother(parent: Node, who: String, pos: Vector3) -> Brother:

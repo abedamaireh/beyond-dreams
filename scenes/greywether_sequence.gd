@@ -513,6 +513,6 @@ func _wait(seconds: float) -> void:
 	var left := seconds
 	while true:
 		await get_tree().process_frame
-		left -= get_process_delta_time()
+		left -= 0.0 if get_tree().paused else get_process_delta_time()
 		if left <= 0.0 or DialogueManager.skipping:
 			return

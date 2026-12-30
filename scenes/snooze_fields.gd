@@ -162,7 +162,7 @@ func _wake() -> void:
 		Fx.burst(self, head + Vector3(0, 0.8, 0), Color("7fc4ff"), 6.0)
 		Fx.ring(self, NAP_POS, Color("7fc4ff"), 2.8, 0.6)
 		Fx.sfx("hit", -2.0, 0.6)
-		await get_tree().create_timer(0.6).timeout
+		await get_tree().create_timer(0.6, false).timeout
 	_frame(player.global_position, napsalot.global_position)
 	DialogueManager.start("SNZ_WAKE_GENTLE" if gentle else "SNZ_WAKE_GRUMPY")
 	await DialogueManager.finished
@@ -201,7 +201,7 @@ func _mastery() -> void:
 	fight.finish(true)
 	fight = null
 	GameState.flags["surge_mastered"] = true
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8, false).timeout
 	for e in dummies:
 		Fx.dust(self, e.global_position, 4.0)
 		e.queue_free()
@@ -281,8 +281,9 @@ func _respawn() -> void:
 	if not GameState.flags.get("marrow_dead", false):  # he walks home, garden still open
 		marrow.position = MARROW_POS
 		marrow.rotation_degrees.y = 115
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	await create_tween().tween_property(fader, "color:a", 0.0, 0.8).finished
+	GameState.retries += 1
 	DialogueManager.start("SNZ_RETRY")
 	await DialogueManager.finished
 
@@ -306,13 +307,13 @@ func _aftermath() -> void:
 	for b in [amoras_body, momoras_body]:
 		b.visual.mood("sad")
 	shot(ARENA + Vector3(-2.6, 2.0, 7.6), ARENA + Vector3(0.4, 1.2, 2.0), 0.8, 12.0)
-	await get_tree().create_timer(2.2).timeout
+	await get_tree().create_timer(2.2, false).timeout
 	for id in ["SNZ_AFTER", "SNZ_AFTER_GENTLE" if GameState.flags.get("napsalot_gentle", false) else "SNZ_AFTER_GRUMPY",
 			"SNZ_PORCELAIN"]:
 		DialogueManager.start(id)
 		await DialogueManager.finished
 	GameState.flags["napsalot_joined"] = true
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(1.5, false).timeout
 
 
 # --- staging ------------------------------------------------------------------------------------

@@ -54,7 +54,7 @@ func run() -> bool:
 		DialogueManager.start("SNZ_BOSS")
 		await DialogueManager.finished
 	else:
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(1.5, false).timeout
 		GameState.set_objective("Defeat the Drowseman.")
 	town.cutscene(false)
 
@@ -81,7 +81,7 @@ func run() -> bool:
 	_clear_hazards()
 	if result[0]:  # on a loss the boss theme carries into the retry
 		AudioManager.play_music("emberfall_snooze_theme", 3.0)
-		await get_tree().create_timer(2.0).timeout
+		await get_tree().create_timer(2.0, false).timeout
 	return result[0]
 
 
@@ -115,7 +115,7 @@ func _hazards(delta: float) -> void:
 		cloud[1] -= delta
 		if cloud[1] <= 0.0:
 			cloud[0].emitting = false
-			get_tree().create_timer(1.5).timeout.connect(cloud[0].queue_free)
+			get_tree().create_timer(1.5, false).timeout.connect(cloud[0].queue_free)
 			gas.erase(cloud)
 			continue
 		for b in up:
@@ -205,7 +205,7 @@ func _marrow_falls() -> void:
 	town.shot(at + Vector3(5.2, 2.0, 4.4), at + Vector3(-0.6, 1.4, -1.2), 0.8, 9.0)
 	DialogueManager.start("SNZ_MARROW_FALL")
 	await DialogueManager.finished
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8, false).timeout
 	boss.visual.relax(3.0)
 	boss.cooldown = 3.0
 	town.cutscene(false)

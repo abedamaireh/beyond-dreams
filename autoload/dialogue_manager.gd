@@ -13,7 +13,7 @@ const ConsoleOS := preload("res://ui/console_os.gd")
 const CHARS_PER_SEC := 40.0
 const SKIP_HOLD := 0.5  # seconds of Tab (or gamepad Back)
 const SPEAKER_COLORS := {
-	"Amoras": Color("ffb37a"), "Momoras": Color("9cc3ff"), "The Collector": Color("e8c27a"),
+	"Amoras": Color("ffb347"), "Momoras": Color("7c5cff"), "The Collector": Color("e8c27a"),
 	"Pip": Color("a8f0c6"), "Auntie Antenna": Color("d6b0ff"), "Tallow": Color("ffdd99"),
 	"Sir Napsalot": Color("d8c48a"), "Marrow": Color("b6d97a"), "Drowseman": Color("b9a6e0"),
 	"Sun Flower": Color("ffd84d"), "Teacup Flower": Color("f4b8c8"), "Bell Flower": Color("9fd8ff"),
@@ -38,6 +38,7 @@ var title_label: Label
 var title_rule: ColorRect
 var portrait: TextureRect     # the speaker's picture beside their name, when there is one
 var logo: TextureRect         # the title picture, when there is one
+var skip_tip: Label
 var skip_box: VBoxContainer  # the [ SKIP >> ] button and its hint, top right
 var skipping := false        # fast-forwarding: cue handlers don't wait and sounds are muted
 var in_cutscene := false     # a scripted scene with no dialogue box is running (see cutscene())
@@ -47,6 +48,8 @@ var _armed := false          # Tab has to be pressed afresh for each skip
 
 func _ready() -> void:
 	layer = 10
+	Pad.setup()
+	Input.joy_connection_changed.connect(_on_pad_changed)
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	if parsed is Dictionary:
 		data = parsed
@@ -113,7 +116,21 @@ func cutscene(on: bool) -> void:
 ## A pause inside a cue handler: no pause at all while skipping.
 func beat(seconds: float) -> void:
 	if not skipping:
-		await get_tree().create_timer(seconds).timeout
+		await get_tree().create_timer(seconds, false).timeout
+
+
+## Drops whatever is playing without finishing it (back to the title).
+func stop() -> void:
+	scene_id = ""
+	current = {}
+	in_cutscene = false
+	skipping = false
+	if tween:
+		tween.kill()
+	AudioManager.stop_voice()
+	for part in [panel, choice_box, screen_panel, card, title_label, hint]:
+		part.hide()
+	screen_label.text = ""
 
 
 ## Jumps every running tween (walks, camera moves, fades) to its end. Endless loops are left alone.
@@ -127,7 +144,7 @@ func _settle() -> void:
 func _process(delta: float) -> void:
 	var waiting_on_player := is_active() and current.has("choices")
 	skip_box.visible = (is_active() or in_cutscene) and not waiting_on_player and not skipping
-	var held := Input.is_physical_key_pressed(KEY_TAB) or Input.is_joy_button_pressed(0, JOY_BUTTON_BACK)
+	var held := Pad.skip_held()
 	if not held:
 		_hold = 0.0
 		_armed = true
@@ -200,7 +217,7 @@ func _show(node_id: String) -> void:
 ## What a node does to the game. Skip runs this for every node it passes.
 func _enter() -> void:
 	if current.has("screen"):  # stays up until a later node changes or clears it ("")
-		screen_label.text = current["screen"]
+		screen_label.text = Pad.text(current["screen"])
 	if current.has("screen") or current.has("view"):
 		if screen_label.text == "":
 			screen_panel.hide()
@@ -283,7 +300,7 @@ func _ready_for_input() -> void:
 		_choices().get_child(0).grab_focus()
 	elif current.has("wait"):  # cutscene beat: moves on by itself (E still skips it)
 		var node := current
-		await get_tree().create_timer(maxf(float(current["wait"]), AudioManager.voice_left() + 0.3)).timeout  # never cut a line off
+		await get_tree().create_timer(maxf(float(current["wait"]), AudioManager.voice_left() + 0.3), false).timeout  # never cut a line off
 		if is_same(node, current) and is_active():
 			_go(current.get("next", ""))
 	else:
@@ -337,6 +354,16 @@ func _end() -> void:
 
 func _typing() -> bool:
 	return text.visible_ratio < 1.0
+
+
+func _on_pad_changed(device: int, connected: bool) -> void:
+	Pad.connection_changed(device, connected)
+
+
+func _input(event: InputEvent) -> void:
+	Pad.note(event)
+	hint.text = "%s  >" % (Pad.names()["interact"] if Pad.using else "E / click")
+	skip_tip.text = "[Hold Back: Skip Scene]" if Pad.using else "[Tab: Skip Scene]"
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -491,6 +518,7 @@ func _build_skip() -> void:
 	button.pressed.connect(skip)
 	skip_box.add_child(button)
 	var tip := Label.new()
+	skip_tip = tip
 	tip.text = "[Tab: Skip Scene]"
 	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	tip.add_theme_font_size_override("font_size", 12)

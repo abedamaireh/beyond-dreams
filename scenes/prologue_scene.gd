@@ -309,12 +309,17 @@ func grass(area: Rect2, count: int, skip: Callable, seed: int, color := Color("9
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
 	var spots: Array[Transform3D] = []
-	for i in count:
+	var blooms: Array[Transform3D] = []
+	for i in count * 3:
 		var p := Vector3(rng.randf_range(area.position.x, area.end.x), 0, rng.randf_range(area.position.y, area.end.y))
 		if skip.call(p):
 			continue
 		p.y = (height.call(p.x, p.z) if height.is_valid() else 0.0) + far_hills(p.x, p.z)
-		spots.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.7, 1.5)), p))
+		# In drifts, not evenly: thick here, bare there.
+		if sin(p.x * 0.31 + seed) + cos(p.z * 0.27 - p.x * 0.11) + rng.randf_range(-1.1, 1.1) < -0.35:
+			continue
+		var xf := Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.7, 1.7)), p)
+		(blooms if i % 23 == 0 else spots).append(xf)
 	var k := MeshKit.new()
 	for i in 7:
 		var a := TAU * i / 7.0
@@ -322,7 +327,27 @@ func grass(area: Rect2, count: int, skip: Callable, seed: int, color := Color("9
 		var side := Vector3(cos(a), 0, -sin(a)) * 0.022
 		var tip := out * (0.12 + 0.05 * (i % 3)) + Vector3(0, 0.2 + 0.07 * (i % 2), 0)
 		k.quad(out * 0.03 - side, out * 0.03 + side, tip + side * 0.15, tip - side * 0.15, color.lightened(0.1 * (i % 3)))
-	scatter_tiles(k.to_mesh(), spots, 0.0, 70.0, false)
+	scatter_tiles(k.to_mesh(), spots, 0.0, 52.0, false)
+	scatter_tiles(_wild_flowers(color), blooms, 0.0, 52.0, false)
+
+
+## Two little clumps of daisies, white and violet, a step apart: one mesh, so one draw call a tile.
+func _wild_flowers(stem: Color) -> ArrayMesh:
+	var k := MeshKit.new()
+	for i in 6:
+		var a := i * 2.4
+		var petal := Color("fff1dc") if i < 3 else Color("b78be0")
+		var foot := Vector3(sin(a), 0, cos(a)) * 0.12 + Vector3(0 if i < 3 else 1, 0, 0) * 1.1
+		var head := foot + Vector3(sin(a) * 0.08, 0.26 + 0.09 * (i % 3), cos(a) * 0.08)
+		var side := Vector3(cos(a), 0, -sin(a)) * 0.012
+		k.quad(foot - side, foot + side, head + side, head - side, stem.darkened(0.15))
+		for n in 5:
+			var b := TAU * n / 5.0
+			var out := Vector3(sin(b), 0.25, cos(b)) * 0.085
+			var wide := Vector3(cos(b), 0, -sin(b)) * 0.036
+			k.quad(head, head + out * 0.6 - wide, head + out, head + out * 0.6 + wide, petal)
+		k.ball(Vector3(0.026, 0.02, 0.026), head + Vector3(0, 0.012, 0), Color("ffbf3d"), Vector3.ZERO, 0.0, 5)
+	return k.to_mesh()
 
 
 func _foliage() -> ShaderMaterial:

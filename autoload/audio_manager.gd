@@ -53,6 +53,8 @@ var voice: AudioStreamPlayer
 var music: AudioStreamPlayer
 var music_name := ""
 var duck_tween: Tween
+var volume := {"Music": 1.0, "SFX": 1.0, "Voice": 1.0}  # from the settings page
+const BASE_DB := {"Music": MUSIC_DB, "SFX": -7.0, "Voice": 0.0}
 var voices: Array[AudioStreamPlayer] = []
 var next_voice := 0
 var last_played := {}
@@ -61,11 +63,12 @@ var bed_name := ""
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # the pause menu has sounds too
 	for bus in ["SFX", "Ambience", "Music", "Voice"]:
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
 	AudioServer.add_bus_effect(0, AudioEffectHardLimiter.new())  # many hits at once never clip
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), -7.0)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), BASE_DB["SFX"])
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambience"), -15.0)
 	for i in VOICES:
 		var v := AudioStreamPlayer.new()
@@ -169,13 +172,23 @@ func stop_music(fade_time := 1.5) -> void:
 	music = null
 
 
+## The player's setting (0..1) on top of the mix's own level.
+func set_volume(bus: String, v: float) -> void:
+	volume[bus] = v
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), BASE_DB[bus] + _setting_db(bus))
+
+
+func _setting_db(bus: String) -> float:
+	return linear_to_db(maxf(volume[bus], 0.0001))
+
+
 func _duck(on: bool) -> void:
 	var bus := AudioServer.get_bus_index("Music")
 	if duck_tween:
 		duck_tween.kill()
 	duck_tween = create_tween()
 	duck_tween.tween_method(func(db: float): AudioServer.set_bus_volume_db(bus, db),
-		AudioServer.get_bus_volume_db(bus), DUCK_DB if on else MUSIC_DB, 0.15 if on else 0.6)
+		AudioServer.get_bus_volume_db(bus), (DUCK_DB if on else MUSIC_DB) + _setting_db("Music"), 0.15 if on else 0.6)
 
 
 func _find(base: String) -> String:

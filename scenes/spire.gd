@@ -380,6 +380,7 @@ func _roads() -> void:
 	create_tween().tween_property(env, "fog_density", 0.017, 1.5)  # the script has them in fog
 	shot(ROOM + Vector3(0, 6.5, 10.0), ROOM + Vector3(0, 0.6, -5), 1.5, 20.0)
 	await _black(false)
+	AudioManager.play_music("finale_theme", 3.0)
 	await _say("ACT6_ROADS")
 	await _say("ACT6_CHOICE_OPEN" if pour_open() else "ACT6_CHOICE_LOCKED")
 	roads.queue_free()
@@ -659,6 +660,13 @@ func _build_room() -> void:
 	k.tube(ROOM_RADIUS, ROOM_RADIUS, 0.1, ROOM + Vector3(0, -0.04, 0), Color("6a5670"), Vector3.ZERO, 0.0, 40)
 	for r in [3.0, 8.0, 12.0]:
 		k.torus(r - 0.12, r, ROOM + Vector3(0, 0.0, 0), Color("8a7090"))
+	for i in 16:  # a sleeping sun laid into the floor
+		var a := TAU * i / 16.0
+		var ray := Vector3(sin(a), 0, cos(a))
+		var wide := Vector3(cos(a), 0, -sin(a)) * (0.62 if i % 2 == 0 else 0.4)
+		var foot := ROOM + ray * 3.15 + Vector3(0, 0.022, 0)
+		k.quad(foot - wide, foot + wide, ROOM + ray * (7.7 if i % 2 == 0 else 5.8) + Vector3(0, 0.022, 0), foot - wide,
+			Color("b08a5e") if i % 2 == 0 else Color("8a6a78"))
 	for i in 24:
 		var a := TAU * i / 24.0
 		var out := Vector3(sin(a), 0, cos(a))
@@ -669,6 +677,12 @@ func _build_room() -> void:
 		if window:
 			k.box(Vector3(2.6, 3.6, 0.1), ROOM + out * (ROOM_RADIUS - 0.05) + Vector3(0, 3.0, 0), Color("ffc978"), Vector3.ZERO, 0.8)
 			k.box(Vector3(0.16, 3.6, 0.14), ROOM + out * (ROOM_RADIUS - 0.08) + Vector3(0, 3.0, 0), stone.darkened(0.3))
+		elif not front:
+			_jar_shelves(k, out, i)
+		if not front:  # a pillar at every joint, and a ledge around the top
+			var b := a + TAU / 48.0
+			k.tube(0.2, 0.26, tall, ROOM + Vector3(sin(b), 0, cos(b)) * (ROOM_RADIUS - 0.05) + Vector3(0, tall / 2.0, 0), stone.lightened(0.14), Vector3.ZERO, 0.0, 8)
+			k.box(Vector3(3.6, 0.3, 0.5), ROOM + out * (ROOM_RADIUS - 0.1) + Vector3(0, tall, 0), Color("9a7a52"), Vector3(0, rad_to_deg(a), 0))
 		var box := BoxShape3D.new()
 		box.size = Vector3(3.8, 8.0, 0.8)
 		var wall := solid(box, ROOM + out * (ROOM_RADIUS + 0.3) + Vector3(0, 4.0, 0))
@@ -677,6 +691,28 @@ func _build_room() -> void:
 	var warm := omni(ROOM + Vector3(0, 3.0, -11.0), Color("ffc978"), 2.0, 14.0)
 	warm.reparent(room)
 	room.hide()
+
+
+## What he has been keeping: shelf after shelf of jars, each with somebody's warmth in it. Some have gone out.
+func _jar_shelves(k: MeshKit, out: Vector3, i: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = i * 31 + 5
+	var side := Vector3(out.z, 0, -out.x)
+	var turn := Vector3(0, rad_to_deg(atan2(out.x, out.z)), 0)
+	var glows := [Color("e08a2c"), Color("e6a83c"), Color("d9603c"), Color("d97a6a"), Color("5a9ad9")]
+	for level in 4:
+		var at := ROOM + out * (ROOM_RADIUS - 0.3) + Vector3(0, 0.9 + level * 1.3, 0)
+		k.box(Vector3(2.8, 0.09, 0.55), at, Color("6e4c3a"), turn)
+		for n in 4:
+			if rng.randf() < 0.12:
+				continue
+			var size := rng.randf_range(0.8, 1.2)
+			var jar := at + side * ((n - 1.5) * 0.64 + rng.randf_range(-0.06, 0.06)) - out * 0.05 + Vector3(0, 0.05, 0)
+			var lit := rng.randf() < 0.72
+			k.tube(0.19 * size, 0.21 * size, 0.5 * size, jar + Vector3(0, 0.25 * size, 0),
+				glows[rng.randi() % glows.size()] if lit else Color("6f6a7c"), Vector3.ZERO, 0.22 if lit else 0.0, 8)
+			k.tube(0.14 * size, 0.19 * size, 0.08, jar + Vector3(0, 0.53 * size, 0), Color("8d8296"), Vector3.ZERO, 0.0, 8)
+			k.tube(0.16 * size, 0.16 * size, 0.09, jar + Vector3(0, 0.6 * size, 0), Color("8a6242"), Vector3.ZERO, 0.0, 8)
 
 
 func _build_cast() -> void:

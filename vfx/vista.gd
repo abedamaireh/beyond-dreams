@@ -140,18 +140,23 @@ static func path(set_: Node3D, points: Array, width: float, mat: Material, heigh
 		for s in steps:
 			line.append((points[i] as Vector3).cubic_interpolate(points[i + 1], a, d, float(s) / steps))
 	line.append(points[-1])
+	(mat as ShaderMaterial).set_shader_parameter("path", true)
+	width *= 1.22  # its edges fray away
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in line.size():
 		var dir := (line[mini(i + 1, line.size() - 1)] - line[maxi(i - 1, 0)]).normalized()
 		var side := dir.cross(Vector3.UP) * width * 0.5 * (1.0 + sin(i * 0.7) * 0.09)
+		var across := 0
 		for p in [line[i] - side, line[i] + side]:
 			var far := clampf((Vector2(p.x, p.z).length() - 90.0) * 0.012, 0.0, 1.0)  # the far ground mesh is coarse
 			p.y = (height.call(p.x, p.z) if height.is_valid() else 0.0) + PrologueScene.far_hills(p.x, p.z) + 0.03 + far
 			st.set_normal(Vector3.UP)
+			st.set_uv(Vector2(0.0 if across == 0 else 1.0, float(i) / (line.size() - 1)))
+			across += 1
 			st.add_vertex(p)
 	for i in line.size() - 1:
-		for v in [0, 1, 2, 1, 3, 2]:
+		for v in [0, 2, 1, 1, 2, 3]:  # clockwise from above, or it faces down and nobody sees it
 			st.add_index(i * 2 + v)
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
@@ -232,7 +237,7 @@ static func critters(set_: Node3D, centre: Vector3, spread: Vector2, count: int,
 ## Paper lanterns drifting at head height and above.
 static func lanterns(set_: Node3D, spots: Array) -> void:
 	var k := MeshKit.new()
-	k.ball(Vector3(0.22, 0.28, 0.22), Vector3.ZERO, Color("ffc070"), Vector3.ZERO, 0.75, 10)
+	k.ball(Vector3(0.22, 0.28, 0.22), Vector3.ZERO, Color("f0963c"), Vector3.ZERO, 0.28, 12)
 	k.tube(0.1, 0.13, 0.07, Vector3(0, -0.28, 0), Color("8f432d"), Vector3.ZERO, 0.0, 8)
 	k.tube(0.13, 0.1, 0.05, Vector3(0, 0.27, 0), Color("8f432d"), Vector3.ZERO, 0.0, 8)
 	var mesh := k.to_mesh()

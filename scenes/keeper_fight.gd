@@ -4,13 +4,15 @@ extends Node
 ##   Phase 1: the Hollow Keeper alone.
 ##   Phase 2 (two thirds): two reflections copy its windups and it trades places with them after each swing.
 ##   Phase 3 (one third): three reflections.
-## The tell works on mute: the real one's mark is upright and its clapper is lit; a reflection shows the mark
-## upside down and has no light. The sound of a windup comes only from the real one too.
+## The tell works on mute, by shape and colour: the real one's mark is upright in an amber diamond and its clapper is
+## lit; a reflection's is upside down, cyan, inside a double-ringed inverted triangle. Only the real one makes a sound.
 ## A fallen brother gets up again after a few seconds.
 
 const GET_UP := 5.0
 const REMAKE := 6.0  # seconds until a shattered reflection is back
 const UPSIDE_DOWN := {"red": "¡", "yellow": "¿"}
+const REAL_FRAME := Color("ffb01f")
+const FALSE_FRAME := Color("35e0ff")
 
 var town: Node          # the Bell scene
 var boss: Enemy
@@ -39,7 +41,7 @@ func run() -> bool:
 		DialogueManager.start("BEL_KEEPER")
 		await DialogueManager.finished
 	else:
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(1.5, false).timeout
 		GameState.set_objective("Stop the Hollow Keeper.")
 
 	AudioManager.play_music("boss_theme")
@@ -69,7 +71,7 @@ func run() -> bool:
 	_retire()
 	if result[0]:
 		AudioManager.play_music("emberfall_snooze_theme", 3.0)
-		await get_tree().create_timer(1.4).timeout
+		await get_tree().create_timer(1.4, false).timeout
 	return result[0]
 
 
@@ -120,7 +122,7 @@ func _reflect(delta: float) -> void:
 		for e in live:
 			if e.state in [Enemy.S.IDLE, Enemy.S.APPROACH]:
 				e.icon.text = UPSIDE_DOWN[boss.attack["color"]]
-				e.icon.modulate = Enemy.telegraph(boss.attack["color"])[1]
+				e.icon.modulate = FALSE_FRAME
 				e.icon.show()
 	last_state = boss.state
 
@@ -169,7 +171,7 @@ func _pick_up(delta: float) -> void:
 
 func _hint() -> String:
 	if phase > 1 and boss.state == Enemy.S.WINDUP:
-		return "The real one's mark stands upright"
+		return "The real mark sits in an amber diamond"
 	var you: Brother = town.player
 	if boss.state != Enemy.S.OPEN and boss.stun_rest <= 0.0 and you.who == "Momoras" and you.surge_wait <= 0.0:
 		return "[U]  Thunderclap stuns it"
@@ -187,11 +189,13 @@ func _build() -> void:
 		var e := _make("Mirror", town.ARENA + Vector3(-3 + i * 3, 0, -3))
 		e.set_meta("no_bar", true)
 		e.visual.get_node("hips/torso/head/Clapper").hide()
+		_frame_mark(e, false)
 		mirrors.append(e)
 		_park(e)
 		gone[e] = 0.0
 	boss = _make("Hollow Keeper", town.ARENA + Vector3(0, 0, -3))
 	boss.hp_floor = boss.max_hp * 0.66
+	_frame_mark(boss, true)
 
 
 func _make(kind: String, at: Vector3) -> Enemy:
@@ -202,6 +206,31 @@ func _make(kind: String, at: Vector3) -> Enemy:
 	town.add_child(e)
 	e.body.scale = Vector3.ONE * 1.1
 	return e
+
+
+## A shape behind the mark: child of the icon, so it shows and hides with it.
+func _frame_mark(e: Enemy, real: bool) -> void:
+	var img := Image.create_empty(128, 128, false, Image.FORMAT_RGBA8)
+	for y in 128:
+		for x in 128:
+			var p := Vector2(x - 63.5, y - 63.5) / 64.0
+			# distance outward from the centre in the shape's own measure: 1 = its edge
+			var d := absf(p.x) + absf(p.y) if real else maxf(-p.y * 2.0, p.y + absf(p.x) * 1.732) / 0.9
+			var colour := Color(0, 0, 0, 0)
+			if d < 1.0:
+				var ring := d > 0.82 if real else (d > 0.86 or (d > 0.6 and d < 0.7))
+				colour = (REAL_FRAME if real else FALSE_FRAME) if ring else Color(0.05, 0.04, 0.08, 0.75)
+			img.set_pixel(x, y, colour)
+	var frame := Sprite3D.new()
+	frame.texture = ImageTexture.create_from_image(img)
+	frame.pixel_size = 0.011
+	frame.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	frame.no_depth_test = true
+	# The real mark draws over every reflection's, so bunched-up Keepers can't cover it.
+	frame.render_priority = 3 if real else -2
+	e.icon.render_priority = 5 if real else 0
+	e.icon.outline_render_priority = 4 if real else -1
+	e.icon.add_child(frame)
 
 
 ## For the respawn: it goes back to waiting.

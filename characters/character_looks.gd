@@ -55,8 +55,8 @@ static func dress(r: CharacterRig) -> void:
 # --- the brothers ---------------------------------------------------------------------------------------
 
 static func _amoras(r: CharacterRig) -> void:
-	var jacket := VisualSpec.tint(r.kind, "primary", Color("8a3a24"))
-	var warm := VisualSpec.tint(r.kind, "accent", Color("e8743a"))
+	var jacket := VisualSpec.tint(r.kind, "primary", Color("6b6a39"))  # olive khaki
+	var warm := VisualSpec.tint(r.kind, "accent", Color("ff7a2e"))
 	var hair := VisualSpec.tint(r.kind, "secondary", Color("2a1c18"))
 	_legs(r, Color("3d3a45"), Color("4a3226"), 0.085, 0.06)
 	_arms(r, jacket, Color("d8c6a6"), SKIN, 0.07, 0.052)   # wrapped forearms
@@ -70,7 +70,7 @@ static func _amoras(r: CharacterRig) -> void:
 	t.box(Vector3(0.1, 0.36, 0.05), Vector3(0, 0.22, 0.175), Color("e9dcc4"))           # shirt showing
 	for side in [-1, 1]:
 		t.box(Vector3(0.045, 0.38, 0.03), Vector3(side * 0.07, 0.21, 0.2), warm, Vector3(0, side * 10, 0))  # lapels
-		t.box(Vector3(0.09, 0.1, 0.02), Vector3(side * 0.135, 0.12, 0.168), Color("6f2c1b"), Vector3(0, side * 34, 0))
+		t.box(Vector3(0.09, 0.1, 0.02), Vector3(side * 0.135, 0.12, 0.168), jacket.darkened(0.3), Vector3(0, side * 34, 0))
 	t.box(Vector3(0.1, 0.09, 0.02), Vector3(0.15, 0.29, 0.155), warm, Vector3(0, 38, 12))     # patches
 	t.box(Vector3(0.12, 0.1, 0.02), Vector3(-0.06, 0.24, -0.2), Color("c9a24a"), Vector3(0, 0, -10))
 	t.box(Vector3(0.09, 0.08, 0.02), Vector3(0.1, 0.12, -0.185), Color("5f7a6a"), Vector3(0, -14, 14))
@@ -90,17 +90,17 @@ static func _amoras(r: CharacterRig) -> void:
 	h.ball(Vector3(0.198, 0.165, 0.198), Vector3(0, 0.255, -0.022), hair)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	for i in 22:
+	for i in 46:  # curly: clumps of little balls, not spikes
 		var a := i * 2.4
-		var up := rng.randf_range(0.25, 0.95)
+		var up := rng.randf_range(0.2, 0.98)
 		var out := Vector3(sin(a) * sqrt(1.0 - up * up), up, cos(a) * sqrt(1.0 - up * up))
 		if out.z > 0.55 and up < 0.6:
 			continue  # keep the face free
-		var root := Vector3(0, 0.25, -0.02) + out * Vector3(0.17, 0.14, 0.17)
-		var tip := root + (out + Vector3(rng.randf_range(-0.4, 0.4), 0.15, rng.randf_range(-0.1, 0.5))).normalized() * rng.randf_range(0.09, 0.16)
-		h.cone(root, tip, 0.05, hair.lightened(0.06 * (i % 2)))
+		var root := Vector3(0, 0.26, -0.02) + out * Vector3(0.195, 0.165, 0.195)
+		h.ball(Vector3.ONE * rng.randf_range(0.045, 0.072), root, hair.lightened(0.07 * (i % 3)))
 	for x in [-0.1, -0.03, 0.05, 0.12]:
-		h.cone(Vector3(x, 0.36, 0.14), Vector3(x * 1.3 + 0.03, 0.265, 0.215), 0.042, hair)
+		h.ball(Vector3.ONE * 0.046, Vector3(x, 0.335, 0.145), hair)
+		h.ball(Vector3.ONE * 0.032, Vector3(x + 0.035, 0.295, 0.168), hair.lightened(0.07))
 	_face(r, 0.072, 0.195, 0.168, 0.036, Color("5a3018"), hair, 0.11)
 
 	# Hip lantern: the lamplighter's.
@@ -114,9 +114,10 @@ static func _amoras(r: CharacterRig) -> void:
 
 
 static func _momoras(r: CharacterRig) -> void:
-	var coat := VisualSpec.tint(r.kind, "primary", Color("48658f"))
-	var dark := VisualSpec.tint(r.kind, "secondary", Color("30425f"))
-	var hair := VisualSpec.tint(r.kind, "accent", Color("8696b0"))
+	var coat := VisualSpec.tint(r.kind, "primary", Color("34456b"))  # dark blue-grey
+	var dark := VisualSpec.tint(r.kind, "secondary", Color("222c47"))
+	var hair := VisualSpec.tint(r.kind, "accent", Color("3b3a63"))
+	var plum := Color("8e2f5c")
 	_legs(r, Color("2c3342"), Color("23262f"), 0.07, 0.05)
 	_arms(r, coat, coat, SKIN_PALE, 0.058, 0.048)
 	for s in ["l", "r"]:
@@ -130,6 +131,9 @@ static func _momoras(r: CharacterRig) -> void:
 		t.ball(Vector3.ONE * 0.014, Vector3(0.055, 0.08 + i * 0.11, 0.178), Color("b8c8dc"))
 	t.torus(0.145, 0.178, Vector3(0, 0.06, 0), dark)
 	t.tube(0.135, 0.1, 0.15, Vector3(0, 0.55, -0.015), dark)                                     # high collar
+	t.torus(0.085, 0.17, Vector3(0, 0.5, 0), plum, Vector3(6, 0, 0))                             # scarf
+	t.ball(Vector3(0.14, 0.11, 0.08), Vector3(0, 0.44, -0.14), plum.darkened(0.15))              # hood, down
+	t.box(Vector3(0.07, 0.3, 0.025), Vector3(0.08, 0.34, 0.17), plum, Vector3(-6, 0, -8))
 	_skirt(r, 0.15, 0.3, 0.66, [coat, coat.darkened(0.06), coat.lightened(0.04)], 14, true)
 
 	var h: MeshKit = r.kits["head"]
@@ -140,7 +144,12 @@ static func _momoras(r: CharacterRig) -> void:
 	h.ball(Vector3(0.15, 0.17, 0.1), Vector3(0, 0.19, -0.1), hair)
 	for x in [-0.115, -0.06, 0.0, 0.06, 0.115]:  # flat, quiet fringe
 		h.cone(Vector3(x, 0.385 - absf(x) * 0.3, 0.1), Vector3(x * 1.12, 0.24, 0.17), 0.045, hair)
-	_face(r, 0.06, 0.2, 0.146, 0.028, Color("6f9fd8"), hair.darkened(0.35), 0.085)
+	_face(r, 0.06, 0.2, 0.146, 0.028, Color("4da6ff"), hair.darkened(0.35), 0.085)
+	for side in [-1, 1]:  # thin dark glasses
+		for bar in [[0.0, 0.026, 0.082, 0.007], [0.0, -0.022, 0.082, 0.005], [0.04, 0.002, 0.005, 0.05], [-0.04, 0.002, 0.005, 0.05]]:
+			h.box(Vector3(bar[2], bar[3], 0.008), Vector3(side * 0.06 + bar[0], 0.2 + bar[1], 0.18), INK)
+		h.box(Vector3(0.008, 0.008, 0.15), Vector3(side * 0.135, 0.21, 0.1), INK, Vector3(0, side * 24, 0))
+	h.box(Vector3(0.034, 0.008, 0.008), Vector3(0, 0.205, 0.182), INK)
 
 	# Strands that never come down: the static holds them up.
 	var rng := RandomNumberGenerator.new()
@@ -172,7 +181,7 @@ static func _momoras(r: CharacterRig) -> void:
 	r.dream_parts.append(crackle)
 
 	var collar := MeshKit.new()
-	collar.torus(0.118, 0.136, Vector3.ZERO, VisualSpec.color("shaders.static_collar", Color("7fbcff")), Vector3(6, 0, 0), 0.55)
+	collar.torus(0.118, 0.136, Vector3.ZERO, VisualSpec.color("shaders.static_collar", Color("7c5cff")), Vector3(6, 0, 0), 0.55)
 	_dream_part(r, collar, r.j["torso"], Vector3(0, 0.6, -0.01))
 
 

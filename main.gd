@@ -19,9 +19,25 @@ const SCENES := [
 	"res://scenes/spire.tscn",
 	"res://scenes/ending.gd",
 ]
+## The title menu's chapters: [name, index in SCENES].
+const CHAPTERS := [["Prologue", 0], ["Arrival", 3], ["Emberfall", 4], ["Snooze Fields", 5], ["Porcelain", 6],
+	["The Bell", 7], ["The Spire", 8]]
+## What a chapter picked from the menu assumes happened in each set before it (the kindest choices: every road is open).
+const STORY_SO_FAR := {
+	3: {"joined_beyond_dreams": true},
+	5: {"auntie_briefed": true, "tallow_talked": true, "ambush_done": true, "greywether_seen": true, "pip_gone": true, "awakened": true},
+	6: {"napsalot_met": true, "napsalot_gentle": true, "ember_of_warmth": true, "surge_mastered": true, "marrow_met": true,
+		"marrow_dead": true, "drowseman_defeated": true, "napsalot_joined": true},
+	7: {"juniper_met": true, "juniper_bridge": true, "juniper_told_truth": true, "ember_memory_got": true, "witch_met": true,
+		"lantern_witch_dead": true, "porcelain_queen_defeated": true, "juniper_joined": true},
+	8: {"auntie_confessed": true, "grumble_chose": true, "ember_of_courage": true, "hollow_keeper_sealed": true, "auntie_dead": true},
+}
 const BAR_HEIGHT := 64.0
 
 var index := -1
+var skip_title := false  # tests: straight into the story
+var saving := false      # only a game started from the title writes the save file
+var menu := preload("res://ui/menu.gd").new()
 var current: Node
 var fade: ColorRect
 var bars: Array[ColorRect] = []
@@ -50,6 +66,15 @@ func _ready() -> void:
 		bar_layer.add_child(bar)
 		bars.append(bar)
 	_build_objective(bar_layer)
+	var lens := CanvasLayer.new()
+	lens.layer = 1  # over the world, under every bit of UI
+	add_child(lens)
+	var frame := ColorRect.new()
+	frame.material = ShaderMaterial.new()
+	frame.material.shader = preload("res://shaders/vignette.gdshader")
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lens.add_child(frame)
 
 	var top_layer := CanvasLayer.new()
 	top_layer.layer = 20
@@ -60,15 +85,49 @@ func _ready() -> void:
 	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	top_layer.add_child(fade)
 	_build_end_card(top_layer)
+	add_child(menu)
 
 	GameState.objective_changed.connect(_on_objective_changed)
 	DialogueManager.started.connect(func(_id): _letterbox(true))
 	DialogueManager.finished.connect(func(_id): _letterbox(not current.free_roam))
+	# For testing a debug web export: index.html?scene=spire starts at that set.
+	if OS.is_debug_build() and OS.has_feature("web"):
+		var from: Variant = JavaScriptBridge.eval("new URLSearchParams(location.search).get('scene')", true)
+		var at := SCENES.find("res://scenes/%s.tscn" % from)
+		if at >= 0:
+			index = at - 1
+	if index == -1 and not skip_title:
+		await _title()
 	_play_next()
+
+
+## The title menu over its own set. Sets up index and flags for what was picked.
+func _title() -> void:
+	current = load("res://scenes/title_scene.gd").new()
+	add_child(current)
+	_letterbox(false)
+	AudioManager.ambience("wind")
+	AudioManager.play_music("beyond_dreams_theme")
+	_fade_to(Color(fade.color, 0.0))
+	var pick: Dictionary = await menu.title(CHAPTERS, GameState.saved())
+	await _fade_to(Color.BLACK)
+	GameState.reset()
+	GameState.flags = pick.get("flags", {})
+	GameState.road_points = pick.get("road_points", 0)
+	if not pick.has("flags"):
+		for at in STORY_SO_FAR:
+			if at <= pick["index"]:
+				GameState.flags.merge(STORY_SO_FAR[at])
+	GameState.set_objective(str(pick.get("objective", "")))
+	index = clampi(pick["index"], 0, SCENES.size() - 1) - 1
+	saving = true
 
 
 func _play_next() -> void:
 	index += 1
+	GameState.retries = 0
+	if saving:
+		GameState.save(index)
 	if current:
 		current.queue_free()
 	var res: Resource = load(SCENES[index])
@@ -78,9 +137,12 @@ func _play_next() -> void:
 		current.letterbox.connect(_letterbox)
 	_letterbox(not current.free_roam)
 	AudioManager.ambience("wind" if current.dream else "room")
-	AudioManager.play_music("prologue_real_world_theme" if not current.dream
+	AudioManager.play_music("finale_theme" if SCENES[index].ends_with("ending.gd")
+		else "prologue_real_world_theme" if not current.dream
 		else "emberfall_snooze_theme" if current is FreeRoamScene else "beyond_dreams_theme")
 	await _fade_to(Color(fade.color, 0.0))  # keeps the colour, so after the white flash we fade in from white
+	if SCENES[index].ends_with("arrival_field.tscn"):
+		await menu.intro()  # who the brothers are, before they wake
 	for id in current.dialogue_ids:
 		DialogueManager.start(id)
 		await DialogueManager.finished
@@ -93,6 +155,8 @@ func _play_next() -> void:
 			part.show()
 			create_tween().tween_property(part, "modulate:a", 1.0, 1.5)
 		ended = true
+		if saving:
+			GameState.forget()  # the story is over: the title offers a new one
 		AudioManager.stop_music(4.0)
 		story_finished.emit()
 		return
@@ -199,6 +263,6 @@ func _on_objective_changed(text: String) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if ended and event is InputEventKey and event.pressed and event.physical_keycode == KEY_R:
+	if ended and ((event is InputEventKey and event.pressed and event.physical_keycode == KEY_R) or Pad.pressed(event, JOY_BUTTON_A)):
 		GameState.reset()
 		get_tree().reload_current_scene()

@@ -170,7 +170,7 @@ func _chipped_fight(spots: Array, centre: Vector3) -> void:
 		fight = null
 		ring_arena(false, centre)
 		if result[0]:
-			await get_tree().create_timer(1.6).timeout
+			await get_tree().create_timer(1.6, false).timeout
 			for e in foes:
 				e.queue_free()
 			return
@@ -198,10 +198,10 @@ func _question() -> void:
 	rig_of(juniper).relax()
 	turn_toward(juniper, amoras_body.global_position, 0.01)
 	shot(PEDESTAL + Vector3(1.6, 2.1, 6.4), PEDESTAL + Vector3(-0.3, 1.1, 0.6), 0.6, 14.0)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	mood = "held"
 	hum(false)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	await _say("PRC_QUESTION")
 	await _say("PRC_ANSWER")
 	hum(true)
@@ -235,7 +235,7 @@ func _free_chip() -> void:
 	create_tween().tween_property(cup, "position", CHIP_POS + Vector3(-1.4, 0, -0.4), 0.5).set_trans(Tween.TRANS_BACK)
 	Fx.dust(self, CHIP_POS, 2.0)
 	Fx.sfx("chime", -6.0, 1.6)
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	turn_toward(amoras, CHIP_POS, 0.3)
 	turn_toward(momoras, CHIP_POS, 0.4)
 	shot(CHIP_POS + Vector3(1.6, 1.1, 2.6), CHIP_POS + Vector3(0.2, 0.45, 0), 0.4, 8.0)
@@ -306,7 +306,7 @@ func _squeak() -> void:
 	t.tween_property(saucer, "scale", Vector3(1.2, 0.5, 1.2), 0.08)
 	t.tween_property(saucer, "scale", Vector3.ONE, 0.25)
 	var woken: Node3D = sleepers.pop_back()
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	Fx.burst(self, woken.position + Vector3(0, 0.5, 0), Color("ffb45a"), 2.0)
 	woken.hide()
 	await _chipped_fight([Vector3(7.4, 0, -30.5)], Vector3(6.0, 0, -31.0))
@@ -346,7 +346,7 @@ func _aftermath() -> void:
 		Fx.burst(self, at, Color("ffc070"), 4.0)
 		Fx.pop(self, at, Color("ffd9a0"), 6.0, 9.0, 0.6)
 		Fx.sfx("chime", -6.0, 0.8 + i * 0.15)
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 	queen.body.hide()
 	var back := create_tween().set_parallel()
 	for m in drain_mats:
@@ -367,9 +367,9 @@ func _aftermath() -> void:
 	walk_to(juniper, ARENA + Vector3(3.0, 0, 5.0), 1.6)
 	mood = "happy"
 	shot(ARENA + Vector3(1.0, 2.2, 10.5), ARENA + Vector3(1.0, 1.0, 4.6), 0.5, 8.0)
-	await get_tree().create_timer(1.8).timeout
+	await get_tree().create_timer(1.8, false).timeout
 	await _say("PRC_JOIN")
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout
 
 
 # --- staging ------------------------------------------------------------------------------------

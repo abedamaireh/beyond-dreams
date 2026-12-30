@@ -20,11 +20,19 @@ Story designed by the user with DeepSeek. Original world, Adventure Time *vibe* 
 - Headless smoke test (run from this folder):
   `"C:\Users\ASUS\Desktop\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe" --headless --path . -s tests/smoke_test.gd`
   Takes ~8 min (cutscenes before Emberfall run at 4x, survival is shortened to 8 s). `SMOKE_VERBOSE=1` prints every
-  check, `SMOKE_ONLY=porcelain` runs just Act 3 (both branches); `SMOKE_ONLY=bell` and `SMOKE_ONLY=spire` do the same for
+  check, `SMOKE_ONLY=porcelain` runs just Act 3 (both branches); `SMOKE_ONLY=pad` title + controller, `SMOKE_ONLY=bell` and `SMOKE_ONLY=spire` do the same for
 Acts 4 and 6. A watchdog fails it after 1000 s. After adding a `class_name`, run once with `--headless --path . --import` first.
 - Play: open `project.godot` in Godot, press F5.
 
 ## Current state
+**Input, title, saves (session 22):** `ui/pad.gd` (`Pad`, all static) owns devices: move actions, which device was used last,
+`Pad.text("[E]  Talk")` (every prompt goes through it), rumble, `p2` (player 2's pad, -1 = solo). Fight buttons are `PADS` /
+`TRIGGERS` in brother.gd. In co-op Momoras keeps `controlled = false`: ask `is_human()` for "a person plays him". Never connect
+a lambda from a static function to an engine singleton: it crashes the game on quit. Walking is relative to the camera
+(right stick / mouse drag); it looks north again after every dialogue. Presses during a move are buffered (0.28 s).
+main.gd shows `scenes/title_scene.gd` + `ui/menu.gd` first (`skip_title` for tests). `GameState.save()` writes user://save.json
+at the start of each set; tests use their own `save_path`. A new set or flag that later acts need goes in `STORY_SO_FAR` and
+`CHAPTERS`. `Vista.path()` marks its material `path` (cobbles, frayed edges), so never share it with the ground.
 Game flow (main.tscn → main.gd): College → Bedroom → Midnight → white flash → Arrival Field (CS-S04 + CS-S05)
 → fade → Emberfall (CS-S06 on arrival, then free roam) → Tallow: Talk, or Fight (real spar; win or lose, no game over)
 → gate opens → sunflower meadow → CS-S11 Pallid ambush (scripted latch on Momoras) → far edge of the meadow: CS-S12
@@ -105,6 +113,12 @@ objective as OPTIONAL hints.
   yet. New colour or art: `VisualSpec.color("section.key", today's value)` / `.pick()` / `.texture(slot)`, and add the
   key to docs/VISUAL_SPEC.md. Scenes built on `PrologueScene` get area light by file name. `tests/spec_dump.gd` must
   print the same with no spec before and after a change that shouldn't alter the look.
+- `ui/menu.gd`: Esc pause menu, Abilities & Themes cards (also shown before the Arrival Field), credits.
+  `ui/ability_icon.gd` draws the icons. The tree pauses while it is up, so scene timers must be
+  `create_timer(t, false)`.
+- `assets/portraits/`: speaker pictures rendered from the models by `tests/make_portraits.gd` (needs a window).
+  `shaders/outline.gdshader`: the ink line on characters. `GameState.retries`: each loss in an area takes 15% off
+  incoming damage (max 45%) and adds a flower hit in the Collector fight.
 - `ui/ui_style.gd` (`UiStyle`): every panel, badge, button and card style. Change the UI look here.
 - `autoload/audio_manager.gd` — `AudioManager`: `play_sfx(name)`, `play_voice(path)`, `play_music(track, fade)`,
   `stop_music(fade)`, `ambience(name)`. Buses Master → Music, SFX, Voice, Ambience. Every file is optional; a missing
@@ -268,7 +282,7 @@ M1 — Prologue scenes + Yes/No UI + boring escalation. **Done (session 3), need
 - [x] Latch: Pallid leap; Amoras frees Momoras, Momoras can't free Amoras, Amoras mashes out
 - [x] Tallow Fight branch = real spar → `tallow_respect` / `tallow_pity` (no game over)
 - [x] CS-S11 ambush past the gate, scripted latch, respawn at Emberfall if both fall
-- [ ] Local co-op (P2 = Momoras): not built. Needs a second input set (gamepad) and a camera that frames both.
+- [x] Local co-op (session 22): P2 = Momoras on a controller, see `ui/pad.gd`
 
 ### M6–M8 (the user calls this "M5") — Greywether + Pip + the Awakening + end card. **Done (session 7), needs a hand playtest.**
 - [x] CS-S12: Greywether appears, draining trail, Auntie's line, 90 s un-winnable survival, no game over
@@ -305,8 +319,9 @@ M1 — Prologue scenes + Yes/No UI + boring escalation. **Done (session 3), need
 - [ ] Note on how AI was used (competition rule); include the ElevenLabs credit line (free plan: check its terms)
 - [x] Git, so both teammates share the project (github.com/abedamaireh/beyond-dreams, public)
 
-## Audio status (2026-12-19)
-Code is wired. Generated: **1 of 225 voice clips** (SNZ_FLOWER_TEACUP, pilot), **0 of 32 SFX**, **0 of 4 music**.
+## Audio status (2026-12-29)
+Generated: **1 of 225 voice clips** (SNZ_FLOWER_TEACUP, pilot), **0 of 32 SFX files** (code-made sounds play),
+**5 of 5 music loops** (`python tests/make_music.py` writes them into audio/music/).
 ElevenLabs is on the free plan (10,000 credits, 9,978 left): all voices (~10,200) + SFX (~100 each, ~3,200) don't fit.
 Waiting on the user: what to voice, or upgrade. The connected ElevenLabs connector can't make music.
 Premade voice picks (not yet heard or approved): Amoras Liam, Momoras Will, Collector Bill, Auntie Matilda, Pip Jessica,
@@ -422,3 +437,12 @@ Tallow Laura, Napsalot George, Marrow Chris, Drowseman Brian, flowers Sarah.
   Final files: `SMOKE_ONLY=spire` and the whole game both pass, normally and with every dialogue skipped.
 - **2026-12-24 (session 20):** Git set up (`.gitignore` for `.godot/`) and pushed to the public repository
   github.com/abedamaireh/beyond-dreams (the user chose public).
+- **2026-12-29 (session 21):** Finish pass: ability cards and pause menu, new looks for the brothers, outlines, speaker
+  portraits, distinct Hollow Keeper marks (amber diamond vs cyan triangle), retry mercy, synthesised music, export
+  presets, submission docs. Keeper reflections and boss numbers are untested by hand. Voices not generated.
+- **2026-12-30 (session 22):** Controller support, two players, title menu (Continue, Chapters, settings), saves, camera
+  control, input buffer. Ground, roads, grass and wild flowers redrawn, cloud shadows, vignette. Fixed: every road since
+  session 10 was facing down and invisible. Blender is not installed, so all
+  art is still built in code. The Collector's room is lined with
+  jars. All five smoke parts pass; web build checked in the browser with a faked gamepad (Emberfall ~9 ms a frame).
+  Godot binds no pad button to ui_accept: `Pad.setup()` adds A. Not tested: a physical controller, hand play, sound by ear.

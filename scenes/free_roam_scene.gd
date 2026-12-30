@@ -45,7 +45,7 @@ func vista_pan(from: Vector3, from_look: Vector3, to: Vector3, to_look: Vector3,
 	var left := seconds
 	while left > 0.0 and not _skip and not DialogueManager.skipping:
 		await get_tree().process_frame
-		left -= get_process_delta_time()
+		left -= 0.0 if get_tree().paused else get_process_delta_time()
 	if camera_tween:
 		camera_tween.kill()
 	move_camera(to, to_look, 0.0)
@@ -67,18 +67,22 @@ func interact(_id: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if touring:
 		if (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_E, KEY_SPACE, KEY_ENTER]) \
-				or (event is InputEventMouseButton and event.pressed):
+				or (event is InputEventMouseButton and event.pressed) or Pad.pressed(event, JOY_BUTTON_A):
 			_skip = true
 			get_viewport().set_input_as_handled()
 		return
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E \
-			and nearest != "" and not DialogueManager.is_active():
+	var asked: bool = (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E) \
+		or (Pad.pressed(event, JOY_BUTTON_A) and not Pad.is_p2(event))
+	if asked and nearest != "" and not DialogueManager.is_active():
 		get_viewport().set_input_as_handled()  # so the same press doesn't also skip the first line
+		player.thawed_at = Time.get_ticks_msec()  # the same button jumps
 		interact(nearest)
 
 
 ## Call every frame: finds the closest thing to interact with and shows the prompt.
 func update_prompt() -> void:
+	if Pad.coop() and player.who == "Momoras" and not amoras_body.is_out():
+		momoras_body.give_control_to(amoras_body)  # player 2 is always Momoras
 	nearest = ""
 	if not DialogueManager.is_active() and fight == null and free_roam and not touring:
 		var best := TALK_RANGE
@@ -91,7 +95,7 @@ func update_prompt() -> void:
 				nearest = id
 	prompt_panel.visible = nearest != ""
 	if nearest != "":
-		prompt.text = "[E]  " + prompt_for(nearest)
+		prompt.text = Pad.text("[E]  " + prompt_for(nearest))
 
 
 func build_brothers(amoras_at: Vector3, momoras_at: Vector3) -> void:
@@ -250,10 +254,11 @@ func latch_hint() -> String:
 func respawn(at: Vector3, clear: Callable) -> void:
 	await create_tween().tween_property(fader, "color:a", 1.0, 0.8).finished
 	clear.call()
+	GameState.retries += 1
 	_place(amoras_body, at, at + Vector3(0, 0, -4))
 	_place(momoras_body, at + Vector3(1.6, 0, 0.6), at + Vector3(0, 0, -4))
 	player.cam.make_current()
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	await create_tween().tween_property(fader, "color:a", 0.0, 0.8).finished
 	await _say(retry_id)
 

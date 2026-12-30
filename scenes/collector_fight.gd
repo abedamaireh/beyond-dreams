@@ -59,7 +59,7 @@ func run() -> bool:
 	_end_beam()
 	if result[0]:
 		AudioManager.play_music("beyond_dreams_theme", 3.0)
-		await get_tree().create_timer(1.2).timeout
+		await get_tree().create_timer(1.2, false).timeout
 	return result[0]
 
 
@@ -76,7 +76,7 @@ func _phases() -> void:
 		boss.hp_floor = boss.max_hp * 0.33
 		town.drain_room(true)
 		flower.show()
-		flower_hp = FLOWER_HITS
+		flower_hp = FLOWER_HITS + mini(GameState.retries, 2)
 		_flower_glow()
 	else:
 		boss.hp_floor = 1.0

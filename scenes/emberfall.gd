@@ -385,7 +385,7 @@ func _tallow_spar() -> void:
 	add_child(fight)
 	var won: bool = await fight.ended
 	fight = null
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(1.2, false).timeout
 	tallow_body.reset()  # she pulls them up either way
 	amoras_body.revive()
 	momoras_body.revive()
@@ -442,14 +442,8 @@ func _sunflower_path(lift: Callable) -> void:
 	for spot in PALLID_SPOTS:
 		sunflowers(Rect2(spot.x - 2, spot.z - 2, 4, 4), func(p: Vector3) -> bool: return p.distance_to(spot) < 1.0 or absf(p.x) < 1.5,  # the path stays open
 			CLEARING, int(spot.x * 7 - spot.z))
-	for path in [[-34.5, 41.0], [18.0, 9.0]]:  # out of the gate, and the way they came: [middle z, length]
-		var mi := MeshInstance3D.new()
-		var strip := PlaneMesh.new()
-		strip.size = Vector2(4, path[1])
-		mi.mesh = strip
-		mi.position = Vector3(0, 0.025, path[0])
-		mi.material_override = greywether.make_drainable(ground_material(Color("cfa67c"), Color("b98e68"), 0.6))
-		add_child(mi)
+	Vista.path(self, [Vector3(0, 0, -28), Vector3(0.5, 0, -36), Vector3(-0.4, 0, -46), Vector3(0, 0, -56)], 3.6,  # out of the gate
+		greywether.make_drainable(ground_material(Color("cfa67c"), Color("b98e68"), 0.6)), lift)
 	for x in [-13.5, 13.5]:
 		var side := BoxShape3D.new()
 		side.size = Vector3(1, 4, 33)
@@ -492,7 +486,7 @@ func _ambush() -> void:
 	_ring_clearing(false)
 	latch_scripted = false
 	if won:
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(1.5, false).timeout
 		amoras_body.revive()
 		momoras_body.revive()
 		DialogueManager.start("CS-S11_AFTER")  # sets ambush_done + objective "Snooze Fields."
@@ -505,7 +499,7 @@ func _ambush() -> void:
 ## The Pallid hold their attacks until then, so it always plays out the same way.
 func _scripted_latch() -> void:
 	fight.hold_attacks = true
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(1.5, false).timeout
 	while fight and (DialogueManager.is_active() or _idle_pallid().is_empty()):
 		await get_tree().process_frame
 	if fight == null:
@@ -514,7 +508,7 @@ func _scripted_latch() -> void:
 		fight.hold_attacks = false
 		return
 	_idle_pallid()[0].leap_at(momoras_body)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	if fight:
 		fight.hold_attacks = false
 	if fight == null or momoras_body.state != Brother.S.LATCHED:
@@ -559,7 +553,8 @@ func _respawn() -> void:
 	momoras_body.global_position = RESPAWN + Vector3(1.6, 0, 0.6)
 	amoras_body.revive()
 	momoras_body.revive()
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	await create_tween().tween_property(fader, "color:a", 0.0, 0.8).finished
+	GameState.retries += 1
 	DialogueManager.start("CS-S11_RETRY")
 	await DialogueManager.finished

@@ -77,6 +77,10 @@ func _build() -> void:
 			mat.set_shader_parameter("glow_color", VisualSpec.pick(spec, "emission", Color.WHITE))
 			mat.set_shader_parameter("glow_tint", 1.0)
 		VisualSpec.set_drain_color(mat, Color("99c2ff"))
+	if kind != "Dummy":  # an ink line round everyone, so they stand off the background
+		var ink := ShaderMaterial.new()
+		ink.shader = preload("res://shaders/outline.gdshader")
+		skin.next_pass = ink
 	for n in kits:
 		if not kits[n].is_empty():
 			meshes.append(kits[n].build(skin, j[n]))

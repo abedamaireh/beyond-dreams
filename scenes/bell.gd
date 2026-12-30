@@ -302,7 +302,7 @@ func _process(_delta: float) -> void:
 # --- the set ---------------------------------------------------------------------------------------
 
 func _build_land() -> void:
-	var ground_mat := ground_material(Color("a8806a"), Color("96705e"))
+	var ground_mat := ground_material(Color("9a8a5c"), Color("8a7460"))
 	var path_mat := ground_material(Color("c4b09a"), Color("ae9a86"), 0.6)
 	var lift := func(x: float, z: float) -> float:
 		return smoothstep(30.0, 52.0, absf(x)) * (9.0 + hills(x, z) * 2.0) + smoothstep(78.0, 110.0, -z) * hills(x, z)
@@ -311,7 +311,7 @@ func _build_land() -> void:
 	solid(WorldBoundaryShape3D.new(), Vector3.ZERO)
 	Vista.path(self, [Vector3(0, 0, 40), Vector3(1.5, 0, 16), Vector3(-1, 0, 2), Vector3(0, 0, -14), Vector3(0, 0, -40),
 		Vector3(1, 0, -56), Vector3(-7, 0, -90), Vector3(5, 0, -150)], 3.2, path_mat, lift)
-	grass(Rect2(-30, -60, 60, 90), 1800, func(p: Vector3) -> bool:
+	grass(Rect2(-30, -60, 60, 90), 3600, func(p: Vector3) -> bool:
 		return absf(p.x) < 2.4 or Vector2(p.x - ARENA.x, p.z - ARENA.z).length() < 12.0, 61, Color("8a8a58"), lift)
 	far_field(230.0, 6.5, func(p: Vector3) -> int:
 		if absf(p.x) < 44.0 and p.z > -90.0 and p.z < 46.0:
