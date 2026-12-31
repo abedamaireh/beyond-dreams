@@ -495,3 +495,5 @@ Tallow Laura, Napsalot George, Marrow Chris, Drowseman Brian, flowers Sarah.
   the voices by ear, a physical controller.
 - **2026-12-30 (session 24b, merged after 24):** Arabic added with a language switch (Noto Naskh Arabic UI, OFL). Translation by Claude, not
   reviewed by a person. Arabic mirrors the interface. No Arabic voices. Not tested: hand play, web export.
+- **2026-12-31 (session 25):** Placed 4th of 22 (97.5/100), qualified for the inter-university round. README.md added as the GitHub front page:
+  picture (`docs/screenshots/trailer.jpg`) linking to the YouTube trailer. No game code changed.
